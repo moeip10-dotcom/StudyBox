@@ -805,30 +805,9 @@ document.addEventListener('keydown', (e) => {
 function playTimerSound(short = false) {
     if (localStorage.getItem('studybox_notifications') === '0') return;
     try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume();
-        
-        const beep = (startOffset, freq, duration, volume = 0.9) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle'; osc.frequency.value = freq;
-            const startAt = ctx.currentTime + startOffset;
-            gain.gain.setValueAtTime(0.0001, startAt);
-            gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
-            gain.gain.setValueAtTime(volume, startAt + duration - 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-            osc.connect(gain).connect(ctx.destination);
-            osc.start(startAt); osc.stop(startAt + duration + 0.05);
-        };
-        
-        const rounds = short ? 2 : 5;
-        for (let r = 0; r < rounds; r++) {
-            const base = r * 1.15;
-            beep(base + 0.00, 780, 0.16); beep(base + 0.22, 920, 0.16); beep(base + 0.44, 1100, 0.28);
-        }
-        if (!short) beep(5.75, 1100, 0.9, 0.95);
+        const audio = new Audio('alarm.mp3');
+        audio.volume = short ? 0.4 : 0.9;
+        audio.play().catch(() => {});
     } catch (e) {}
 }
 
