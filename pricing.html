@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلن‌های اشتراک | StudyBox</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="lucide.min.js"></script>
+    <script type="module" src="appwrite-config.js"></script>
+    <script src="toast.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Vazirmatn', sans-serif; }
+        :root {
+            --bg-color: #03050f; --text-main: #ffffff; --text-muted: #8a9ab8;
+            --accent-blue: #38bdf8; --accent-purple: #c084fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --danger-red: #f87171;
+            --card-bg: rgba(16, 26, 46, 0.55); --border-color: rgba(255, 255, 255, 0.08); --nav-bg: rgba(13, 21, 38, 0.85);
+            --gradient-primary: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+        body.light-mode {
+            --bg-color: #f8fafc; --text-main: #0f172a; --text-muted: #64748b;
+            --accent-blue: #0284c7; --accent-purple: #9333ea; --accent-green: #16a34a; --accent-amber: #d97706; --danger-red: #dc2626;
+            --card-bg: rgba(255, 255, 255, 0.65); --border-color: rgba(0, 0, 0, 0.05); --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: 0.5s; min-height: 100vh; overflow-x: hidden; position: relative; }
+        h1, h2, h3 { font-family: 'Outfit', 'Vazirmatn', sans-serif; }
+
+        /* ====== Background ====== */
+        .space-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+        .nebula { position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.12) 0%, transparent 55%), radial-gradient(circle at 80% 70%, rgba(192, 132, 252, 0.1) 0%, transparent 55%); animation: pulseNebula 8s infinite alternate; }
+        .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 40% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 75% 35%, #fff, transparent), radial-gradient(1px 1px at 90% 80%, #fff, transparent); opacity: 0.35; animation: twinkle 4s infinite alternate; }
+        body.light-mode .stars { display: none; }
+        body.light-mode .nebula { background: radial-gradient(circle at 20% 30%, rgba(186, 230, 253, 0.65) 0%, transparent 55%), radial-gradient(circle at 80% 70%, rgba(233, 213, 255, 0.65) 0%, transparent 55%); animation: none; }
+
+        /* Orbs درخشان پس‌زمینه */
+        .orb { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: -1; opacity: 0.5; animation: floatOrb 12s ease-in-out infinite; }
+        .orb-1 { width: 300px; height: 300px; background: var(--accent-blue); top: 15%; right: -80px; }
+        .orb-2 { width: 260px; height: 260px; background: var(--accent-purple); bottom: 10%; left: -70px; animation-delay: -4s; }
+        .orb-3 { width: 220px; height: 220px; background: var(--accent-amber); top: 55%; left: 45%; animation-delay: -8s; opacity: 0.25; }
+        body.light-mode .orb { opacity: 0.3; }
+
+        @keyframes pulseNebula { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 1; transform: scale(1.05); } }
+        @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.5; } }
+        @keyframes floatOrb { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -40px) scale(1.08); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        @keyframes borderGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+        /* ====== Navbar ====== */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--nav-bg); backdrop-filter: blur(20px); position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000; }
+        body.light-mode .navbar { border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', 'Vazirmatn', sans-serif; font-size: 22px; font-weight: 700; }
+        .logo-icon { background: var(--gradient-primary); padding: 8px; border-radius: 10px; color: #fff; display: flex; }
+        .logo-icon i { width: 20px; height: 20px; }
+        .icon-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .icon-btn:hover { color: var(--accent-blue); border-color: var(--accent-blue); transform: rotate(15deg) scale(1.1); }
+        .icon-btn i { width: 18px; height: 18px; }
+
+        /* ====== Container ====== */
+        .container { max-width: 1220px; margin: 110px auto 60px auto; padding: 0 5%; width: 100%; }
+
+        /* ====== Hero ====== */
+        .page-head { text-align: center; margin-bottom: 8px; animation: fadeInUp 0.6s ease-out; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(192,132,252,0.12)); border: 1px solid rgba(56,189,248,0.3); padding: 7px 16px; border-radius: 30px; font-size: 12px; font-weight: 700; color: var(--accent-blue); margin-bottom: 18px; }
+        .hero-badge svg { width: 14px; height: 14px; }
+        .page-head h1 { font-size: 42px; font-weight: 900; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .page-head h1 .grad { background: linear-gradient(135deg, #38bdf8 0%, #c084fc 50%, #f472b6 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientMove 4s linear infinite; }
+        .page-head p { color: var(--text-muted); font-size: 16px; max-width: 620px; margin: 0 auto; line-height: 1.8; }
+
+        /* ====== Trust badges ====== */
+        .trust-row { display: flex; justify-content: center; gap: 24px; margin-top: 22px; flex-wrap: wrap; }
+        .trust-item { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+        .trust-item svg { width: 16px; height: 16px; color: var(--accent-green); }
+        .trust-item.blue svg { color: var(--accent-blue); }
+        .trust-item.amber svg { color: var(--accent-amber); }
+
+        /* ====== Status box ====== */
+        .status-box { display: none; margin: 26px auto 0 auto; max-width: 660px; padding: 14px 20px; border-radius: 16px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); color: var(--text-main); font-size: 14px; font-weight: 500; text-align: center; line-height: 1.9; animation: fadeInUp 0.5s ease-out; backdrop-filter: blur(10px); }
+        .status-box a { color: var(--accent-blue); text-decoration: none; font-weight: 700; border-bottom: 1px dashed currentColor; }
+        .status-box a:hover { border-bottom-style: solid; }
+        .status-box.demo { background: rgba(192, 132, 252, 0.1); border-color: rgba(192, 132, 252, 0.35); }
+        .status-box.premium { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.4); }
+        .status-box.expired { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.35); }
+
+        /* ====== Plans Grid ====== */
+        .plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; align-items: stretch; }
+
+        .plan-card { position: relative; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 30px 20px 22px 20px; text-align: center; backdrop-filter: blur(14px); transition: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; animation: fadeInUp 0.55s ease-out backwards; overflow: hidden; }
+        .plan-card:nth-child(1) { animation-delay: 0.05s; }
+        .plan-card:nth-child(2) { animation-delay: 0.12s; }
+        .plan-card:nth-child(3) { animation-delay: 0.19s; }
+        .plan-card:nth-child(4) { animation-delay: 0.26s; }
+
+        .plan-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.15), transparent 65%); opacity: 0; transition: 0.35s; pointer-events: none; }
+        .plan-card:hover::before { opacity: 1; }
+        .plan-card:hover { transform: translateY(-8px) scale(1.02); border-color: var(--accent-blue); box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35), 0 0 40px rgba(56, 189, 248, 0.15); }
+
+        /* کارت بهترین ارزش */
+        .plan-card.best { border: 1.5px solid transparent; background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, linear-gradient(135deg, #fbbf24, #f59e0b, #f472b6, #fbbf24) border-box; background-size: 100% 100%, 200% auto; animation: fadeInUp 0.55s ease-out backwards, gradientMove 5s linear infinite; box-shadow: 0 0 40px rgba(251, 191, 36, 0.18); }
+        .plan-card.best:hover { box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 50px rgba(251, 191, 36, 0.35); transform: translateY(-10px) scale(1.035); }
+
+        /* نوار متحرک بالای کارت بهترین */
+        .ribbon { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--gradient-gold); color: #0b1120; font-size: 11px; font-weight: 900; padding: 5px 20px; border-radius: 0 0 14px 14px; box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5); letter-spacing: 0.3px; display: flex; align-items: center; gap: 5px; z-index: 3; }
+        .ribbon svg { width: 12px; height: 12px; }
+
+        .plan-icon-wrap { width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 6px auto 14px auto; transition: 0.35s; position: relative; }
+        .plan-icon-wrap svg { width: 28px; height: 28px; transition: 0.35s; }
+        .plan-card:hover .plan-icon-wrap { transform: scale(1.1) rotate(-6deg); }
+        .plan-card:hover .plan-icon-wrap svg { transform: scale(1.08); }
+
+        .plan-icon-blue { background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.08)); color: #38bdf8; box-shadow: 0 0 24px rgba(56, 189, 248, 0.2); }
+        .plan-icon-purple { background: linear-gradient(135deg, rgba(192, 132, 252, 0.2), rgba(192, 132, 252, 0.08)); color: #c084fc; box-shadow: 0 0 24px rgba(192, 132, 252, 0.2); }
+        .plan-icon-gold { background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(251, 191, 36, 0.1)); color: #fbbf24; box-shadow: 0 0 30px rgba(251, 191, 36, 0.35); }
+        .plan-icon-pink { background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), rgba(244, 114, 182, 0.08)); color: #f472b6; box-shadow: 0 0 24px rgba(244, 114, 182, 0.2); }
+
+        .plan-title { font-size: 17px; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.2px; }
+
+        /* قیمت با تخفیف */
+        .price-block { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 12px; }
+        .old-price { font-size: 13px; color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--danger-red); text-decoration-thickness: 1.5px; opacity: 0.7; }
+        .plan-price { font-size: 25px; font-weight: 900; color: var(--accent-blue); line-height: 1.2; letter-spacing: -0.5px; }
+        .plan-card.best .plan-price { background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .plan-price .currency { font-size: 13px; font-weight: 700; display: block; margin-top: 2px; color: var(--text-muted); -webkit-text-fill-color: var(--text-muted); }
+        .plan-card.best .plan-price .currency { -webkit-text-fill-color: var(--text-muted); }
+
+        /* بج صرفه‌جویی */
+        .saving-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--accent-green); background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35); padding: 5px 11px; border-radius: 10px; margin-bottom: 12px; animation: borderGlow 2.5s ease-in-out infinite; }
+        .saving-badge svg { width: 12px; height: 12px; }
+        .saving-badge.hidden { visibility: hidden; }
+
+        .plan-per { font-size: 12px; color: var(--text-muted); margin-bottom: 18px; font-weight: 500; }
+        .plan-per strong { color: var(--text-main); font-weight: 700; }
+
+        /* ویژگی‌های کوچک زیر قیمت */
+        .plan-highlights { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; text-align: right; padding: 14px; background: rgba(0, 0, 0, 0.15); border-radius: 14px; }
+        body.light-mode .plan-highlights { background: rgba(0, 0, 0, 0.04); }
+        .plan-highlights li { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .plan-highlights li svg { width: 14px; height: 14px; color: var(--accent-green); flex-shrink: 0; }
+
+        .btn-select { margin-top: auto; position: relative; overflow: hidden; background: var(--gradient-primary); color: #fff; border: none; padding: 14px 18px; border-radius: 13px; font-weight: 800; font-size: 14px; cursor: pointer; transition: 0.25s; font-family: inherit; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35); display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-select svg { width: 15px; height: 15px; }
+        .btn-select::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); transition: left 0.6s ease; }
+        .btn-select:hover::before { left: 130%; }
+        .btn-select:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(56, 189, 248, 0.55); }
+        .plan-card.best .btn-select { background: var(--gradient-gold); color: #0b1120; box-shadow: 0 6px 22px rgba(251, 191, 36, 0.45); }
+        .plan-card.best .btn-select:hover { box-shadow: 0 12px 30px rgba(251, 191, 36, 0.65); }
+
+        /* ====== Features Box ====== */
+        .features-box { margin-top: 50px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 32px 26px; backdrop-filter: blur(14px); animation: fadeInUp 0.6s ease-out 0.4s backwards; position: relative; overflow: hidden; }
+        .features-box::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent); }
+        .features-box h3 { font-size: 20px; margin-bottom: 22px; text-align: center; font-weight: 800; }
+        .features-box h3 .grad { background: linear-gradient(135deg, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .features-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .feature-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border-color); border-radius: 14px; font-size: 13.5px; font-weight: 600; transition: 0.25s; }
+        body.light-mode .feature-item { background: rgba(0, 0, 0, 0.03); }
+        .feature-item:hover { border-color: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(56, 189, 248, 0.12); }
+        .feature-item svg { width: 20px; height: 20px; color: var(--accent-blue); flex-shrink: 0; }
+
+        /* ====== Back Row ====== */
+        .back-row { text-align: center; margin-top: 36px; }
+        .btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.25s; font-family: inherit; cursor: pointer; }
+        .btn-ghost:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2); }
+        .btn-ghost svg { width: 16px; height: 16px; }
+
+        /* ====== Responsive ====== */
+        @media (max-width: 1024px) { .plans-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } .page-head h1 { font-size: 34px; } }
+        @media (max-width: 560px) {
+            .plans-grid { grid-template-columns: 1fr; }
+            .page-head h1 { font-size: 26px; }
+            .container { margin-top: 90px; }
+            .plan-card { padding: 26px 18px 20px; }
+            .plan-price { font-size: 22px; }
+            .trust-row { gap: 14px; }
+            .trust-item { font-size: 11.5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="space-bg"><div class="nebula"></div><div class="stars"></div></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <header class="navbar">
+        <div class="logo"><div class="logo-icon"><i data-lucide="graduation-cap"></i></div> StudyBox</div>
+        <button class="icon-btn" onclick="toggleTheme()"><i data-lucide="moon" id="theme-icon"></i></button>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <div class="hero-badge">
+                <i data-lucide="sparkles"></i>
+                <span>تخفیف‌های ویژه — هر چه بیشتر، به‌صرفه‌تر</span>
+            </div>
+            <h1>پلن مناسب خودت رو <span class="grad">انتخاب کن</span></h1>
+            <p>به همه‌ی امکانات StudyBox دسترسی کامل داشته باش. هر چه مدت طولانی‌تر، تخفیف بیشتر و هزینه‌ی ماهانه‌ی کمتر.</p>
+            <div class="trust-row">
+                <div class="trust-item blue"><i data-lucide="shield-check"></i> پرداخت امن</div>
+                <div class="trust-item"><i data-lucide="zap"></i> فعال‌سازی سریع</div>
+                <div class="trust-item amber"><i data-lucide="headphones"></i> پشتیبانی پاسخگو</div>
+            </div>
+        </div>
+
+        <div id="current-status" class="status-box"></div>
+
+        <section class="plans-grid" id="plans-grid"></section>
+
+        <section class="features-box">
+            <h3>با هر پلن، همه‌ی <span class="grad">امکانات StudyBox</span> فعال می‌شود</h3>
+            <div class="features-list">
+                <div class="feature-item"><i data-lucide="calendar"></i> برنامه‌ریز و اسلات‌های نامحدود</div>
+                <div class="feature-item"><i data-lucide="clock"></i> تایمر تمرکز + استراحت خودکار</div>
+                <div class="feature-item"><i data-lucide="bar-chart-2"></i> گزارش‌های روزانه و نمودار هفتگی</div>
+                <div class="feature-item"><i data-lucide="target"></i> اهداف مطالعه نامحدود</div>
+                <div class="feature-item"><i data-lucide="trophy"></i> لیگ، سطح و بج‌های افتخار</div>
+                <div class="feature-item"><i data-lucide="archive"></i> آرشیو کامل تاریخچه مطالعه</div>
+                <div class="feature-item"><i data-lucide="file-text"></i> خروجی PDF و متنی گزارش</div>
+                <div class="feature-item"><i data-lucide="flame"></i> شمارش روزهای متوالی (Streak)</div>
+            </div>
+        </section>
+
+        <div class="back-row">
+            <a href="dashboard.html" id="back-link" class="btn-ghost">
+                <i data-lucide="arrow-right"></i> بازگشت به داشبورد
+            </a>
+        </div>
+    </main>
+
+    <script>
+        
+        
+               const DEFAULT_PLANS = [
+            { months: 1,  price: 100000,  title: '۱ ماهه',  icon: 'calendar',       iconClass: 'plan-icon-blue',   highlights: ['همه امکانات StudyBox', 'بدون محدودیت'] },
+            { months: 3,  price: 250000,  title: '۳ ماهه',  icon: 'calendar-range', iconClass: 'plan-icon-purple', highlights: ['همه امکانات StudyBox', 'صرفه‌جویی در هزینه'] },
+            { months: 12, price: 800000,  title: '۱ ساله',  icon: 'crown',          iconClass: 'plan-icon-gold',   highlights: ['همه امکانات StudyBox', 'کمترین هزینه ماهانه'], best: true },
+            { months: 36, price: 2200000, title: '۳ ساله',  icon: 'gem',            iconClass: 'plan-icon-pink',   highlights: ['همه امکانات StudyBox', 'بیشترین صرفه‌جویی'] }
+        ];
+        let PLANS = [...DEFAULT_PLANS];
+        let BASE_MONTHLY = 100000;
+
+        async function loadPaymentSettings() {
+            const aw = window.appwrite;
+            if (!aw || !aw.tablesDB) return;
+            try {
+                const row = await aw.tablesDB.getRow({ databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: 'app_settings' });
+                const s = JSON.parse(row.payload || '{}');
+                if (Array.isArray(s.plans) && s.plans.length > 0) {
+                    PLANS = s.plans;
+                    const oneMonth = s.plans.find(p => p.months === 1);
+                    if (oneMonth) BASE_MONTHLY = oneMonth.price;
+                }
+            } catch (e) { console.log('settings not found — using defaults'); }
+        }
+
+        function toFa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+        function formatPrice(n) { return toFa(n.toLocaleString('en-US')); }
+        function faDate(iso) { try { return new Date(iso).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }); } catch { return '-'; } }
+        async function waitForAppwrite(timeoutMs = 3000) { const start = Date.now(); while (!window.appwrite && Date.now() - start < timeoutMs) await new Promise(r => setTimeout(r, 100)); return window.appwrite; }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            localStorage.setItem('studybox_theme', isLight ? 'light' : 'dark');
+            lucide.createIcons();
+        }
+
+        function renderPlans() {
+            const grid = document.getElementById('plans-grid');
+            grid.innerHTML = '';
+            PLANS.forEach(p => {
+                const perMonth = Math.round(p.price / p.months);
+                const oldTotal = BASE_MONTHLY * p.months;
+                const saving = oldTotal - p.price;
+                const discountPct = Math.round((saving / oldTotal) * 100);
+
+                const card = document.createElement('div');
+                card.className = 'plan-card' + (p.best ? ' best' : '');
+                card.innerHTML = `
+                    ${p.best ? '<div class="ribbon"><i data-lucide="star"></i> بهترین ارزش</div>' : ''}
+
+                    <div class="plan-icon-wrap ${p.iconClass}">
+                        <i data-lucide="${p.icon}"></i>
+                    </div>
+
+                    <div class="plan-title">${p.title}</div>
+
+                    <div class="price-block">
+                        ${saving > 0 ? `<span class="old-price">${formatPrice(oldTotal)} تومان</span>` : ''}
+                        <div class="plan-price">
+                            ${formatPrice(p.price)}
+                            <span class="currency">تومان</span>
+                        </div>
+                    </div>
+
+                    ${saving > 0
+                        ? `<div class="saving-badge"><i data-lucide="trending-down"></i> ${toFa(discountPct)}٪ تخفیف — ${formatPrice(saving)} تومان صرفه‌جویی</div>`
+                        : `<div class="saving-badge hidden">-</div>`}
+
+                    <div class="plan-per">ماهیانه <strong>${formatPrice(perMonth)} تومان</strong></div>
+
+                    <ul class="plan-highlights">
+                        ${p.highlights.map(h => `<li><i data-lucide="check-circle-2"></i> ${h}</li>`).join('')}
+                    </ul>
+
+                    <button class="btn-select" onclick="selectPlan(${p.months})">
+                        انتخاب و ادامه <i data-lucide="arrow-left"></i>
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function selectPlan(months) {
+            const uStr = localStorage.getItem('studybox_current_user');
+            if (!uStr) {
+                showToast('برای خرید اشتراک اول وارد حساب شو', 'error');
+                setTimeout(() => { location.href = 'landing.html'; }, 1400);
+                return;
+            }
+            const u = JSON.parse(uStr);
+            if (u.role !== 'student') {
+                showToast('حساب شما نیاز به اشتراک ندارد', 'info');
+                return;
+            }
+            location.href = `payment.html?plan=${months}`;
+        }
+
+        async function loadStatus() {
+            const box = document.getElementById('current-status');
+            const backLink = document.getElementById('back-link');
+            const uStr = localStorage.getItem('studybox_current_user');
+            if (!uStr) {
+                box.style.display = 'block';
+                box.innerHTML = `برای خرید اشتراک ابتدا وارد حساب خود شوید. <a href="landing.html">ورود / ثبت‌نام</a>`;
+                backLink.href = 'landing.html';
+                return;
+            }
+            const u = JSON.parse(uStr);
+            if (u.role !== 'student') {
+                box.style.display = 'block';
+                box.innerHTML = `حساب شما (${ROLE_FA[u.role] || u.role}) نیازی به اشتراک ندارد. <a href="dashboard.html">بازگشت به داشبورد</a>`;
+
+                backLink.href = 'dashboard.html';
+                return;
+            }
+            let profile = u;
+            try {
+                const aw = await waitForAppwrite();
+                if (aw && aw.tablesDB && u.id) {
+                    const row = await aw.tablesDB.getRow({ databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: `${u.id}_profile`.slice(0, 36) });
+                    if (row && row.payload) {
+                        profile = JSON.parse(row.payload);
+                        localStorage.setItem('studybox_current_user', JSON.stringify(profile));
+                    }
+                }
+            } catch (e) { /* ignore */ }
+
+            const now = Date.now();
+            const expMs = profile.planExpires ? new Date(profile.planExpires).getTime() : 0;
+            const active = expMs > now && ['demo', 'premium'].includes(profile.plan);
+
+            if (profile.plan === 'premium' && active) {
+                box.className = 'status-box premium';
+                box.style.display = 'block';
+                box.innerHTML = `💎 اشتراک پریمیوم شما تا <strong>${faDate(profile.planExpires)}</strong> فعال است. <a href="dashboard.html">رفتن به داشبورد</a>`;
+            } else if (profile.plan === 'demo' && active) {
+                const diff = expMs - now;
+                const days = Math.floor(diff / 86400000);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const remain = days > 0 ? `${toFa(days)} روز و ${toFa(hours)} ساعت` : `${toFa(hours)} ساعت`;
+                box.className = 'status-box demo';
+                box.style.display = 'block';
+                box.innerHTML = `🎁 دموی شما تا <strong>${faDate(profile.planExpires)}</strong> فعال است (${remain} باقی مانده). برای دسترسی کامل، یکی از پلن‌های زیر را انتخاب کن.`;
+            } else {
+                box.className = 'status-box expired';
+                box.style.display = 'block';
+                box.innerHTML = `⛔ اشتراک شما تمام شده است. برای ادامه‌ی استفاده، یکی از پلن‌های زیر را انتخاب کن.`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            lucide.createIcons();
+            if (localStorage.getItem('studybox_theme') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+                        await loadPaymentSettings();
+            renderPlans();
+            await loadStatus();
+            lucide.createIcons();
+        });
+        const ROLE_FA = { owner: 'مالک', admin: 'مدیر', counselor: 'مشاور', teacher: 'دبیر', student: 'دانش‌آموز' };
+    </script>
+</body>
+</html>

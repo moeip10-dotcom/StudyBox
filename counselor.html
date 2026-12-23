@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مشاور | StudyBox</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="appwrite-config.js"></script>
+    <script src="toast.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Vazirmatn', sans-serif; }
+        :root {
+            --bg-color: #03050f; --text-main: #ffffff; --text-muted: #8a9ab8;
+            --accent-blue: #38bdf8; --accent-purple: #c084fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --danger-red: #f87171;
+            --card-bg: rgba(16, 26, 46, 0.55); --border-color: rgba(255, 255, 255, 0.08); --nav-bg: rgba(13, 21, 38, 0.85);
+            --gradient-primary: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        }
+        body.light-mode { --bg-color: #f8fafc; --text-main: #0f172a; --text-muted: #64748b; --accent-blue: #0284c7; --accent-purple: #9333ea; --accent-green: #16a34a; --accent-amber: #d97706; --danger-red: #dc2626; --card-bg: rgba(255, 255, 255, 0.65); --border-color: rgba(0, 0, 0, 0.05); --nav-bg: rgba(255, 255, 255, 0.9); }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: 0.5s; min-height: 100vh; overflow-x: hidden; }
+        body.rtl { direction: rtl; }
+        h1, h2, h3 { font-family: 'Outfit', 'Vazirmatn', sans-serif; }
+        .space-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .nebula { position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(192, 132, 252, 0.08) 0%, transparent 50%); }
+        .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent); opacity: 0.3; }
+        body.light-mode .stars { display: none; }
+
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--nav-bg); backdrop-filter: blur(20px); position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000; }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; }
+        .logo-icon { background: var(--gradient-primary); padding: 8px; border-radius: 10px; color: #fff; display: flex; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.3s; }
+        .nav-links a.active { color: var(--accent-blue); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .icon-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .user-menu { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #c084fc); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .logout-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 8px; border-radius: 50%; transition: 0.3s; }
+
+        .container { max-width: 1200px; margin: 120px auto 40px auto; padding: 0 5%; }
+        .header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        .header-area h1 { font-size: 32px; }
+        .btn-primary { background: var(--gradient-primary); color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 600; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(56,189,248,0.4); font-family: inherit; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56,189,248,0.6); }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .student-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; backdrop-filter: blur(12px); transition: 0.3s; display: flex; flex-direction: column; gap: 15px; }
+        .student-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); box-shadow: 0 10px 30px rgba(56,189,248,0.1); }
+        .student-header { display: flex; align-items: center; gap: 15px; }
+        .student-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #c084fc); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; flex-shrink: 0; }
+        .student-info h3 { font-size: 18px; margin-bottom: 2px; }
+        .student-info p { font-size: 13px; color: var(--text-muted); }
+        .student-stats { display: flex; justify-content: space-between; padding: 15px 0; border-top: 1px dashed var(--border-color); border-bottom: 1px dashed var(--border-color); }
+        .s-stat { text-align: center; }
+        .s-stat h4 { font-size: 16px; color: var(--accent-green); }
+        .s-stat p { font-size: 11px; color: var(--text-muted); }
+        .card-actions { display: flex; gap: 10px; }
+        .btn-manage { flex: 1; background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.3); padding: 10px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: 600; font-size: 13px; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-manage:hover { background: var(--accent-blue); color: #fff; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98)); width: 100%; max-width: 450px; border-radius: 24px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); max-height: 90vh; overflow-y: auto; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 13px; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-main); outline: none; font-family: inherit; }
+    </style>
+</head>
+<body class="rtl">
+    <div class="space-bg"><div class="nebula"></div><div class="stars"></div></div>
+
+    <header class="navbar">
+        <div class="logo"><div class="logo-icon"><i data-lucide="graduation-cap"></i></div> StudyBox</div>
+        <nav class="nav-links">
+            <a href="landing.html">خانه</a>
+            <a href="dashboard.html">داشبورد</a>
+            <a href="index.html">برنامه‌ریز</a>
+            <a href="admin.html" id="nav-admin-link" style="display:none;">پنل مدیریت</a>
+            <a href="support-panel.html">پنل پشتیبانی</a>
+            <a href="counselor.html" class="active">پنل مشاور</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()"><i data-lucide="moon" id="theme-icon"></i></button>
+            <div class="user-menu">
+                <div class="avatar" id="counselor-avatar">م</div>
+                <button class="logout-btn" onclick="logout()"><i data-lucide="log-out"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="header-area">
+            <h1>دانش‌آموزان من</h1>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 15px; gap: 10px; transition: 0.3s;">
+                    <i data-lucide="search" style="color: var(--text-muted); width: 18px; height: 18px;"></i>
+                    <input type="text" id="counselor-search" placeholder="جستجو (نام، یوزرنیم، موبایل)..." onkeyup="filterStudents()" style="background: transparent; border: none; color: var(--text-main); outline: none; font-family: inherit; font-size: 14px; width: 220px;">
+                </div>
+                <button class="btn-primary" onclick="openAddStudentModal()"><i data-lucide="plus"></i> افزودن دانش‌آموز جدید</button>
+            </div>
+        </div>
+
+        <div class="cards-grid" id="students-grid"></div>
+    </main>
+
+    <!-- Add Student Modal -->
+    <div class="modal-overlay" id="add-student-modal">
+        <div class="modal-content">
+            <div class="modal-header" style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h2>ساخت دانش‌آموز جدید</h2>
+                <button onclick="closeAddStudentModal()" style="background:none; border:none; color:var(--text-main); cursor:pointer;"><i data-lucide="x"></i></button>
+            </div>
+            <form onsubmit="saveNewStudent(event)">
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex:1;">
+                        <label>نام <span style="color:var(--danger-red)">*</span></label>
+                        <input type="text" id="s-firstname" required>
+                    </div>
+                    <div class="input-group" style="flex:1;">
+                        <label>نام خانوادگی <span style="color:var(--danger-red)">*</span></label>
+                        <input type="text" id="s-lastname" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>پایه تحصیلی <span style="color:var(--danger-red)">*</span></label>
+                    <select id="s-grade" required>
+                        <option value="10th">پایه دهم</option>
+                        <option value="11th">پایه یازدهم</option>
+                        <option value="12th">پایه دوازدهم</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>رشته <span style="color:var(--danger-red)">*</span></label>
+                    <select id="s-track" required>
+                        <option value="science">علوم تجربی</option>
+                        <option value="math">ریاضی و فیزیک</option>
+                        <option value="humanities">علوم انسانی</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>نام کاربری (انگلیسی) <span style="color:var(--danger-red)">*</span></label>
+                    <input type="text" id="s-username" required dir="ltr">
+                </div>
+                <div class="input-group">
+                    <label>رمز عبور <span style="color:var(--danger-red)">*</span></label>
+                    <input type="text" id="s-password" required dir="ltr">
+                </div>
+                <div class="input-group">
+                    <label>شماره موبایل</label>
+                    <input type="tel" id="s-mobile" dir="ltr" placeholder="09123456789">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px; justify-content: center;">ساخت دانش‌آموز</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentCounselor = null;
+        let allUsers = [];
+        const SUBJECT_FA = {
+            "Math": "ریاضی", "Physics": "فیزیک", "Chemistry": "شیمی",
+            "Biology": "زیست‌شناسی", "Farsi": "فارسی", "Arabic": "عربی",
+            "English": "زبان", "Religious": "دینی"
+        };
+        const TRACK_FA = {
+            "science": "علوم تجربی", "math": "ریاضی و فیزیک", "humanities": "علوم انسانی"
+        };
+        const GRADE_FA = {
+            "10th": "دهم", "11th": "یازدهم", "12th": "دوازدهم"
+        };
+
+        function toPersianDigits(str) { return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const userStr = localStorage.getItem('studybox_current_user');
+
+            if (!userStr) { window.location.href = 'landing.html'; return; }
+
+            currentCounselor = JSON.parse(userStr);
+            if (currentCounselor.role !== 'counselor' && currentCounselor.role !== 'admin' && currentCounselor.role !== 'owner') {
+                showToast('دسترسی رد شد.', 'error');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            document.getElementById('counselor-avatar').innerText = (currentCounselor.firstname || 'م').charAt(0);
+            const __adminLink = document.getElementById('nav-admin-link');
+            if (__adminLink && (currentCounselor.role === 'admin' || currentCounselor.role === 'owner')) {
+                __adminLink.style.display = '';
+            }
+            if (localStorage.getItem('studybox_theme') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+
+            loadStudents();
+        });
+
+        async function loadStudents() {
+            const grid = document.getElementById('students-grid');
+            grid.innerHTML = '';
+
+            let profiles = [];
+            if (window.appwrite && window.appwrite.tablesDB) {
+                try {
+                    const res = await window.appwrite.tablesDB.listRows({
+                        databaseId: window.appwrite.DB_ID,
+                        tableId: window.appwrite.COL_ID,
+                        queries: [window.appwrite.Query.equal('type', 'profile'), window.appwrite.Query.limit(200)]
+                    });
+                    profiles = (res.rows || []).map(r => {
+                        try { return JSON.parse(r.payload); } catch { return null; }
+                    }).filter(Boolean);
+                } catch (e) { console.warn('loadStudents error:', e); }
+            }
+
+            const myStudents = profiles.filter(u =>
+                u.role === 'student' &&
+                (u.counselorId === currentCounselor.username || u.counselorId === currentCounselor.id)
+            );
+
+            window.__counselorStudents = myStudents;
+
+            if (myStudents.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 50px;">هیچ دانش‌آموزی به شما تخصیص داده نشده.</div>`;
+                return;
+            }
+
+            renderStudentCards(myStudents);
+        }
+
+        function renderStudentCards(students) {
+            const grid = document.getElementById('students-grid');
+            grid.innerHTML = '';
+
+            if (students.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 50px;">هیچ نتیجه‌ای پیدا نشد.</div>`;
+                return;
+            }
+
+            students.forEach(student => {
+                const uid = student.id || student.$id || '';
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                card.innerHTML = `
+                    <div class="student-header">
+                        <div class="student-avatar">${(student.firstname || '?').charAt(0)}</div>
+                        <div class="student-info">
+                            <h3>${student.firstname || ''} ${student.lastname || ''}</h3>
+                            <p>@${student.username} • ${GRADE_FA[student.grade] || student.grade || '-'}</p>
+                            ${student.mobile ? `<p style="direction: ltr; font-family: monospace; font-size: 12px; color: var(--accent-blue); margin-top: 4px;">📱 ${student.mobile}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="student-stats">
+                        <div class="s-stat"><h4>${TRACK_FA[student.track] || student.track || '-'}</h4><p>رشته</p></div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="index.html?student=${student.username}&uid=${uid}" class="btn-manage">
+                            <i data-lucide="layout-dashboard"></i> مدیریت و مشاهده گزارش‌ها
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function filterStudents() {
+            const query = document.getElementById('counselor-search').value.toLowerCase();
+            if (!window.__counselorStudents) return;
+
+            const filtered = window.__counselorStudents.filter(s =>
+                (s.firstname || '').toLowerCase().includes(query)
+                || (s.lastname || '').toLowerCase().includes(query)
+                || (s.username || '').toLowerCase().includes(query)
+                || (s.mobile || '').includes(query)
+            );
+
+            renderStudentCards(filtered);
+        }
+
+        function openAddStudentModal() { document.getElementById('add-student-modal').classList.add('active'); }
+        function closeAddStudentModal() { document.getElementById('add-student-modal').classList.remove('active'); }
+
+        async function saveNewStudent(e) {
+            e.preventDefault();
+
+            const firstname = document.getElementById('s-firstname').value.trim();
+            const lastname = document.getElementById('s-lastname').value.trim();
+            const grade = document.getElementById('s-grade').value;
+            const track = document.getElementById('s-track').value;
+            const username = document.getElementById('s-username').value.trim().toLowerCase();
+            const password = document.getElementById('s-password').value;
+            const mobileRaw = document.getElementById('s-mobile').value.trim();
+
+            if (!/^[a-zA-Z0-9._-]+$/.test(username)) {
+                showToast('نام کاربری باید فقط شامل حروف انگلیسی، عدد، نقطه یا خط تیره باشد.', 'error');
+                return;
+            }
+
+            let mobile = mobileRaw.replace(/[\s-]/g, '');
+            if (mobile) {
+                if (!/^(?:\+98|0098|98|0)?9\d{9}$/.test(mobile)) {
+                    showToast('شماره موبایل معتبر وارد کن (مثلاً 09123456789)', 'error');
+                    return;
+                }
+                if (mobile.startsWith('+98')) mobile = '0' + mobile.slice(3);
+                else if (mobile.startsWith('0098')) mobile = '0' + mobile.slice(4);
+                else if (mobile.startsWith('98') && mobile.length === 12) mobile = '0' + mobile.slice(2);
+                else if (!mobile.startsWith('0')) mobile = '0' + mobile;
+            }
+
+            let aw = window.appwrite;
+            let tries = 0;
+            while (!aw && tries < 40) {
+                await new Promise(r => setTimeout(r, 100));
+                aw = window.appwrite;
+                tries++;
+            }
+            if (!aw || !aw.functions) {
+                showToast('کلاینت توابع Appwrite لود نشده!', 'error');
+                return;
+            }
+
+            const email = window.usernameToEmail(username);
+
+            try {
+                const payloadStr = JSON.stringify({
+                    email: email, password: password,
+                    name: `${firstname} ${lastname}`.trim(),
+                    username: username, firstname: firstname, lastname: lastname,
+                    role: 'student', grade: grade, track: track,
+                    counselorId: currentCounselor.username,
+                    mobile: mobile || null
+                });
+
+                let execution;
+                try {
+                    execution = await aw.functions.createExecution({
+                        functionId: 'create-user',
+                        body: payloadStr,
+                        async: false
+                    });
+                } catch (err) {
+                    execution = await aw.functions.createExecution('create-user', payloadStr, false);
+                }
+
+                let data = null;
+                try {
+                    data = JSON.parse(execution.responseBody || '{}');
+                } catch (parseErr) {
+                    showToast('خطا در پردازش پاسخ سرور', 'error');
+                    return;
+                }
+
+                if (!data.success) {
+                    showToast(data.error || 'خطا در ساخت دانش‌آموز', 'error');
+                    return;
+                }
+
+                showToast('دانش‌آموز ساخته شد و به شما تخصیص یافت!', 'success');
+                closeAddStudentModal();
+                const form = document.querySelector('#add-student-modal form');
+                if (form) form.reset();
+                await loadStudents();
+            } catch (err) {
+                console.error(err);
+                showToast('خطا در ساخت دانش‌آموز: ' + (err.message || err), 'error');
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            localStorage.setItem('studybox_theme', isLight ? 'light' : 'dark');
+            lucide.createIcons();
+        }
+
+        function logout() {
+            showConfirm('خروج', 'آیا مطمئنید که می‌خواهید خارج شوید؟', () => {
+                localStorage.removeItem('studybox_current_user');
+                window.location.href = 'landing.html';
+            });
+        }
+    </script>
+    <script src="support-widget.js"></script>
+</body>
+</html>

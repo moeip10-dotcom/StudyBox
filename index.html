@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudyBox</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
-    
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="module" src="appwrite-config.js"></script>
 </head>
 <body>
-    <!-- آسمان پرستاره -->
     <div class="space-bg">
         <div class="nebula"></div>
         <div class="stars stars-1"></div>
@@ -30,7 +29,6 @@
             <span id="storage-indicator" class="storage-indicator indicator-cache" title="Storage mode"></span>
         </div>
 
-        <!-- منوی اصلی -->
         <nav class="nav-menu">
             <div class="nav-item active" id="nav-planner" onclick="switchTab('planner', this)">
                 <i data-lucide="calendar"></i>
@@ -56,12 +54,20 @@
                 <i data-lucide="trophy"></i>
                 <span data-i18n="league">League</span>
             </div>
-            
-            <div class="nav-item" id="nav-settings-mobile" onclick="switchTab('settings', this)">
+            <div class="nav-item" id="nav-leaderboard" onclick="switchTab('leaderboard', this)">
+                <i data-lucide="crown"></i>
+                <span data-i18n="leaderboard">Leaderboard</span>
+            </div>
+            <div class="nav-item" id="nav-settings-mobile" onclick="switchTab('settings', this)" style="display: none !important;">
                 <i data-lucide="settings"></i>
                 <span data-i18n="settings">Settings</span>
             </div>
         </nav>
+
+        <div class="nav-item" onclick="window.location.href='dashboard.html'" style="margin-bottom: 10px; color: var(--accent-blue); background: rgba(56, 189, 248, 0.08);">
+            <i data-lucide="layout-dashboard"></i>
+            <span data-i18n="dashboard">Dashboard</span>
+        </div>
 
         <div class="settings" id="nav-settings" onclick="switchTab('settings', this)">
             <i data-lucide="settings"></i>
@@ -70,8 +76,8 @@
     </aside>
 
     <main class="main-content">
-        
-        <!-- Planner Header & Page -->
+
+        <!-- ===== PLANNER ===== -->
         <header class="top-header" id="planner-header">
             <div class="header-left">
                 <h1 data-i18n="planner">Planner</h1>
@@ -84,7 +90,6 @@
                     <button class="toggle-btn" id="btn-both" onclick="toggleView('both')" data-i18n="both">Both</button>
                     <button class="toggle-btn" id="btn-weekly" onclick="toggleView('weekly')" data-i18n="weekly">Weekly</button>
                 </div>
-                
                 <button class="btn-ghost" type="button" onclick="saveClasses()" data-i18n="saveClasses">
                     <i data-lucide="save"></i> Save Classes
                 </button>
@@ -110,11 +115,9 @@
                     <div class="section-title collapsible-header" style="margin-top: 30px;" onclick="toggleCompletedSessions()">
                         <i data-lucide="check-circle-2" style="color: #4ade80;"></i>
                         <h2 data-i18n="completedSessions">Completed Sessions</h2>
-                        
                         <button class="btn-ghost" onclick="event.stopPropagation(); openManualSessionModal()" style="margin-left: auto; margin-right: 10px; padding: 4px 10px; height: 30px; font-size: 13px; border-radius: 8px; color: var(--accent-blue); border-color: var(--accent-blue);" title="Add Manually">
                             <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
                         </button>
-
                         <i data-lucide="chevron-down" id="sessions-chevron" style="transition: 0.3s;"></i>
                     </div>
                     <div class="slot-list" id="sessions-list"></div>
@@ -130,7 +133,7 @@
             </div>
         </div>
 
-        <!-- Timer Header & Page -->
+        <!-- ===== TIMER ===== -->
         <header class="top-header" id="timer-header" style="display: none;">
             <div class="header-left">
                 <h1 data-i18n="timer">Timer</h1>
@@ -149,14 +152,12 @@
             <div class="timer-container">
                 <div class="timer-display" id="timer-display">45:00</div>
                 <div class="timer-subtitle" id="timer-subtitle" data-i18n="focusSession">Focus session · No subject</div>
-                
                 <div class="timer-presets">
                     <div class="preset-pill" onclick="setTimerPreset(25)" data-i18n="min25">25 min</div>
                     <div class="preset-pill active" onclick="setTimerPreset(45)" data-i18n="min45">45 min</div>
                     <div class="preset-pill" onclick="setTimerPreset(60)" data-i18n="min60">60 min</div>
                     <div class="preset-pill" onclick="openCustomTimerModal()" data-i18n="custom">Custom</div>
                 </div>
-
                 <div class="timer-actions">
                     <button class="btn-primary btn-timer" id="btn-start" onclick="startTimer()" type="button" data-i18n="start">
                         <i data-lucide="play"></i> Start
@@ -168,7 +169,6 @@
                         <i data-lucide="rotate-ccw"></i> Reset
                     </button>
                 </div>
-
                 <div class="timer-manual-inputs" id="manual-inputs-container">
                     <div class="input-row" style="gap: 10px; margin-bottom: 0;">
                         <div class="input-group">
@@ -189,7 +189,6 @@
                         <input type="text" id="manual-topic" dir="auto" placeholder="Topic (e.g. Calculus)">
                     </div>
                 </div>
-
                 <div class="timer-link-section">
                     <label class="switch">
                         <input type="checkbox" id="link-toggle" onchange="toggleLink()">
@@ -203,17 +202,15 @@
             </div>
         </div>
 
-        <!-- Report Header & Page -->
+        <!-- ===== REPORT ===== -->
         <header class="top-header" id="report-header" style="display: none;">
             <div class="header-left">
                 <h1 data-i18n="report">Report</h1>
                 <span class="divider">|</span>
                 <span class="date" id="report-date-display">Today</span>
-                
                 <button class="btn-ghost" id="btn-back-today" style="display: none; padding: 4px 12px; height: 32px; font-size: 12px;" onclick="goToToday()" data-i18n="backToToday">
                     <i data-lucide="arrow-left"></i> Back to Today
                 </button>
-
                 <div class="streak-badge" id="streak-badge" title="Current Streak">
                     <i data-lucide="flame" style="color: #f97316;"></i>
                     <span id="streak-count">0</span>
@@ -250,7 +247,6 @@
                         </table>
                     </div>
                 </div>
-                
                 <div class="report-right">
                     <div class="stat-card">
                         <div class="stat-icon blue"><i data-lucide="book-open"></i></div>
@@ -275,7 +271,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="card chart-card" style="margin-top: 24px; margin-bottom: 24px;">
                 <div class="chart-header">
                     <div class="card-header" style="margin-bottom: 0;">
@@ -290,10 +285,9 @@
                     <canvas id="activityChart"></canvas>
                 </div>
             </div>
-
             <div class="previous-reports" style="border-top: none; padding-top: 0; margin-top: 0;">
                 <h3>
-                    <i data-lucide="clock"></i> 
+                    <i data-lucide="clock"></i>
                     <span data-i18n="previousReports">Previous Reports</span>
                     <span style="font-size: 13px; color: var(--text-muted); font-weight: 500; margin-left: 8px;">(<span data-i18n="thisWeek">This Week</span>)</span>
                 </h3>
@@ -301,9 +295,9 @@
             </div>
         </div>
 
-        <!-- Goals Header & Page -->
+        <!-- ===== GOALS ===== -->
         <header class="top-header" id="goals-header" style="display: none;">
-            <div class="header-left" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px;">
+            <div class="header-left" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
                 <h1 data-i18n="goals">Goals</h1>
                 <span class="date" data-i18n="trackTargets">Track your study targets and celebrate your progress.</span>
                 <div class="goals-stats-badge" id="goals-stats-badge">
@@ -312,16 +306,15 @@
                 </div>
             </div>
             <div class="header-right">
-                <button class="btn-primary" type="button" onclick="openGoalModal()" style="padding: 10px 24px; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #c084fc);">
-                    <i data-lucide="plus"></i> <span data-i18n="addGoal">Add Goal</span>
+                <button class="btn-primary" type="button" onclick="openGoalModal()" style="padding: 10px 20px; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #c084fc); font-size: 14px;">
+                    <i data-lucide="plus" style="width: 16px !important; height: 16px !important; flex-shrink: 0;"></i>
+                    <span data-i18n="addGoal">Add Goal</span>
                 </button>
             </div>
         </header>
 
         <div id="goals-page" class="page-container" style="display: none;">
             <div class="goals-grid" id="goals-grid"></div>
-            
-            <!-- Empty State -->
             <div id="goals-empty-state" class="empty-state" style="display: none; margin-top: 30px; padding: 60px 30px;">
                 <div class="empty-icon-wrapper" style="position: relative; margin-bottom: 20px;">
                     <div style="position: absolute; inset: -20px; background: radial-gradient(circle, rgba(56,189,248,0.2) 0%, transparent 70%); border-radius: 50%;"></div>
@@ -335,7 +328,7 @@
             </div>
         </div>
 
-        <!-- League Header & Page -->
+        <!-- ===== LEAGUE ===== -->
         <header class="top-header" id="league-header" style="display: none;">
             <div class="header-left">
                 <h1 data-i18n="league">League</h1>
@@ -351,19 +344,16 @@
                     <div class="league-trophy-glow"></div>
                     <i data-lucide="trophy" class="league-trophy-icon"></i>
                 </div>
-
                 <div class="league-info">
                     <div class="league-badge-wrapper">
                         <div class="league-badge-icon"><i data-lucide="crown"></i></div>
                     </div>
                     <h2 id="league-name">Bronze League</h2>
                     <div class="league-level-text"><span data-i18n="level">Level</span> <span id="league-level">1</span></div>
-                    
                     <div class="xp-bar-container">
                         <div class="xp-bar-fill" id="league-xp-fill" style="width: 0%;"></div>
                     </div>
                     <div class="xp-text" id="league-xp-text">0 / 1000 XP</div>
-                    
                     <div class="league-quote" style="margin-top: 20px;">
                         <i data-lucide="star" style="width: 16px;"></i>
                         <span data-i18n="keepGoing">Keep going! You're doing great!</span>
@@ -379,27 +369,25 @@
                         <span class="stat-title" data-i18n="totalStudy">Total Study</span>
                         <span class="stat-value" id="league-total-study">0h</span>
                     </div>
-                    <div class="stat-trend positive"><i data-lucide="arrow-up-right"></i> +12%</div>
+                    <div class="stat-trend positive"><i data-lucide="arrow-up-right"></i> <span class="ltr-text">+12%</span></div>
                     <div class="stat-wave"></div>
                 </div>
-
                 <div class="league-stat-card stat-purple">
                     <div class="stat-icon-wrapper"><i data-lucide="pencil"></i></div>
                     <div class="stat-content">
                         <span class="stat-title" data-i18n="totalExercises">Total Exercises</span>
                         <span class="stat-value" id="league-total-exercises">0</span>
                     </div>
-                    <div class="stat-trend positive"><i data-lucide="arrow-up-right"></i> +8%</div>
+                    <div class="stat-trend positive"><i data-lucide="arrow-up-right"></i> <span class="ltr-text">+8%</span></div>
                     <div class="stat-wave"></div>
                 </div>
-
                 <div class="league-stat-card stat-orange">
                     <div class="stat-icon-wrapper"><i data-lucide="flame"></i></div>
                     <div class="stat-content">
                         <span class="stat-title" data-i18n="currentStreak">Current Streak</span>
                         <span class="stat-value" id="league-streak">0 <span style="font-size: 14px; font-weight: normal;">Days</span></span>
                     </div>
-                    <div class="stat-trend positive"><i data-lucide="arrow-up-right"></i> +1</div>
+                    <div class="stat-trend positive"><i data-lucide="arrow-up-right"></i> <span class="ltr-text">+1</span></div>
                     <div class="stat-wave"></div>
                 </div>
             </div>
@@ -417,7 +405,72 @@
             </div>
         </div>
 
-        <!-- Settings Header & Page -->
+        <!-- ===== LEADERBOARD ===== -->
+        <header class="top-header" id="leaderboard-header" style="display: none;">
+            <div class="header-left">
+                <h1 data-i18n="leaderboard">Leaderboard</h1>
+                <span class="divider">|</span>
+                <span class="date" data-i18n="lbHeaderSubtitle">StudyBox Champions</span>
+            </div>
+            <div class="header-right">
+                <button class="btn-ghost" onclick="window.refreshLeaderboard()" type="button">
+                    <i data-lucide="refresh-cw"></i> <span data-i18n="lbRefresh">Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <div id="leaderboard-page" class="page-container" style="display: none;">
+            <div class="lb-hero">
+                <div class="lb-hero-orbs">
+                    <div class="lb-hero-orb orb-a"></div>
+                    <div class="lb-hero-orb orb-b"></div>
+                    <div class="lb-hero-orb orb-c"></div>
+                </div>
+                <div class="lb-hero-content">
+                    <div class="lb-hero-icon"><i data-lucide="crown"></i></div>
+                    <h2 class="lb-hero-title" data-i18n="leaderboard">Leaderboard</h2>
+                    <p class="lb-hero-sub" data-i18n="lbHeroSub">Compete with the best of StudyBox, outpace others, and earn glory!</p>
+                </div>
+            </div>
+
+            <div class="lb-controls">
+                <div class="lb-control-group">
+                    <div class="lb-control-label"><i data-lucide="calendar"></i> <span data-i18n="lbTimeRange">Time Range</span></div>
+                    <div class="lb-period-tabs">
+                        <button class="lb-period-tab active" data-period="daily" onclick="setLbPeriod('daily')" data-i18n="lbToday">Today</button>
+                        <button class="lb-period-tab" data-period="weekly" onclick="setLbPeriod('weekly')" data-i18n="lbThisWeek">This Week</button>
+                        <button class="lb-period-tab" data-period="monthly" onclick="setLbPeriod('monthly')" data-i18n="lbThisMonth">This Month</button>
+                        <button class="lb-period-tab" data-period="all" onclick="setLbPeriod('all')" data-i18n="lbAllTime">All Time</button>
+                    </div>
+                </div>
+                <div class="lb-control-group">
+                    <div class="lb-control-label"><i data-lucide="trophy"></i> <span data-i18n="lbMetric">Metric</span></div>
+                    <div class="lb-metric-tabs">
+                        <button class="lb-metric-tab active" data-metric="xp" onclick="setLbMetric('xp')"><i data-lucide="zap"></i> <span data-i18n="lbXP">XP</span></button>
+                        <button class="lb-metric-tab" data-metric="study" onclick="setLbMetric('study')"><i data-lucide="clock"></i> <span data-i18n="lbStudy">Study</span></button>
+                        <button class="lb-metric-tab" data-metric="exercises" onclick="setLbMetric('exercises')"><i data-lucide="pencil"></i> <span data-i18n="lbExercises">Exercises</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lb-podium-wrap">
+                <div class="lb-podium" id="lb-podium"></div>
+            </div>
+
+            <div class="lb-rest-section">
+                <div class="lb-rest-header">
+                    <span class="lb-rh-rank" data-i18n="lbRank">Rank</span>
+                    <span class="lb-rh-user" data-i18n="lbUser">User</span>
+                    <span class="lb-rh-league" data-i18n="lbLeague">League</span>
+                    <span class="lb-rh-value" data-i18n="lbScore">Score</span>
+                </div>
+                <div class="lb-rest-list" id="lb-rest-list"></div>
+            </div>
+
+            <div class="lb-current-pin" id="lb-current-pin" style="display: none;"></div>
+        </div>
+
+        <!-- ===== SETTINGS ===== -->
         <header class="top-header" id="settings-header" style="display: none;">
             <div class="header-left">
                 <h1 data-i18n="settings">Settings</h1>
@@ -483,7 +536,6 @@
                         </button>
                     </div>
                 </div>
-                
                 <div class="setting-row">
                     <div class="setting-info">
                         <span class="setting-title" data-i18n="language">Language</span>
@@ -494,7 +546,6 @@
                         <button class="lang-btn" id="btn-lang-fa" onclick="changeLanguage('fa')">فارسی</button>
                     </div>
                 </div>
-                
                 <div class="setting-row">
                     <div class="setting-info">
                         <span class="setting-title" data-i18n="calendarSystem">Calendar System</span>
@@ -505,7 +556,6 @@
                         <option value="gregorian" data-i18n="gregorian">Gregorian</option>
                     </select>
                 </div>
-
                 <div class="setting-row">
                     <div class="setting-info">
                         <span class="setting-title" data-i18n="username">Username</span>
@@ -556,7 +606,29 @@
 
             <div class="card" style="max-width: 600px; margin: 0 auto 24px auto; width: 100%;">
                 <div class="card-header">
-                    <i data-lucide="calendar"></i> <span data-i18n="plannerSettings">Planner Settings</span>
+                    <i data-lucide="user"></i> <span data-i18n="profileSettings">Profile Settings</span>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-title" data-i18n="myGrade">My Grade</span>
+                        <span class="setting-desc" data-i18n="myGradeDesc">Your current grade level</span>
+                    </div>
+                    <select id="setting-user-grade" class="settings-input" style="width: 150px;" onchange="saveProfileSettings()">
+                        <option value="10th" data-i18n="grade10">10th Grade</option>
+                        <option value="11th" data-i18n="grade11">11th Grade</option>
+                        <option value="12th" data-i18n="grade12">12th Grade</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <span class="setting-title" data-i18n="myTrack">My Track (رشته)</span>
+                        <span class="setting-desc" data-i18n="myTrackDesc">Your field of study</span>
+                    </div>
+                    <select id="setting-user-track" class="settings-input" style="width: 150px;" onchange="saveProfileSettings()">
+                        <option value="science">علوم تجربی</option>
+                        <option value="math">ریاضی و فیزیک</option>
+                        <option value="humanities">علوم انسانی</option>
+                    </select>
                 </div>
                 <div class="setting-row">
                     <div class="setting-info">
@@ -567,17 +639,6 @@
                         <option value="daily" data-i18n="daily">Daily</option>
                         <option value="weekly" data-i18n="weekly">Weekly</option>
                         <option value="both" data-i18n="both">Both</option>
-                    </select>
-                </div>
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <span class="setting-title" data-i18n="defaultGrade">Default Grade</span>
-                        <span class="setting-desc" data-i18n="defaultGradeDesc">Pre-selected grade for new slots</span>
-                    </div>
-                    <select id="setting-default-grade" class="settings-input" style="width: 150px;" onchange="savePlannerSettings()">
-                        <option value="10th" data-i18n="grade10">10th Grade</option>
-                        <option value="11th" data-i18n="grade11">11th Grade</option>
-                        <option value="12th" data-i18n="grade12">12th Grade</option>
                     </select>
                 </div>
             </div>
@@ -616,7 +677,7 @@
             </div>
         </div>
 
-        <!-- Archive Header & Page -->
+        <!-- ===== ARCHIVE ===== -->
         <header class="top-header" id="archive-header" style="display: none;">
             <div class="header-left">
                 <h1 data-i18n="archive">Archive</h1>
@@ -642,11 +703,9 @@
                             </div>
                             <button class="nav-arrow" onclick="nextArchiveMonth()"><i data-lucide="chevron-right"></i></button>
                         </div>
-                        
                         <div class="calendar-weekdays" id="archive-weekdays"></div>
                         <div class="calendar-grid" id="archive-days-grid"></div>
                     </div>
-
                     <div class="archive-summaries">
                         <div class="card summary-card month-summary">
                             <div class="summary-header">
@@ -656,11 +715,8 @@
                                 <div class="s-stat"><span class="s-val" id="arch-month-study">0h</span><span class="s-lbl" data-i18n="study">Study</span></div>
                                 <div class="s-stat"><span class="s-val" id="arch-month-exercises">0</span><span class="s-lbl" data-i18n="exercises">Exercises</span></div>
                             </div>
-                            <div class="summary-top">
-                                <span data-i18n="topSubject">Top Subject</span>: <strong id="arch-month-top">-</strong>
-                            </div>
+                            <div class="summary-top"><span data-i18n="topSubject">Top Subject</span>: <strong id="arch-month-top">-</strong></div>
                         </div>
-
                         <div class="card summary-card all-summary">
                             <div class="summary-header">
                                 <i data-lucide="award"></i> <span data-i18n="allTime">All Time</span>
@@ -669,18 +725,15 @@
                                 <div class="s-stat"><span class="s-val" id="arch-all-study">0h</span><span class="s-lbl" data-i18n="study">Study</span></div>
                                 <div class="s-stat"><span class="s-val" id="arch-all-exercises">0</span><span class="s-lbl" data-i18n="exercises">Exercises</span></div>
                             </div>
-                            <div class="summary-top">
-                                <span data-i18n="topSubject">Top Subject</span>: <strong id="arch-all-top">-</strong>
-                            </div>
+                            <div class="summary-top"><span data-i18n="topSubject">Top Subject</span>: <strong id="arch-all-top">-</strong></div>
                         </div>
                     </div>
                 </div>
-
                 <div class="archive-right">
                     <div class="archive-day-stats" id="archive-day-stats-container"></div>
                     <div class="card archive-report-card" id="archive-report-container">
                         <div class="card-header">
-                            <i data-lucide="file-text"></i> 
+                            <i data-lucide="file-text"></i>
                             <span id="archive-report-title">Report</span>
                         </div>
                         <div class="archive-report-body" id="archive-report-body">
@@ -720,7 +773,6 @@
                     </td>
                 </tr>
             </table>
-            
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
                 <tr>
                     <td style="width: 33.33%; padding: 15px; text-align: center; background: #f0f9ff; border-radius: 8px;">
@@ -739,7 +791,6 @@
                     </td>
                 </tr>
             </table>
-
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
                 <thead>
                     <tr style="background: #f8fafc; color: #475569;">
@@ -752,7 +803,6 @@
                 </thead>
                 <tbody id="pdf-table-body"></tbody>
             </table>
-
             <div style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 50px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
                 تولید شده توسط StudyBox
             </div>
@@ -776,12 +826,10 @@
             </div>
             <div class="modal-body" style="gap: 18px;">
                 <input type="hidden" id="goal-id">
-                
                 <div class="input-group">
                     <label data-i18n="goalTitle">Goal Title</label>
                     <input type="text" id="goal-title" placeholder="e.g. Study 20 hours of Biology">
                 </div>
-
                 <div class="input-group">
                     <label data-i18n="goalType">Goal Type</label>
                     <div class="goal-type-selector">
@@ -796,7 +844,6 @@
                         </button>
                     </div>
                 </div>
-
                 <div class="input-row">
                     <div class="input-group">
                         <label data-i18n="targetAmount">Target Amount</label>
@@ -807,7 +854,6 @@
                         <input type="date" id="goal-start-date">
                     </div>
                 </div>
-
                 <div class="input-row">
                     <div class="input-group">
                         <label data-i18n="duration">مدت زمان</label>
@@ -823,7 +869,6 @@
                         <input type="date" id="goal-end-date">
                     </div>
                 </div>
-
                 <div class="input-row">
                     <div class="input-group">
                         <label data-i18n="grade">Grade</label>
@@ -883,7 +928,6 @@
             </div>
             <div class="modal-body">
                 <input type="hidden" id="slot-id">
-                
                 <div class="input-group">
                     <label data-i18n="dayOfWeek">Day of Week</label>
                     <select id="slot-day">
@@ -896,7 +940,36 @@
                         <option value="6" data-i18n="friday">Friday</option>
                     </select>
                 </div>
-
+                <div class="input-group" id="slot-grade-track-row" style="display: none;">
+                    <label data-i18n="grade">Grade</label>
+                    <select id="slot-grade" onchange="updateSubjectsDropdown()">
+                        <option value="10th" data-i18n="grade10">10th Grade (دهم)</option>
+                        <option value="11th" data-i18n="grade11">11th Grade (یازدهم)</option>
+                        <option value="12th" data-i18n="grade12">12th Grade (دوازدهم)</option>
+                    </select>
+                </div>
+                <div class="input-group" id="grade-subject-group">
+                    <label data-i18n="subject">Subject</label>
+                    <select id="slot-subject-select" onchange="onSubjectChange()"></select>
+                    <input type="text" id="slot-subject-custom" dir="auto" placeholder="Type custom subject..." style="display: none; margin-top: 8px;" oninput="updateColorFromSubject()">
+                </div>
+                <div class="input-group" id="topic-group">
+                    <label data-i18n="topic">Topic</label>
+                    <input type="text" id="slot-topic" dir="auto" placeholder="e.g. Calculus">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label data-i18n="type">Type</label>
+                        <select id="slot-type" onchange="toggleTypeFields()">
+                            <option value="Study" data-i18n="study">Study</option>
+                            <option value="Class" data-i18n="class">Class</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="auto-break-group" style="display: none;">
+                        <label data-i18n="autoBreak">Auto Break (mins)</label>
+                        <input type="number" id="slot-break" value="0" min="0" step="5" placeholder="e.g. 15" onfocus="this.select()">
+                    </div>
+                </div>
                 <div class="input-row" id="time-inputs-group" style="display: none;">
                     <div class="input-group">
                         <label data-i18n="startTime">Start Time</label>
@@ -941,68 +1014,26 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="input-row" id="grade-subject-group">
-                    <div class="input-group">
-                        <label data-i18n="grade">Grade</label>
-                        <select id="slot-grade" onchange="updateSubjectsDropdown()">
-                            <option value="10th" data-i18n="grade10">10th Grade (دهم)</option>
-                            <option value="11th" data-i18n="grade11">11th Grade (یازدهم)</option>
-                            <option value="12th" data-i18n="grade12">12th Grade (دوازدهم)</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label data-i18n="subject">Subject</label>
-                        <select id="slot-subject-select" onchange="onSubjectChange()"></select>
-                        <input type="text" id="slot-subject-custom" dir="auto" placeholder="Type custom subject..." style="display: none; margin-top: 8px;" oninput="updateColorFromSubject()">
-                    </div>
-                </div>
-
-                <div class="input-group" id="topic-group">
-                    <label data-i18n="topic">Topic</label>
-                    <input type="text" id="slot-topic" dir="auto" placeholder="e.g. Calculus">
-                </div>
-
-                <div class="input-row">
-                    <div class="input-group">
-                        <label data-i18n="type">Type</label>
-                        <select id="slot-type" onchange="toggleTypeFields()">
-                            <option value="Study" data-i18n="study">Study</option>
-                            <option value="Class" data-i18n="class">Class</option>
-                        </select>
-                    </div>
-                    <div class="input-group" id="auto-break-group" style="display: none;">
-                        <label data-i18n="autoBreak">Auto Break (mins)</label>
-                        <input type="number" id="slot-break" value="0" min="0" step="5" placeholder="e.g. 15" onfocus="this.select()">
-                    </div>
-                </div>
-
-                <!-- بخش زمان و تست پیشنهادی (مخصوص Study) -->
                 <div id="study-target-group" style="display: flex; flex-direction: column; gap: 16px;">
                     <div class="input-group">
                         <label data-i18n="suggestedTime">Suggested Study Time</label>
-                        <div class="input-row" style="gap: 10px; align-items: center; margin-bottom: 0;">
-                            <div style="flex: 1;">
-                                <input type="number" id="slot-suggested-h" value="1" min="0" max="23" style="text-align:center;" placeholder="0">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="flex: 1; position: relative;">
+                                <input type="number" id="slot-suggested-h" value="1" min="0" max="23" placeholder="0" style="text-align:center; padding-left: 38px; padding-right: 12px;">
+                                <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--text-muted); pointer-events: none;">ساعت</span>
                             </div>
-                            <span style="font-weight:bold; color:var(--text-muted); font-size: 20px;">:</span>
-                            <div style="flex: 1;">
-                                <input type="number" id="slot-suggested-m" value="0" min="0" max="59" style="text-align:center;" placeholder="00">
+                            <span style="font-weight: bold; color: var(--text-muted); font-size: 20px; opacity: 0.5;">:</span>
+                            <div style="flex: 1; position: relative;">
+                                <input type="number" id="slot-suggested-m" value="0" min="0" max="59" placeholder="00" style="text-align:center; padding-left: 42px; padding-right: 12px;">
+                                <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 700; color: var(--text-muted); pointer-events: none;">دقیقه</span>
                             </div>
-                        </div>
-                        <div style="display:flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--text-muted);">
-                            <span style="flex:1; text-align:center;" data-i18n="hours">Hours</span>
-                            <span style="width: 15px;"></span>
-                            <span style="flex:1; text-align:center;" data-i18n="minutes">Minutes</span>
                         </div>
                     </div>
-
                     <div class="input-group">
                         <label data-i18n="suggestedEx">Suggested Exercises</label>
                         <input type="number" id="slot-suggested-ex" value="0" min="0" style="text-align:center;">
                     </div>
                 </div>
-
                 <div class="input-group">
                     <label data-i18n="colorTag">Color Tag</label>
                     <div class="color-palette" id="color-palette"></div>
@@ -1260,10 +1291,42 @@
         </div>
     </div>
 
+    <!-- Study Log Modal -->
+    <div class="modal-overlay" id="study-log-modal" style="z-index: 2500;">
+        <div class="modal-content" style="width: 400px; text-align: center;">
+            <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0;">
+                <h2 style="color: var(--accent-blue);" id="study-log-title">Complete Study</h2>
+            </div>
+            <div class="modal-body" style="padding-top: 10px;">
+                <div style="background: var(--bg-color); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 15px;">
+                    <div id="study-log-subject" style="font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 5px;"></div>
+                    <div id="study-log-target" style="font-size: 13px; color: var(--text-muted);"></div>
+                </div>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;" data-i18n="actualStudyPrompt">How much did you actually study?</p>
+                <div class="input-row" style="margin-bottom: 15px;">
+                    <div class="input-group" style="text-align:center;">
+                        <label data-i18n="hours">Hours</label>
+                        <input type="number" id="study-log-h" value="0" min="0" max="23" style="text-align:center; font-size:20px; font-family:monospace;" onfocus="this.select()">
+                    </div>
+                    <div class="input-group" style="text-align:center;">
+                        <label data-i18n="minutes">Minutes</label>
+                        <input type="number" id="study-log-m" value="0" min="0" max="59" style="text-align:center; font-size:20px; font-family:monospace;" onfocus="this.select()">
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;" data-i18n="actualExPrompt">How many exercises did you solve?</p>
+                <input type="number" id="study-log-ex" value="0" min="0" style="text-align:center; font-size:24px; font-family:monospace; padding: 12px; width: 100%; background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; outline: none; font-weight: 700;" onfocus="this.select()">
+                <input type="hidden" id="study-log-id">
+            </div>
+            <div class="modal-footer" style="justify-content: center; border-top: none; padding-top: 10px; gap: 12px;">
+                <button class="btn-ghost" type="button" onclick="closeStudyLogModal()" data-i18n="cancel">Cancel</button>
+                <button class="btn-primary" type="button" onclick="saveStudyLog()" data-i18n="save">Save</button>
+            </div>
+        </div>
+    </div>
+
     <canvas id="confetti-canvas"></canvas>
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- Reconnect Bar (Moved to bottom with Z-index fix) -->
     <div id="file-reconnect-bar" class="file-reconnect-bar" style="display: none; z-index: 999999 !important; position: fixed !important; top: 0; left: 0; right: 0;">
         <div class="reconnect-content">
             <i data-lucide="file-warning"></i>
@@ -1281,42 +1344,11 @@
             </button>
         </div>
     </div>
-    <!-- Study Log Modal (ثبت گزارش درس شخصی) -->
-    <div class="modal-overlay" id="study-log-modal" style="z-index: 2500;">
-        <div class="modal-content" style="width: 400px; text-align: center;">
-            <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0;">
-                <h2 style="color: var(--accent-blue);" id="study-log-title">Complete Study</h2>
-            </div>
-            <div class="modal-body" style="padding-top: 10px;">
-                <div style="background: var(--bg-color); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 15px;">
-                    <div id="study-log-subject" style="font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 5px;"></div>
-                    <div id="study-log-target" style="font-size: 13px; color: var(--text-muted);"></div>
-                </div>
-                
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;" data-i18n="actualStudyPrompt">How much did you actually study?</p>
-                
-                <div class="input-row" style="margin-bottom: 15px;">
-                    <div class="input-group" style="text-align:center;">
-                        <label data-i18n="hours">Hours</label>
-                        <input type="number" id="study-log-h" value="0" min="0" max="23" style="text-align:center; font-size:20px; font-family:monospace;" onfocus="this.select()">
-                    </div>
-                    <div class="input-group" style="text-align:center;">
-                        <label data-i18n="minutes">Minutes</label>
-                        <input type="number" id="study-log-m" value="0" min="0" max="59" style="text-align:center; font-size:20px; font-family:monospace;" onfocus="this.select()">
-                    </div>
-                </div>
 
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;" data-i18n="actualExPrompt">How many exercises did you solve?</p>
-                <input type="number" id="study-log-ex" value="0" min="0" style="text-align:center; font-size:24px; font-family:monospace; padding: 12px; width: 100%; background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; outline: none; font-weight: 700;" onfocus="this.select()">
-                <input type="hidden" id="study-log-id">
-            </div>
-            <div class="modal-footer" style="justify-content: center; border-top: none; padding-top: 10px; gap: 12px;">
-                <button class="btn-ghost" type="button" onclick="closeStudyLogModal()" data-i18n="cancel">Cancel</button>
-                <button class="btn-primary" type="button" onclick="saveStudyLog()" data-i18n="save">Save</button>
-            </div>
-        </div>
-    </div>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="lucide.min.js"></script>
     <script src="app.js"></script>
+    <script src="toast.js"></script>
+    <script src="appwrite-sync.js"></script>
+    <script src="readonly-guard.js"></script>
 </body>
 </html>

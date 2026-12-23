@@ -15,28 +15,71 @@ const FINGLISH_MAP = {
 };
 
 const SUBJECTS_DATA = {
-    "10th": [
-        { en: "Biology", fa: "زیست‌شناسی" }, { en: "Physics", fa: "فیزیک" }, 
-        { en: "Chemistry", fa: "شیمی" }, { en: "Math", fa: "ریاضی" }
-    ],
-    "11th": [
-        { en: "Biology", fa: "زیست‌شناسی" }, { en: "Physics", fa: "فیزیک" }, 
-        { en: "Chemistry", fa: "شیمی" }, { en: "Math", fa: "ریاضی" }, 
-        { en: "Geology", fa: "زمین‌شناسی" }
-    ],
-    "12th": {
-        "General": [
-            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, 
-            { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" }, 
-            { en: "Hoviat", fa: "هویت" }, { en: "Salamat", fa: "سلامت" },
-            { en: "Counseling", fa: "مشاوره" }
+    "10th": {
+        "science": [
+            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" },
+            { en: "Biology", fa: "زیست‌شناسی" }, { en: "Physics", fa: "فیزیک" }, { en: "Chemistry", fa: "شیمی" }, { en: "Math", fa: "ریاضی" }
         ],
-        "Specialized": [
-            { en: "Biology", fa: "زیست‌شناسی" }, { en: "Physics", fa: "فیزیک" }, 
-            { en: "Chemistry", fa: "شیمی" }, { en: "Math", fa: "ریاضی" }
+        "math": [
+            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" },
+            { en: "Math", fa: "ریاضی" }, { en: "Physics", fa: "فیزیک" }, { en: "Chemistry", fa: "شیمی" }, { en: "Geometry", fa: "هندسه" }
+        ],
+        "humanities": [
+            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" },
+            { en: "Literature", fa: "ادبیات" }, { en: "History", fa: "تاریخ" }, { en: "Geography", fa: "جغرافیا" }, { en: "Logic", fa: "منطق" }
         ]
+    },
+    "11th": {
+        "science": [
+            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" },
+            { en: "Biology", fa: "زیست‌شناسی" }, { en: "Physics", fa: "فیزیک" }, { en: "Chemistry", fa: "شیمی" }, { en: "Math", fa: "ریاضی" }, { en: "Geology", fa: "زمین‌شناسی" }
+        ],
+        "math": [
+            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" },
+            { en: "Math", fa: "حسابان" }, { en: "Physics", fa: "فیزیک" }, { en: "Chemistry", fa: "شیمی" }, { en: "Geometry", fa: "هندسه" }, { en: "Statistics", fa: "آمار" }
+        ],
+        "humanities": [
+            { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" },
+            { en: "Literature", fa: "ادبیات" }, { en: "History", fa: "تاریخ" }, { en: "Geography", fa: "جغرافیا" }, { en: "Sociology", fa: "جامعه‌شناسی" }, { en: "Psychology", fa: "روان‌شناسی" }
+        ]
+    },
+    "12th": {
+        "science": {
+            "General": [
+                { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" }, 
+                { en: "Hoviat", fa: "هویت" }, { en: "Salamat", fa: "سلامت" }, { en: "Counseling", fa: "مشاوره" }
+            ],
+            "Specialized": [
+                { en: "Biology", fa: "زیست‌شناسی" }, { en: "Physics", fa: "فیزیک" }, { en: "Chemistry", fa: "شیمی" }, { en: "Math", fa: "ریاضی" }
+            ]
+        },
+        "math": {
+            "General": [
+                { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" }, 
+                { en: "Hoviat", fa: "هویت" }, { en: "Salamat", fa: "سلامت" }, { en: "Counseling", fa: "مشاوره" }
+            ],
+            "Specialized": [
+                { en: "Math", fa: "حسابان" }, { en: "Physics", fa: "فیزیک" }, { en: "Chemistry", fa: "شیمی" }, { en: "Geometry", fa: "هندسه" }, { en: "Discrete", fa: "گسسته" }, { en: "Statistics", fa: "آمار" }
+            ]
+        },
+        "humanities": {
+            "General": [
+                { en: "Farsi", fa: "فارسی" }, { en: "Arabic", fa: "عربی" }, { en: "Religious", fa: "دینی" }, { en: "English", fa: "زبان" }, 
+                { en: "Hoviat", fa: "هویت" }, { en: "Salamat", fa: "سلامت" }, { en: "Counseling", fa: "مشاوره" }
+            ],
+            "Specialized": [
+                { en: "Literature", fa: "ادبیات" }, { en: "History", fa: "تاریخ" }, { en: "Geography", fa: "جغرافیا" }, { en: "Sociology", fa: "جامعه‌شناسی" }, { en: "Economics", fa: "اقتصاد" }, { en: "Logic", fa: "فلسفه و منطق" }, { en: "Psychology", fa: "روان‌شناسی" }
+            ]
+        }
     }
 };
+
+// لیست رشته‌ها برای نمایش در منوها
+const TRACKS_DATA = [
+    { id: "science", en: "Experimental Sciences", fa: "علوم تجربی" },
+    { id: "math", en: "Math & Physics", fa: "ریاضی و فیزیک" },
+    { id: "humanities", en: "Humanities", fa: "علوم انسانی" }
+];
 
 const TRANSLATIONS = {
     en: {
@@ -108,7 +151,20 @@ const TRANSLATIONS = {
         hours: "Hours",
         minutes: "Minutes",
         suggestedEx: "Suggested Exercises",        startDate: "Start Date", endDate: "End Date", duration: "Duration",
-        oneWeek: "1 Week", oneMonth: "1 Month", threeMonths: "3 Months", customDuration: "Custom",
+        oneWeek: "1 Week", oneMonth: "1 Month", threeMonths: "3 Months", customDuration: "Custom",        leaderboard: "Leaderboard", dashboard: "Dashboard",
+        leaderboard: "Leaderboard", dashboard: "Dashboard",
+lbHeaderSubtitle: "StudyBox Champions", lbRefresh: "Refresh",
+lbHeroSub: "Compete with the best of StudyBox, outpace others, and earn glory!",
+lbTimeRange: "Time Range", lbMetric: "Metric",
+lbToday: "Today", lbThisWeek: "This Week", lbThisMonth: "This Month", lbAllTime: "All Time",
+lbXP: "XP", lbStudy: "Study", lbExercises: "Exercises",
+lbRank: "Rank", lbUser: "User", lbLeague: "League", lbScore: "Score",
+lbEmptyTitle: "No activity in this period yet",
+lbEmptyDesc: "Be the first to start! 🚀",
+lbGoPlanner: "Go to Planner", lbLoading: "Loading...",
+lbErrorLoad: "Error loading", lbErrorCompute: "Error in calculation",
+lbOnlyThree: "Only 3 users had activity in this period ✨",
+lbYou: "You", lbLevel: "Level", lbRefreshed: "Leaderboard updated",
     },
         fa: {
         planner: "برنامه‌ریز", timer: "تایمر", report: "گزارش", settings: "تنظیمات", goals: "اهداف",
@@ -180,13 +236,29 @@ const TRANSLATIONS = {
         hours: "ساعت",
         minutes: "دقیقه",
         suggestedEx: "تعداد تست پیشنهادی",        startDate: "تاریخ شروع", endDate: "تاریخ پایان", duration: "مدت زمان",
-        oneWeek: "یک هفته", oneMonth: "یک ماه", threeMonths: "سه ماه", customDuration: "دلخواه",
+        oneWeek: "یک هفته", oneMonth: "یک ماه", threeMonths: "سه ماه", customDuration: "دلخواه",        leaderboard: "جدول قهرمانان", dashboard: "داشبورد",leaderboard: "جدول قهرمانان", dashboard: "داشبورد",
+lbHeaderSubtitle: "قهرمانان StudyBox", lbRefresh: "بروزرسانی",
+lbHeroSub: "با بهترین‌های StudyBox رقابت کن، از بقیه جلو بزن و افتخار کسب کن!",
+lbTimeRange: "بازه زمانی", lbMetric: "معیار",
+lbToday: "امروز", lbThisWeek: "این هفته", lbThisMonth: "این ماه", lbAllTime: "کل",
+lbXP: "XP", lbStudy: "مطالعه", lbExercises: "تست",
+lbRank: "رتبه", lbUser: "کاربر", lbLeague: "لیگ", lbScore: "امتیاز",
+lbEmptyTitle: "هنوز هیچ فعالیتی در این بازه ثبت نشده",
+lbEmptyDesc: "اولین نفری باش که شروع می‌کنه! 🚀",
+lbGoPlanner: "برو به پلنر", lbLoading: "در حال بارگذاری...",
+lbErrorLoad: "خطا در بارگذاری", lbErrorCompute: "خطا در محاسبه",
+lbOnlyThree: "فقط ۳ نفر اول در این بازه فعالیت داشتن ✨",
+lbYou: "شما", lbLevel: "سطح", lbRefreshed: "جدول قهرمانان بروزرسانی شد",
     }
 };
 
-let currentLang = 'en';
+let currentLang = 'fa';
+let userGrade = '10th';
+let userTrack = 'science';
 let currentDayIndex = 0;
 let selectedColor = SUBJECT_COLORS[0];
+// تعیین اینکه اطلاعات چه کسی باید لود بشه
+let activeDataUser = 'default'; 
 let slots = [];
 let sessions = []; 
 let goals = [];
@@ -531,7 +603,9 @@ const FileStorage = {
             el.innerText = `📄 ${this.fileName}  ·  ${currentLang === 'fa' ? 'آخرین ذخیره' : 'Last saved'}: ${time}`;
         }
     },
+    
     updateUI() { updateStorageUI(); }
+    
 };
 
 function idbOpen() {
@@ -654,6 +728,7 @@ function updateStorageUI() {
     }
     
     if (window.lucide) lucide.createIcons();
+        if (window.updateSyncIndicator) window.updateSyncIndicator();
 }
 
 function applyLoadedData() {
@@ -805,10 +880,12 @@ document.addEventListener('keydown', (e) => {
 function playTimerSound(short = false) {
     if (localStorage.getItem('studybox_notifications') === '0') return;
     try {
-        const audio = new Audio('alarm.mp3');
-        audio.volume = short ? 0.4 : 0.9;
-        audio.play().catch(() => {});
-    } catch (e) {}
+        const audio = new Audio('timer-end.mp3');
+        audio.volume = 1.0;
+        audio.play().catch(err => console.warn('[TimerSound] play failed:', err));
+    } catch (e) {
+        console.warn('[TimerSound] error:', e);
+    }
 }
 
 function loadSettings() {
@@ -818,8 +895,8 @@ function loadSettings() {
     const savedUser = localStorage.getItem('studybox_username');
     if (savedUser) { const input = document.getElementById('settings-username'); if (input) input.value = savedUser; }
 
-    const savedLang = localStorage.getItem('studybox_lang') || 'en';
-        const savedCal = localStorage.getItem('studybox_calendar') || 'shamsi';
+    const savedLang = localStorage.getItem('studybox_lang') || 'fa';
+    const savedCal = localStorage.getItem('studybox_calendar') || 'shamsi';
     const calSelect = document.getElementById('setting-calendar');
     if (calSelect) calSelect.value = savedCal;
     currentLang = savedLang;
@@ -842,19 +919,53 @@ function loadSettings() {
     const brkInput = document.getElementById('setting-default-break');
     if (brkInput) brkInput.value = defaultBreakMinutes;
 
+    // 👇 لود کردن مقادیر پایه و رشته در Settings
+    const gradeSelect = document.getElementById('setting-user-grade');
+    if (gradeSelect) gradeSelect.value = userGrade;
+    const trackSelect = document.getElementById('setting-user-track');
+    if (trackSelect) trackSelect.value = userTrack;
+
     const savedView = localStorage.getItem('studybox_default_view') || 'daily';
     const viewSelect = document.getElementById('setting-default-view');
     if (viewSelect) viewSelect.value = savedView;
-
-    const savedGrade = localStorage.getItem('studybox_default_grade') || '10th';
-    const gradeSelect = document.getElementById('setting-default-grade');
-    if (gradeSelect) gradeSelect.value = savedGrade;
 
     const notifEnabled = localStorage.getItem('studybox_notifications') !== '0';
     const notifToggle = document.getElementById('notif-toggle');
     if (notifToggle) notifToggle.checked = notifEnabled;
 
     applyLanguage(savedLang);
+}
+function saveProfileSettings() {
+    const grade = document.getElementById('setting-user-grade').value;
+    const track = document.getElementById('setting-user-track').value;
+    
+    // ذخیره در حافظه کاربر فعلی
+    let currentUser = JSON.parse(localStorage.getItem('studybox_current_user') || '{}');
+    currentUser.grade = grade;
+    currentUser.track = track;
+    localStorage.setItem('studybox_current_user', JSON.stringify(currentUser));
+
+    // آپدیت دیتابیس کلی کاربران
+    let allUsers = JSON.parse(localStorage.getItem('studybox_users') || '[]');
+    const idx = allUsers.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) {
+        allUsers[idx].grade = grade;
+        allUsers[idx].track = track;
+        localStorage.setItem('studybox_users', JSON.stringify(allUsers));
+    }
+
+    userGrade = grade;
+    userTrack = track;
+
+    // رفرش کردن لیست دروس در همه جا
+    updateSubjectsDropdown();
+    updateManualSubjects();
+    updateManualSessionSubjects();
+    updateEditSessionSubjects();
+    updateGoalSubjects();
+
+    showToast(t('settingsSaved'));
+    FileStorage.scheduleSave();
 }
 
 function setTheme(theme, save = true) {
@@ -977,6 +1088,7 @@ function applyLanguage(lang) {
     }
     renderAll();
     renderGoals();
+    if (currentTab === 'leaderboard' && typeof renderLeaderboard === 'function') renderLeaderboard();
     if (document.getElementById('report-page').style.display === 'flex') renderReport();
     updateTimerDisplay();
     updateDate();
@@ -1072,9 +1184,20 @@ function handleImportFile(event) {
 // --- GOALS LOGIC (ENHANCED) ---
 
 function getSubjectsForGrade(grade) {
-    if (!grade || !SUBJECTS_DATA[grade]) return [];
+    if (!grade) return [];
     const gd = SUBJECTS_DATA[grade];
-    return Array.isArray(gd) ? gd : Object.values(gd).flat();
+    let allSubjects = [];
+    
+    // برای همه رشته‌ها درس‌ها رو جمع میکنیم (چون در اهداف معمولا نمیخوایم محدود به رشته باشیم)
+    for (const track in gd) {
+        if (Array.isArray(gd[track])) {
+            allSubjects.push(...gd[track]);
+        } else {
+            allSubjects.push(...Object.values(gd[track]).flat());
+        }
+    }
+    // حذف تکراری ها
+    return allSubjects.filter((v, i, a) => a.findIndex(t => t.en === v.en) === i);
 }
 
 function updateGoalSubjects() {
@@ -1554,6 +1677,16 @@ function closeEditSessionModal() {
     // --- MANUAL SESSION LOGIC ---
 function openManualSessionModal() {
     document.getElementById('manual-session-date').value = getLocalDateStr();
+        // مخفی کردن پایه برای غیر دوازدهمی ها در ثبت دستی
+    const msGradeSelect = document.getElementById('manual-session-grade');
+    if (msGradeSelect) {
+        if (userGrade === '12th') {
+            msGradeSelect.parentElement.style.display = 'block';
+            msGradeSelect.value = userGrade;
+        } else {
+            msGradeSelect.parentElement.style.display = 'none';
+        }
+    }
     document.getElementById('manual-session-grade').value = localStorage.getItem('studybox_default_grade') || '10th';
     document.getElementById('manual-session-topic').value = '';
     document.getElementById('manual-session-exercises').value = 0;
@@ -1574,18 +1707,33 @@ function closeManualSessionModal() {
 
 function updateManualSessionSubjects() {
     const select = document.getElementById('manual-session-subject');
+    if (!select) return;
     const grade = document.getElementById('manual-session-grade').value;
+    const track = document.getElementById('manual-session-track') ? document.getElementById('manual-session-track').value : 'science';
+    
     select.innerHTML = '';
+    const trackData = SUBJECTS_DATA[grade][track];
+
     if (grade === '12th') {
-        const genGroup = document.createElement('optgroup'); genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
-        SUBJECTS_DATA["12th"]["General"].forEach(sub => { genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        const genGroup = document.createElement('optgroup'); 
+        genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
+        trackData["General"].forEach(sub => { 
+            genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
         select.appendChild(genGroup);
-        const specGroup = document.createElement('optgroup'); specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
-        SUBJECTS_DATA["12th"]["Specialized"].forEach(sub => { specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        
+        const specGroup = document.createElement('optgroup'); 
+        specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
+        trackData["Specialized"].forEach(sub => { 
+            specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
         select.appendChild(specGroup);
     } else {
-        SUBJECTS_DATA[grade].forEach(sub => { select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        trackData.forEach(sub => { 
+            select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
     }
+    
     select.innerHTML += `<option value="custom" style="color: var(--accent-blue); font-weight: bold;">+ ${currentLang === 'fa' ? 'درس دلخواه' : 'Custom Subject'}</option>`;
     toggleManualSessionCustomSubject();
 }
@@ -1725,20 +1873,34 @@ function saveClassLog() {
 
 function updateEditSessionSubjects(selectedValue = null) {
     const select = document.getElementById('edit-session-subject');
+    if (!select) return;
     const grade = document.getElementById('edit-session-grade').value;
+    const track = document.getElementById('edit-session-track') ? document.getElementById('edit-session-track').value : 'science';
     const currentVal = selectedValue || select.value;
     
     select.innerHTML = '';
+    const trackData = SUBJECTS_DATA[grade][track];
+
     if (grade === '12th') {
-        const genGroup = document.createElement('optgroup'); genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
-        SUBJECTS_DATA["12th"]["General"].forEach(sub => { genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        const genGroup = document.createElement('optgroup'); 
+        genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
+        trackData["General"].forEach(sub => { 
+            genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
         select.appendChild(genGroup);
-        const specGroup = document.createElement('optgroup'); specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
-        SUBJECTS_DATA["12th"]["Specialized"].forEach(sub => { specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        
+        const specGroup = document.createElement('optgroup'); 
+        specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
+        trackData["Specialized"].forEach(sub => { 
+            specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
         select.appendChild(specGroup);
     } else {
-        SUBJECTS_DATA[grade].forEach(sub => { select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        trackData.forEach(sub => { 
+            select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
     }
+    
     select.innerHTML += `<option value="custom" style="color: var(--accent-blue); font-weight: bold;">+ ${currentLang === 'fa' ? 'درس دلخواه' : 'Custom Subject'}</option>`;
     
     if (currentVal && select.querySelector(`option[value="${currentVal}"]`)) {
@@ -1747,7 +1909,6 @@ function updateEditSessionSubjects(selectedValue = null) {
         select.value = 'custom';
         document.getElementById('edit-session-subject-custom').value = currentVal || '';
     }
-    
     toggleEditSessionCustomSubject();
 }
 
@@ -1798,24 +1959,57 @@ function closeEditSessionModal() {
 function updateManualSubjects() {
     const select = document.getElementById('manual-subject');
     if (!select) return;
+    
     const currentVal = select.value;
-    const grade = document.getElementById('manual-grade').value;
+    // استفاده از متغیرهای سراسری که از تنظیمات خونده میشن
+    let activeGrade = userGrade || '10th';
+    let activeTrack = userTrack || 'science';
+    
     select.innerHTML = '';
-    if (grade === '12th') {
-        const genGroup = document.createElement('optgroup'); genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
-        SUBJECTS_DATA["12th"]["General"].forEach(sub => { genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+    let trackData = SUBJECTS_DATA[activeGrade] ? SUBJECTS_DATA[activeGrade][activeTrack] : null;
+
+    // اگر رشته پیدا نشد، اولین رشته موجود رو انتخاب کن
+    if (!trackData && SUBJECTS_DATA[activeGrade]) {
+        const firstTrack = Object.keys(SUBJECTS_DATA[activeGrade])[0];
+        trackData = SUBJECTS_DATA[activeGrade][firstTrack];
+    }
+
+    if (!trackData) {
+        select.innerHTML = `<option value="custom">Custom Subject</option>`;
+        return;
+    }
+
+    if (activeGrade === '12th') {
+        const genGroup = document.createElement('optgroup'); 
+        genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
+        trackData["General"].forEach(sub => { 
+            genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
         select.appendChild(genGroup);
-        const specGroup = document.createElement('optgroup'); specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
-        SUBJECTS_DATA["12th"]["Specialized"].forEach(sub => { specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        
+        const specGroup = document.createElement('optgroup'); 
+        specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
+        trackData["Specialized"].forEach(sub => { 
+            specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
         select.appendChild(specGroup);
     } else {
-        SUBJECTS_DATA[grade].forEach(sub => { select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; });
+        trackData.forEach(sub => { 
+            select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
+        });
     }
+    
     select.innerHTML += `<option value="custom" style="color: var(--accent-blue); font-weight: bold;">+ ${currentLang === 'fa' ? 'درس دلخواه' : 'Custom Subject'}</option>`;
-    if (currentVal && select.querySelector(`option[value="${currentVal}"]`)) select.value = currentVal;
-    toggleManualCustomSubject(); updateTimerDisplay();
+    
+    if (currentVal && select.querySelector(`option[value="${currentVal}"]`)) {
+        select.value = currentVal;
+    } else {
+        select.value = 'custom'; // یا اولین گزینه
+    }
+    
+    toggleManualCustomSubject(); 
+    if(typeof updateTimerDisplay === 'function') updateTimerDisplay();
 }
-
 function toggleManualCustomSubject() {
     const select = document.getElementById('manual-subject');
     const customInput = document.getElementById('manual-subject-custom');
@@ -1866,15 +2060,35 @@ document.addEventListener('keydown', (e) => {
 });
 
 function loadData() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const studentParam = urlParams.get('student');
+    const currentUser = JSON.parse(localStorage.getItem('studybox_current_user') || '{}');
+    const allUsers = JSON.parse(localStorage.getItem('studybox_users') || '[]');
+
+    let targetProfile = currentUser;
+
+    if (studentParam && (currentUser.role === 'counselor' || currentUser.role === 'admin')) {
+        activeDataUser = studentParam;
+        targetProfile = allUsers.find(u => u.username === studentParam) || currentUser;
+    } else if (currentUser.username) {
+        activeDataUser = currentUser.username;
+    } else {
+        activeDataUser = 'default';
+    }
+
+    // 👇 استخراج پایه و رشته از پروفایل کاربر هدف
+    userGrade = targetProfile.grade || localStorage.getItem('studybox_default_grade') || '10th';
+    userTrack = targetProfile.track || localStorage.getItem('studybox_default_track') || 'science';
+
     try {
-        const savedSlots = localStorage.getItem('studybox_data_v3');
+        const savedSlots = localStorage.getItem(`studybox_data_v3_${activeDataUser}`);
         if (savedSlots) { const p = JSON.parse(savedSlots); if (Array.isArray(p)) slots = p; }
-        const savedSessions = localStorage.getItem('studybox_sessions');
+        const savedSessions = localStorage.getItem(`studybox_sessions_${activeDataUser}`);
         if (savedSessions) { const p = JSON.parse(savedSessions); if (Array.isArray(p)) sessions = p; }
-        const savedGoals = localStorage.getItem('studybox_goals');
+        const savedGoals = localStorage.getItem(`studybox_goals_${activeDataUser}`);
         if (savedGoals) { const p = JSON.parse(savedGoals); if (Array.isArray(p)) goals = p; }
     } catch (e) { slots = []; sessions = []; goals = []; }
-
+    
     try {
         const savedPending = localStorage.getItem('studybox_pending_session');
         if (savedPending) {
@@ -1895,15 +2109,15 @@ function loadData() {
 }
 
 function saveData() { 
-    localStorage.setItem('studybox_data_v3', JSON.stringify(slots)); 
+    localStorage.setItem(`studybox_data_v3_${activeDataUser}`, JSON.stringify(slots)); 
     FileStorage.scheduleSave();
 }
 function saveSessions() { 
-    localStorage.setItem('studybox_sessions', JSON.stringify(sessions)); 
+    localStorage.setItem(`studybox_sessions_${activeDataUser}`, JSON.stringify(sessions)); 
     FileStorage.scheduleSave();
 }
 function saveGoals() {
-    localStorage.setItem('studybox_goals', JSON.stringify(goals));
+    localStorage.setItem(`studybox_goals_${activeDataUser}`, JSON.stringify(goals));
     FileStorage.scheduleSave();
 }
 
@@ -1956,6 +2170,7 @@ function switchTab(tabName, element) {
     document.getElementById('timer-header').style.display = 'none';
     document.getElementById('report-header').style.display = 'none';
     document.getElementById('league-header').style.display = 'none';
+        document.getElementById('leaderboard-header').style.display = 'none';
     document.getElementById('goals-header').style.display = 'none';
     document.getElementById('settings-header').style.display = 'none';
     document.getElementById('archive-header').style.display = 'none'; // 👈 این خط اضافه شود
@@ -1978,10 +2193,14 @@ function switchTab(tabName, element) {
         document.getElementById('goals-header').style.display = 'flex';
         document.getElementById('goals-page').style.display = 'flex';
         renderGoals();
-    } else if (tabName === 'league') {
+        } else if (tabName === 'league') {
         document.getElementById('league-header').style.display = 'flex';
         document.getElementById('league-page').style.display = 'flex';
         renderLeague();
+    } else if (tabName === 'leaderboard') {
+        document.getElementById('leaderboard-header').style.display = 'flex';
+        document.getElementById('leaderboard-page').style.display = 'flex';
+        if (typeof renderLeaderboard === 'function') renderLeaderboard();
     } else if (tabName === 'archive') { // 👈 این بلاک کامل اضافه شود
         document.getElementById('archive-header').style.display = 'flex';
         document.getElementById('archive-page').style.display = 'flex';
@@ -2070,33 +2289,47 @@ function renderColors() {
 function updateSubjectsDropdown() {
     const select = document.getElementById('slot-subject-select');
     if (!select) return;
-    const grade = document.getElementById('slot-grade').value;
     
     select.innerHTML = '';
+    const gradeSelect = document.getElementById('slot-grade');
     
-    if (grade === '12th') {
+    let activeGrade = gradeSelect ? gradeSelect.value : (userGrade || '10th');
+    let activeTrack = userTrack || 'science';
+
+    let trackData = SUBJECTS_DATA[activeGrade] ? SUBJECTS_DATA[activeGrade][activeTrack] : null;
+
+    if (!trackData && SUBJECTS_DATA[activeGrade]) {
+        const firstTrack = Object.keys(SUBJECTS_DATA[activeGrade])[0];
+        trackData = SUBJECTS_DATA[activeGrade][firstTrack];
+    }
+
+    if (!trackData) {
+        select.innerHTML = `<option value="custom">Custom Subject</option>`;
+        return;
+    }
+
+    if (activeGrade === '12th') {
         const genGroup = document.createElement('optgroup'); 
         genGroup.label = currentLang === 'fa' ? "عمومی" : "General";
-        SUBJECTS_DATA["12th"]["General"].forEach(sub => { 
+        trackData["General"].forEach(sub => { 
             genGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
         });
         select.appendChild(genGroup);
         
         const specGroup = document.createElement('optgroup'); 
         specGroup.label = currentLang === 'fa' ? "اختصاصی" : "Specialized";
-        SUBJECTS_DATA["12th"]["Specialized"].forEach(sub => { 
+        trackData["Specialized"].forEach(sub => { 
             specGroup.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
         });
         select.appendChild(specGroup);
     } else {
-        SUBJECTS_DATA[grade].forEach(sub => { 
+        trackData.forEach(sub => { 
             select.innerHTML += `<option value="${sub.en}">${currentLang === 'fa' ? sub.fa : sub.en}</option>`; 
         });
     }
     
     select.innerHTML += `<option value="custom" style="color: var(--accent-blue); font-weight: bold;">+ ${currentLang === 'fa' ? 'درس دلخواه' : 'Custom Subject'}</option>`;
 }
-
 function onSubjectChange() {
     const select = document.getElementById('slot-subject-select');
     const customInput = document.getElementById('slot-subject-custom');
@@ -2168,20 +2401,28 @@ function toggleTypeFields() {
 function openModal(id = null) {
     document.getElementById('slot-modal').classList.add('active');
     document.getElementById('slot-id').value = id || '';
+    
+    const gradeTrackRow = document.getElementById('slot-grade-track-row');
+    
+    if (userGrade === '12th') {
+        if (gradeTrackRow) gradeTrackRow.style.display = 'flex';
+        document.getElementById('slot-grade').value = userGrade;
+    } else {
+        if (gradeTrackRow) gradeTrackRow.style.display = 'none';
+    }
+
     if (id) {
         const s = slots.find(x => x.id === id);
         if (s) {
             document.getElementById('slot-day').value = s.day;
-            const [startH, startM] = s.start.split(':'); const [endH, endM] = s.end.split(':');
-            document.querySelector('#start-h-dropdown .selected-text').innerText = startH;
-            document.querySelector('#start-m-dropdown .selected-text').innerText = startM;
-            document.querySelector('#end-h-dropdown .selected-text').innerText = endH;
-            document.querySelector('#end-m-dropdown .selected-text').innerText = endM;
-            document.getElementById('slot-grade').value = s.grade || '10th';
-            updateSubjectsDropdown();
+            if (userGrade === '12th' && s.grade) {
+                document.getElementById('slot-grade').value = s.grade;
+            }
+            updateSubjectsDropdown(); 
             const select = document.getElementById('slot-subject-select');
             const customInput = document.getElementById('slot-subject-custom');
             let isFound = false;
+            
             if (s.type === 'Break') {
                 select.value = 'custom';
                 customInput.style.display = 'none';
@@ -2193,6 +2434,19 @@ function openModal(id = null) {
                 if (!isFound) { select.value = 'custom'; customInput.style.display = 'block'; customInput.value = s.subject; }
                 else customInput.style.display = 'none';
             }
+            
+            if (s.type === 'Class') {
+                const [startH, startM] = s.start.split(':'); const [endH, endM] = s.end.split(':');
+                document.querySelector('#start-h-dropdown .selected-text').innerText = startH;
+                document.querySelector('#start-m-dropdown .selected-text').innerText = startM;
+                document.querySelector('#end-h-dropdown .selected-text').innerText = endH;
+                document.querySelector('#end-m-dropdown .selected-text').innerText = endM;
+            } else if (s.type === 'Study') {
+                document.getElementById('slot-suggested-h').value = Math.floor((s.suggestedTime || 0) / 60);
+                document.getElementById('slot-suggested-m').value = (s.suggestedTime || 0) % 60;
+                document.getElementById('slot-suggested-ex').value = s.suggestedExercises || 0;
+            }
+
             document.getElementById('slot-topic').value = s.topic || '';
             document.getElementById('slot-type').value = s.type;
             document.getElementById('slot-break').value = s.autoBreakMins || 0;
@@ -2205,19 +2459,22 @@ function openModal(id = null) {
         document.querySelector('#start-m-dropdown .selected-text').innerText = "00";
         document.querySelector('#end-h-dropdown .selected-text').innerText = "10";
         document.querySelector('#end-m-dropdown .selected-text').innerText = "00";
-        const defaultGrade = localStorage.getItem('studybox_default_grade') || '10th';
-        document.getElementById('slot-grade').value = defaultGrade;
-        updateSubjectsDropdown();
+        
+        updateSubjectsDropdown(); 
+
         document.getElementById('slot-topic').value = '';
         document.getElementById('slot-type').value = 'Study';
         document.getElementById('slot-break').value = defaultBreakMinutes;
+        document.getElementById('slot-suggested-h').value = 1;
+        document.getElementById('slot-suggested-m').value = 0;
+        document.getElementById('slot-suggested-ex').value = 0;
         document.getElementById('modal-title').innerText = currentLang === 'fa' ? "افزودن اسلات" : "Add Slot";
     }
-    renderColors(); 
+    
+    renderColors(); // 👈 این خط پالت رنگ ها رو رسم میکنه
     toggleTypeFields(); 
     if (window.lucide) lucide.createIcons();
 }
-
 
 
 function closeModal() { document.getElementById('slot-modal').classList.remove('active'); }
@@ -2231,9 +2488,14 @@ function saveSlot() {
         let start = "", end = "", autoBreak = 0;
         let suggestedTime = 0, suggestedExercises = 0;
         
-        let grade = "", subject = "", topic = "";
+        // 👇 گرفتن پایه و رشته از منو (اگر باز بود) یا از پروفایل 👇
+        const gradeSelect = document.getElementById('slot-grade');
+        const trackSelect = document.getElementById('slot-track');
+        let grade = gradeSelect ? gradeSelect.value : userGrade;
+        let track = trackSelect ? trackSelect.value : userTrack;
 
-        grade = document.getElementById('slot-grade').value;
+        let subject = "", topic = "";
+
         subject = document.getElementById('slot-subject-select').value;
         if (subject === 'custom') {
             subject = document.getElementById('slot-subject-custom').value.trim();
@@ -2241,6 +2503,7 @@ function saveSlot() {
         }
         topic = document.getElementById('slot-topic').value.trim();
 
+        // ... (بقیه کدهای مربوط به زمان و تداخل بدون تغییر) ...
         if (type === 'Class') {
             start = `${document.querySelector('#start-h-dropdown .selected-text').innerText.trim()}:${document.querySelector('#start-m-dropdown .selected-text').innerText.trim()}`;
             end = `${document.querySelector('#end-h-dropdown .selected-text').innerText.trim()}:${document.querySelector('#end-m-dropdown .selected-text').innerText.trim()}`;
@@ -2251,18 +2514,17 @@ function saveSlot() {
             if (endMins <= startMins) return showToast(t('errorTime'), "error");
             if (hasOverlap(day, startMins, endMins, id || null)) return showToast(t('overlapError'), "error");
         } else {
-            // Study Mode
             const h = parseInt(document.getElementById('slot-suggested-h').value) || 0;
             const m = parseInt(document.getElementById('slot-suggested-m').value) || 0;
-            suggestedTime = (h * 60) + m;
+            suggestedTime = (h * 60) + m; 
             suggestedExercises = parseInt(document.getElementById('slot-suggested-ex').value) || 0;
-            start = "00:00"; // مقدار فیک برای جلوگیری از خطا در دیتابیس‌های قدیمی
-            end = "00:00";
+            start = "00:00"; end = "00:00";
         }
 
+        // 👇 ذخیره track در دیتابیس اسلات 👇
         const slotData = { 
             id: id || Date.now().toString(), 
-            day, start, end, subject, grade, topic, type, 
+            day, start, end, subject, grade, track, topic, type, 
             color: selectedColor, autoBreakMins: autoBreak,
             suggestedTime, suggestedExercises 
         };
@@ -2282,9 +2544,10 @@ function saveSlot() {
         renderDaily(); 
         renderWeekly(); 
         showToast(t('slotSaved'));
-    } catch (error) { console.error(error); }
+    } catch (error) { 
+        console.error(error); 
+    }
 }
-
 function deleteSlot(id) {
     showConfirm(t('deleteItem'), t('deleteConfirm'), () => {
         slots = slots.filter(s => s.id !== id && s.parentId !== id);
@@ -3847,12 +4110,160 @@ function showConfetti() {
     requestAnimationFrame(frame);
 }
 
+// =========================================
+// USER AUTH & PROFILE LOGIC
+// =========================================
+function loadUserProfile() {
+    const userStr = localStorage.getItem('studybox_current_user');
+    if (!userStr) {
+        window.location.href = 'landing.html';
+        return;
+    }
+    const user = JSON.parse(userStr);
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const studentParam = urlParams.get('student');
+    
+    const widget = document.getElementById('user-profile-widget');
+    if (widget) {
+        widget.style.display = 'flex';
+        document.getElementById('profile-name').innerText = `${user.firstname} ${user.lastname}`;
+        document.getElementById('profile-role').innerText = user.role;
+        document.getElementById('profile-avatar').innerText = user.firstname.charAt(0);
+        if (window.lucide) lucide.createIcons();
+    }
+
+    // 👇 بنر جدید: قرارگیری در بالای محتوا (نه شناور) 👇
+    if (studentParam && (user.role === 'counselor' || user.role === 'admin')) {
+        const allUsers = JSON.parse(localStorage.getItem('studybox_users') || '[]');
+        const student = allUsers.find(u => u.username === studentParam);
+        const studentName = student ? `${student.firstname} ${student.lastname}` : studentParam;
+
+        const mainContent = document.querySelector('.main-content');
+        
+        if (mainContent) {
+            const banner = document.createElement('div');
+            banner.id = 'counselor-view-banner';
+            
+            const isFa = currentLang === 'fa';
+            const textPrefix = isFa ? 'در حال مشاهده پنل:' : 'Viewing panel:';
+            const btnText = isFa ? 'بازگشت به پنل مشاور' : 'Back to Counselor Panel';
+            
+            banner.style.cssText = `
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: linear-gradient(135deg, rgba(192, 132, 252, 0.15), rgba(56, 189, 248, 0.15));
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(192, 132, 252, 0.3);
+                border-radius: 16px;
+                padding: 14px 24px;
+                margin-bottom: 20px;
+                font-family: 'Vazirmatn', sans-serif;
+                animation: slideDownBanner 0.4s ease-out;
+                flex-wrap: wrap;
+                gap: 10px;
+            `;
+            
+            // تم روشن
+            if (document.body.classList.contains('light-mode')) {
+                banner.style.background = 'linear-gradient(135deg, rgba(233, 213, 255, 0.4), rgba(186, 230, 253, 0.4))';
+                banner.style.border = '1px solid rgba(192, 132, 252, 0.4)';
+            }
+
+            banner.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; font-weight: 500;">
+                    <div style="background: rgba(192, 132, 252, 0.2); padding: 8px; border-radius: 10px; display: flex;">
+                        <i data-lucide="eye" style="color: var(--accent-purple); width: 20px; height: 20px;"></i>
+                    </div>
+                    <span style="color: var(--text-main);">${textPrefix}</span>
+                    <strong style="color: var(--accent-purple); font-size: 16px;">${studentName}</strong>
+                </div>
+                <a href="counselor.html" style="
+                    background: var(--gradient-purple); 
+                    color: #fff; 
+                    padding: 8px 18px; 
+                    border-radius: 10px; 
+                    text-decoration: none; 
+                    font-size: 13px; 
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: 0.3s;
+                    box-shadow: 0 4px 15px rgba(192, 132, 252, 0.4);
+                " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(192, 132, 252, 0.6)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(192, 132, 252, 0.4)'">
+                    <i data-lucide="arrow-${isFa ? 'right' : 'left'}" style="width: 16px;"></i> ${btnText}
+                </a>
+                <style>
+                    @keyframes slideDownBanner {
+                        from { opacity: 0; transform: translateY(-15px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                    body.rtl #counselor-view-banner { flex-direction: row-reverse; }
+                </style>
+            `;
+
+            // قرار دادن بنر در بالاترین نقطه محتوا (قبل از هدرها)
+            mainContent.insertBefore(banner, mainContent.firstChild);
+            if (window.lucide) lucide.createIcons();
+        }
+    }
+        // قفل کردن رشته برای دانش‌آموزان
+    const trackSelectSettings = document.getElementById('setting-user-track');
+    if (trackSelectSettings) {
+        if (user.role === 'student' && !studentParam) {
+            trackSelectSettings.disabled = true;
+            trackSelectSettings.style.opacity = '0.6';
+            trackSelectSettings.style.cursor = 'not-allowed';
+        } else {
+            trackSelectSettings.disabled = false;
+            trackSelectSettings.style.opacity = '1';
+            trackSelectSettings.style.cursor = 'pointer';
+        }
+    }
+}
+
+function logoutUser() {
+    showConfirm(
+        currentLang === 'fa' ? 'خروج از حساب' : 'Logout',
+        currentLang === 'fa' ? 'آیا مطمئنید که می‌خواهید خارج شوید؟' : 'Are you sure you want to logout?',
+        () => {
+            localStorage.removeItem('studybox_current_user');
+            window.location.href = 'landing.html';
+        }
+    );
+}
+
 // --- INIT ---
 document.addEventListener('DOMContentLoaded', async () => {
+        // A3: رفرش پروفایل از دیتابیس برای اعمال آخرین وضعیت پلن
+    {
+        const __waitStart = Date.now();
+        while ((!window.appwrite || !window.refreshProfileFromDB) && Date.now() - __waitStart < 4000) {
+            await new Promise(r => setTimeout(r, 100));
+        }
+        if (window.refreshProfileFromDB) {
+            const __refreshed = await window.refreshProfileFromDB();
+            if (!__refreshed) return;
+        }
+    }
+    loadUserProfile(); 
+    loadData(); // 👈 این خط اومد بالا تا اول پایه و رشته لود بشه
+        // نمایش منوی پایه در تایمر برای دوازدهمی ها
+    const manualGradeSelect = document.getElementById('manual-grade');
+    if (manualGradeSelect) {
+        if (userGrade === '12th') {
+            manualGradeSelect.parentElement.style.display = 'block';
+            manualGradeSelect.value = userGrade;
+        } else {
+            manualGradeSelect.parentElement.style.display = 'none';
+        }
+    }
     loadSettings();
     populateTimeDropdowns();
     updateManualSubjects();
-    loadData();
     updateDate();
     renderAll();
     renderGoals();
@@ -3921,7 +4332,7 @@ function checkGoalDeadlines() {
 }
 
 // اجرای چک کردن هشدارها موقع باز شدن سایت
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     setTimeout(checkGoalDeadlines, 2000); // ۲ ثانیه بعد از لود، چک میکنه
 });
 function exportFormattedText() {
@@ -4073,6 +4484,7 @@ function openSessionDetailsModal(id) {
     // باز کردن مودال
     document.getElementById('session-details-modal').classList.add('active');
     if (window.lucide) lucide.createIcons();
+        if (window.updateSyncIndicator) window.updateSyncIndicator();
 }
 
 function closeSessionDetailsModal() {
@@ -4310,7 +4722,7 @@ function renderLeague() {
         
         const cur = currentLang === 'fa' ? toPersianDigits(curStr) : curStr;
         const next = currentLang === 'fa' ? toPersianDigits(nextStr) : nextStr;
-        xpTextEl.innerText = `${cur} / ${next} XP`;
+xpTextEl.innerHTML = `<span class="ltr-text">${cur} / ${next} XP</span>`;
     }
 
     // ۵. آپدیت کارت‌های آماری (Total Study, etc)
@@ -4355,6 +4767,52 @@ function renderLeague() {
     });
 
     if (window.lucide) lucide.createIcons();
+        // ===== محاسبه‌ی درصدهای واقعی (این هفته vs هفته‌ی قبل) =====
+    try {
+        const now = new Date();
+        const dayOfWeek = now.getDay();
+        const diffToSat = (dayOfWeek + 1) % 7;
+        const thisWeekStart = new Date(now);
+        thisWeekStart.setDate(now.getDate() - diffToSat);
+        thisWeekStart.setHours(0, 0, 0, 0);
+        const lastWeekStart = new Date(thisWeekStart);
+        lastWeekStart.setDate(thisWeekStart.getDate() - 7);
+
+        const thisWeekStr = getLocalDateStr(thisWeekStart);
+        const lastWeekStr = getLocalDateStr(lastWeekStart);
+        const todayStr = getLocalDateStr(now);
+
+        let thisMin = 0, lastMin = 0, thisEx = 0, lastEx = 0;
+        sessions.forEach(s => {
+            if (!s.date) return;
+            const mins = (s.duration || 0) / 60;
+            const ex = s.exerciseCount || 0;
+            if (s.date >= thisWeekStr && s.date <= todayStr) { thisMin += mins; thisEx += ex; }
+            else if (s.date >= lastWeekStr && s.date < thisWeekStr) { lastMin += mins; lastEx += ex; }
+        });
+
+        const studyPct = lastMin > 0 ? Math.round(((thisMin - lastMin) / lastMin) * 100) : (thisMin > 0 ? 100 : 0);
+        const exPct = lastEx > 0 ? Math.round(((thisEx - lastEx) / lastEx) * 100) : (thisEx > 0 ? 100 : 0);
+
+        const updateTrend = (cardClass, pct) => {
+            const card = document.querySelector(`.league-stat-card.${cardClass}`);
+            if (!card) return;
+            const el = card.querySelector('.stat-trend');
+            if (!el) return;
+            const pos = pct >= 0;
+            el.className = 'stat-trend ' + (pos ? 'positive' : 'negative');
+            el.style.color = pos ? 'var(--success-green)' : 'var(--danger-red)';
+            el.style.background = pos ? 'rgba(74, 222, 128, 0.15)' : 'rgba(248, 113, 113, 0.15)';
+            el.innerHTML = `<i data-lucide="${pos ? 'arrow-up-right' : 'arrow-down-right'}"></i> <span class="ltr-text">${pos ? '+' : ''}${pct}%</span>`;
+        };
+        updateTrend('stat-blue', studyPct);
+        updateTrend('stat-purple', exPct);
+
+        const streakTrendEl = document.querySelector('.league-stat-card.stat-orange .stat-trend');
+        if (streakTrendEl) streakTrendEl.style.display = 'none';
+
+        if (window.lucide) lucide.createIcons();
+    } catch (e) { console.warn('league pct:', e); }
 }
 
 function openBadgeDetails(badgeId) {
@@ -4494,138 +4952,7 @@ document.addEventListener('mouseout', (e) => {
         card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
     }
 });
-// =========================================
-// STARRY BACKGROUND & METEORS LOGIC
-// =========================================
-document.addEventListener('DOMContentLoaded', () => {
-    const canvas = document.getElementById('canvas');
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    let width, height;
 
-    function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    const meteors = [];
-
-    class Meteor {
-        constructor() {
-            const isTopToBottom = Math.random() > 0.5;
-            
-            if (isTopToBottom) {
-                this.startX = Math.random() * width + (width * 0.2);
-                this.startY = -50;
-                this.endX = Math.random() * width - (width * 0.2);
-                this.endY = height + 50;
-            } else {
-                this.startX = Math.random() * width - (width * 0.2);
-                this.startY = height + 50;
-                this.endX = Math.random() * width + (width * 0.2);
-                this.endY = -50;
-            }
-
-            this.ctrlX = this.startX + (this.endX - this.startX) / 2 + (Math.random() * 300 - 150);
-            this.ctrlY = this.startY + (this.endY - this.startY) / 2 + (Math.random() * 300 - 150);
-
-            this.progress = 0;
-            this.speed = Math.random() * 0.002 + 0.001; 
-            this.tailLength = Math.random() * 0.15 + 0.1;
-            this.opacity = 1;
-        }
-
-        getPoint(t) {
-            const x = Math.pow(1 - t, 2) * this.startX + 2 * (1 - t) * t * this.ctrlX + Math.pow(t, 2) * this.endX;
-            const y = Math.pow(1 - t, 2) * this.startY + 2 * (1 - t) * t * this.ctrlY + Math.pow(t, 2) * this.endY;
-            return { x, y };
-        }
-
-        update() {
-            this.progress += this.speed;
-            if (this.progress > 1 + this.tailLength) {
-                this.opacity = 0;
-            }
-        }
-
-        draw() {
-            if (this.opacity <= 0) return;
-            let headT = Math.min(1, this.progress);
-            let tailT = Math.max(0, this.progress - this.tailLength);
-            if (tailT >= 1) return;
-
-            ctx.beginPath();
-            const steps = 12;
-            let first = true;
-            
-            for (let i = 0; i <= steps; i++) {
-                const t = tailT + (headT - tailT) * (i / steps);
-                const pt = this.getPoint(t);
-                if (first) {
-                    ctx.moveTo(pt.x, pt.y);
-                    first = false;
-                } else {
-                    ctx.lineTo(pt.x, pt.y);
-                }
-            }
-
-            const headPt = this.getPoint(headT);
-            const tailPt = this.getPoint(tailT);
-            
-            const gradient = ctx.createLinearGradient(tailPt.x, tailPt.y, headPt.x, headPt.y);
-            gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-            gradient.addColorStop(1, 'rgba(255, 255, 255, 1)');
-
-            ctx.strokeStyle = gradient;
-            ctx.lineWidth = 1.5;
-            ctx.lineCap = 'round';
-            ctx.shadowBlur = 8;
-            ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-            
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-        }
-    }
-
-    let meteorTimer;
-
-    function spawnMeteor() {
-        if (document.hidden || document.body.classList.contains('light-mode')) return;
-        meteors.push(new Meteor());
-        meteorTimer = setTimeout(spawnMeteor, Math.random() * 4000 + 3000);
-    }
-
-    function animate() {
-        if (!document.body.classList.contains('light-mode')) {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = meteors.length - 1; i >= 0; i--) {
-                meteors[i].update();
-                meteors[i].draw();
-                if (meteors[i].opacity <= 0) {
-                    meteors.splice(i, 1);
-                }
-            }
-        }
-        requestAnimationFrame(animate);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            clearTimeout(meteorTimer);
-        } else {
-            clearTimeout(meteorTimer);
-            spawnMeteor();
-        }
-    });
-
-    spawnMeteor();
-    animate();
-});// =========================================
 // DATE FORMATTER SYSTEM (SHAMSI / GREGORIAN)
 // =========================================
 
@@ -5102,3 +5429,972 @@ function loadClasses() {
         }
     });
 }
+// =========================================
+// LEADERBOARD SYSTEM v2 (Standalone Tab)
+// =========================================
+let lbCurrentPeriod = 'daily';
+let lbCurrentMetric = 'xp';
+let lbDataCache = null;
+let lbCacheTime = 0;
+const LB_CACHE_DURATION = 30000;
+
+function injectLeaderboardStyles() {
+    if (document.getElementById('lb-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'lb-styles';
+    style.textContent = `
+        /* ============ LEADERBOARD HERO ============ */
+        .lb-hero {
+            position: relative;
+            padding: 36px 24px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(192, 132, 252, 0.15), rgba(251, 191, 36, 0.1));
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            overflow: hidden;
+            margin-bottom: 24px;
+            animation: lbHeroIn 0.6s ease-out;
+        }
+        @keyframes lbHeroIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body.light-mode .lb-hero {
+            background: linear-gradient(135deg, rgba(186, 230, 253, 0.6), rgba(233, 213, 255, 0.5), rgba(254, 243, 199, 0.5));
+            border-color: rgba(147, 51, 234, 0.3);
+        }
+        .lb-hero-orbs { position: absolute; inset: 0; pointer-events: none; }
+        .lb-hero-orb {
+            position: absolute; border-radius: 50%; filter: blur(50px);
+            animation: lbOrbFloat 10s ease-in-out infinite;
+        }
+        .lb-hero-orb.orb-a { width: 180px; height: 180px; background: #38bdf8; top: -40px; right: -30px; opacity: 0.5; }
+        .lb-hero-orb.orb-b { width: 160px; height: 160px; background: #c084fc; bottom: -50px; left: -20px; opacity: 0.45; animation-delay: -3s; }
+        .lb-hero-orb.orb-c { width: 120px; height: 120px; background: #fbbf24; top: 40%; left: 45%; opacity: 0.3; animation-delay: -6s; }
+        @keyframes lbOrbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -30px) scale(1.1); }
+        }
+        .lb-hero-content { position: relative; z-index: 2; text-align: center; }
+        .lb-hero-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 78px; height: 78px; border-radius: 22px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #fff; margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(251, 191, 36, 0.5), 0 0 40px rgba(251, 191, 36, 0.3);
+            animation: lbCrownFloat 3s ease-in-out infinite;
+        }
+        .lb-hero-icon svg { width: 40px; height: 40px; }
+        @keyframes lbCrownFloat {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .lb-hero-title {
+            font-family: 'Outfit', 'Vazirmatn', sans-serif;
+            font-size: 30px; font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #c084fc, #38bdf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: lbTitleShine 4s linear infinite;
+            margin-bottom: 8px;
+        }
+        @keyframes lbTitleShine {
+            to { background-position: 200% center; }
+        }
+        .lb-hero-sub {
+            color: var(--text-muted, #8a9ab8);
+            font-size: 14px; line-height: 1.7; max-width: 480px; margin: 0 auto;
+        }
+
+        /* ============ CONTROLS ============ */
+        .lb-controls {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            margin-bottom: 28px;
+            animation: lbControlsIn 0.5s ease-out 0.1s backwards;
+        }
+        @keyframes lbControlsIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lb-control-group { flex: 1 1 240px; min-width: 0; }
+        .lb-control-label {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 700;
+            color: var(--text-muted, #8a9ab8);
+            text-transform: uppercase; letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .lb-control-label svg { width: 14px; height: 14px; }
+        .lb-period-tabs, .lb-metric-tabs {
+            display: flex; gap: 4px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+            border-radius: 14px; padding: 4px;
+        }
+        body.light-mode .lb-period-tabs, body.light-mode .lb-metric-tabs {
+            background: rgba(0, 0, 0, 0.04);
+        }
+        .lb-period-tab, .lb-metric-tab {
+            flex: 1;
+            background: transparent; border: none;
+            color: var(--text-muted, #8a9ab8);
+            padding: 9px 14px; border-radius: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: 0.22s;
+            white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        }
+        .lb-metric-tab svg { width: 14px; height: 14px; }
+        .lb-period-tab:hover, .lb-metric-tab:hover { color: var(--text-main, #fff); }
+        .lb-period-tab.active {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+        }
+        .lb-metric-tab.active {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(192, 132, 252, 0.4);
+        }
+
+        /* ============ PODIUM (Top 3) ============ */
+        .lb-podium-wrap {
+            position: relative;
+            padding: 20px 0 10px;
+            margin-bottom: 28px;
+            animation: lbPodiumWrapIn 0.6s ease-out 0.2s backwards;
+        }
+        @keyframes lbPodiumWrapIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lb-podium {
+            display: flex; justify-content: center; align-items: flex-end;
+            gap: 14px; min-height: 300px;
+        }
+        .lb-podium-spot {
+            flex: 0 1 190px;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 18px 12px 22px;
+            border-radius: 20px;
+            background: var(--card-bg, rgba(16, 26, 46, 0.55));
+            border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+            backdrop-filter: blur(14px);
+            position: relative;
+            animation: lbPodiumSpotIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .lb-podium-spot.rank-1 { animation-delay: 0.15s; order: 2; }
+        .lb-podium-spot.rank-2 { animation-delay: 0.3s; order: 1; }
+        .lb-podium-spot.rank-3 { animation-delay: 0.45s; order: 3; }
+        @keyframes lbPodiumSpotIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.85); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .lb-podium-spot::before {
+            content: ''; position: absolute; inset: 0;
+            opacity: 0; transition: opacity 0.3s; pointer-events: none;
+        }
+        .lb-podium-spot.rank-1::before {
+            background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.35), transparent 65%);
+            opacity: 1;
+        }
+        .lb-podium-spot.rank-2::before {
+            background: radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.25), transparent 65%);
+            opacity: 1;
+        }
+        .lb-podium-spot.rank-3::before {
+            background: radial-gradient(circle at 50% 0%, rgba(205, 127, 50, 0.25), transparent 65%);
+            opacity: 1;
+        }
+        .lb-podium-spot > * { position: relative; z-index: 1; }
+        .lb-podium-spot:hover { transform: translateY(-4px); }
+        .lb-podium-spot.rank-1 {
+            flex: 0 1 210px;
+            padding-top: 24px;
+            padding-bottom: 32px;
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 50px rgba(251, 191, 36, 0.35), 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .lb-podium-spot.rank-2 {
+            border-color: rgba(148, 163, 184, 0.5);
+            box-shadow: 0 0 30px rgba(148, 163, 184, 0.2), 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+        .lb-podium-spot.rank-3 {
+            border-color: rgba(205, 127, 50, 0.5);
+            box-shadow: 0 0 30px rgba(205, 127, 50, 0.2), 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+        .lb-podium-spot.is-current {
+            border-color: var(--accent-blue, #38bdf8);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .lb-podium-medal {
+            font-size: 34px; line-height: 1;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+            animation: lbMedalBounce 2s ease-in-out infinite;
+        }
+        @keyframes lbMedalBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.08); }
+        }
+        .lb-podium-avatar-wrap {
+            position: relative;
+            width: 76px; height: 76px;
+            margin-bottom: 12px;
+        }
+        .lb-podium-spot.rank-1 .lb-podium-avatar-wrap { width: 88px; height: 88px; }
+        .lb-podium-avatar-wrap::after {
+            content: ''; position: absolute; inset: -8px;
+            border-radius: 50%;
+            border: 2px dashed rgba(251, 191, 36, 0.6);
+            animation: lbAvatarSpin 12s linear infinite;
+        }
+        .lb-podium-spot.rank-2 .lb-podium-avatar-wrap::after {
+            border-color: rgba(148, 163, 184, 0.6);
+        }
+        .lb-podium-spot.rank-3 .lb-podium-avatar-wrap::after {
+            border-color: rgba(205, 127, 50, 0.6);
+        }
+        @keyframes lbAvatarSpin { to { transform: rotate(360deg); } }
+        .lb-podium-avatar {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-family: 'Outfit', sans-serif;
+            font-size: 30px; font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+            position: relative; z-index: 1;
+        }
+        .lb-podium-spot.rank-1 .lb-podium-avatar { font-size: 36px; }
+        .lb-podium-crown {
+            position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+            font-size: 30px; z-index: 3;
+            animation: lbCrownSwing 2.4s ease-in-out infinite;
+        }
+        @keyframes lbCrownSwing {
+            0%, 100% { transform: translateX(-50%) rotate(-8deg); }
+            50% { transform: translateX(-50%) rotate(8deg); }
+        }
+        .lb-podium-name {
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 14px; font-weight: 800;
+            color: var(--text-main, #fff);
+            text-align: center;
+            margin-bottom: 4px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            max-width: 100%;
+            line-height: 1.3;
+        }
+        .lb-podium-spot.rank-1 .lb-podium-name { font-size: 15.5px; }
+        .lb-podium-you {
+            color: var(--accent-blue, #38bdf8);
+            font-size: 11px; font-weight: 700;
+        }
+        .lb-podium-league {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; border-radius: 20px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 11px; font-weight: 700;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .lb-podium-value {
+            font-family: 'Outfit', 'JetBrains Mono', monospace;
+            font-size: 18px; font-weight: 800;
+            color: var(--accent-blue, #38bdf8);
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            text-align: center;
+        }
+        .lb-podium-spot.rank-1 .lb-podium-value { color: #fbbf24; font-size: 20px; text-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+        .lb-podium-spot.rank-2 .lb-podium-value { color: #cbd5e1; }
+        .lb-podium-spot.rank-3 .lb-podium-value { color: #d97706; }
+
+        /* ============ REST LIST (Rank 4+) ============ */
+        .lb-rest-section {
+            background: var(--card-bg, rgba(16, 26, 46, 0.55));
+            border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(14px);
+            animation: lbRestIn 0.6s ease-out 0.35s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+        .lb-rest-section::before {
+            content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent);
+        }
+        @keyframes lbRestIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lb-rest-header {
+            display: grid;
+            grid-template-columns: 60px 1fr 140px 130px;
+            gap: 12px;
+            padding: 0 12px 12px;
+            border-bottom: 1px solid var(--border-color, rgba(255,255,255,0.08));
+            margin-bottom: 12px;
+            font-size: 11px; font-weight: 700;
+            color: var(--text-muted, #8a9ab8);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .lb-rest-list { display: flex; flex-direction: column; gap: 8px; }
+        .lb-rest-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 140px 130px;
+            gap: 12px;
+            align-items: center;
+            padding: 12px 14px;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+            border-radius: 14px;
+            transition: all 0.25s;
+            animation: lbRestRowIn 0.4s ease-out backwards;
+        }
+        body.light-mode .lb-rest-row { background: rgba(0, 0, 0, 0.03); }
+        @keyframes lbRestRowIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .lb-rest-row:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.06);
+            transform: translateX(-4px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.15);
+        }
+        .lb-rest-row.is-current {
+            border-color: var(--accent-blue, #38bdf8);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(192, 132, 252, 0.08));
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.25), inset 0 0 15px rgba(56, 189, 248, 0.08);
+        }
+        .lb-rest-row.no-activity { opacity: 0.55; }
+        .lb-rest-rank {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px; font-weight: 800;
+            color: var(--text-muted, #8a9ab8);
+        }
+        .lb-rest-user {
+            display: flex; align-items: center; gap: 12px;
+            min-width: 0;
+        }
+        .lb-rest-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-family: 'Outfit', sans-serif;
+            font-size: 15px; font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        .lb-rest-info {
+            min-width: 0; flex: 1;
+        }
+        .lb-rest-name {
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 14px; font-weight: 700;
+            color: var(--text-main, #fff);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+        .lb-rest-you {
+            color: var(--accent-blue, #38bdf8);
+            font-size: 11px; font-weight: 700;
+        }
+        .lb-rest-level {
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 11px; font-weight: 600;
+            color: var(--text-muted, #8a9ab8);
+        }
+        .lb-rest-league {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; border-radius: 20px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 11.5px; font-weight: 700;
+            background: rgba(0, 0, 0, 0.15);
+            white-space: nowrap;
+            justify-self: start;
+        }
+        .lb-rest-value {
+            font-family: 'Outfit', 'JetBrains Mono', monospace;
+            font-size: 14px; font-weight: 800;
+            color: var(--accent-blue, #38bdf8);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* ============ CURRENT USER PIN ============ */
+        .lb-current-pin {
+            margin-top: 18px;
+            padding: 4px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(192, 132, 252, 0.4));
+            border-radius: 18px;
+            animation: lbPinIn 0.5s ease-out 0.5s backwards;
+        }
+        @keyframes lbPinIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .lb-current-pin-inner {
+            background: var(--bg-color, #03050f);
+            border-radius: 15px;
+            padding: 12px 14px;
+            display: grid;
+            grid-template-columns: 60px 1fr 140px 130px;
+            gap: 12px;
+            align-items: center;
+        }
+        body.light-mode .lb-current-pin-inner { background: #fff; }
+
+        /* ============ STATES ============ */
+        .lb-empty-state, .lb-loader-state {
+            text-align: center; padding: 50px 20px;
+            color: var(--text-muted, #8a9ab8);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 14px; line-height: 1.8;
+        }
+        .lb-empty-icon {
+            display: inline-flex; margin-bottom: 14px;
+            color: var(--accent-blue, #38bdf8);
+            animation: lbFloat 3s ease-in-out infinite;
+        }
+        .lb-empty-icon svg { width: 56px; height: 56px; opacity: 0.8; }
+        @keyframes lbFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .lb-empty-icon-sm { width: 40px; height: 40px; opacity: 0.5; margin-bottom: 10px; }
+        .lb-spinner {
+            display: inline-block;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            border: 3px solid rgba(56, 189, 248, 0.15);
+            border-top-color: var(--accent-blue, #38bdf8);
+            animation: lbSpin 0.9s linear infinite;
+            margin-bottom: 14px;
+        }
+        @keyframes lbSpin { to { transform: rotate(360deg); } }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            .lb-podium { gap: 8px; min-height: 260px; }
+            .lb-podium-spot { flex: 0 1 150px; padding: 14px 8px 18px; }
+            .lb-podium-spot.rank-1 { flex: 0 1 170px; }
+            .lb-podium-avatar-wrap { width: 60px; height: 60px; }
+            .lb-podium-spot.rank-1 .lb-podium-avatar-wrap { width: 70px; height: 70px; }
+            .lb-podium-avatar { font-size: 24px; }
+            .lb-podium-spot.rank-1 .lb-podium-avatar { font-size: 28px; }
+            .lb-podium-name { font-size: 12px; }
+            .lb-podium-spot.rank-1 .lb-podium-name { font-size: 13px; }
+            .lb-podium-value { font-size: 15px; }
+            .lb-podium-spot.rank-1 .lb-podium-value { font-size: 17px; }
+            .lb-rest-header, .lb-rest-row, .lb-current-pin-inner {
+                grid-template-columns: 40px 1fr 90px 100px;
+            }
+            .lb-rest-header { font-size: 10px; padding: 0 8px 10px; }
+            .lb-rest-row { padding: 10px 10px; gap: 8px; }
+            .lb-rest-avatar { width: 34px; height: 34px; font-size: 13px; }
+            .lb-rest-name { font-size: 12.5px; }
+            .lb-rest-value { font-size: 12.5px; }
+            .lb-rest-league { font-size: 10px; padding: 3px 7px; }
+        }
+        @media (max-width: 640px) {
+            .lb-hero { padding: 24px 16px; }
+            .lb-hero-icon { width: 60px; height: 60px; }
+            .lb-hero-icon svg { width: 30px; height: 30px; }
+            .lb-hero-title { font-size: 22px; }
+            .lb-hero-sub { font-size: 12.5px; }
+            .lb-controls { flex-direction: column; gap: 12px; }
+            .lb-period-tab, .lb-metric-tab { padding: 8px 10px; font-size: 12px; }
+            .lb-podium { gap: 4px; min-height: 220px; }
+            .lb-podium-spot { flex: 0 1 100px; padding: 12px 6px 16px; border-radius: 14px; }
+            .lb-podium-spot.rank-1 { flex: 0 1 115px; padding-top: 18px; padding-bottom: 22px; }
+            .lb-podium-medal { font-size: 26px; }
+            .lb-podium-avatar-wrap { width: 48px; height: 48px; margin-bottom: 8px; }
+            .lb-podium-spot.rank-1 .lb-podium-avatar-wrap { width: 56px; height: 56px; }
+            .lb-podium-avatar { font-size: 20px; }
+            .lb-podium-spot.rank-1 .lb-podium-avatar { font-size: 24px; }
+            .lb-podium-name { font-size: 11px; }
+            .lb-podium-spot.rank-1 .lb-podium-name { font-size: 12px; }
+            .lb-podium-value { font-size: 13px; }
+            .lb-podium-spot.rank-1 .lb-podium-value { font-size: 15px; }
+            .lb-podium-league { font-size: 9.5px; padding: 3px 7px; }
+            .lb-podium-crown { font-size: 22px; top: -12px; }
+            .lb-rest-section { padding: 14px 10px; }
+            .lb-rest-header { display: none; }
+            .lb-rest-row {
+                grid-template-columns: 32px 1fr auto;
+                grid-template-rows: auto auto;
+                gap: 8px;
+                padding: 10px 12px;
+            }
+            .lb-rest-rank { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+            .lb-rest-user { grid-column: 2; grid-row: 1; }
+            .lb-rest-league { grid-column: 2; grid-row: 2; }
+            .lb-rest-value { grid-column: 3; grid-row: 1 / 3; align-self: center; font-size: 13px; }
+            .lb-current-pin-inner {
+                grid-template-columns: 32px 1fr auto;
+                grid-template-rows: auto auto;
+                gap: 8px;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+async function loadLeaderboardData() {
+    const aw = window.appwrite;
+    if (!aw || !aw.tablesDB) return null;
+
+    try {
+        const [profRes, sessRes] = await Promise.all([
+            aw.tablesDB.listRows({
+                databaseId: aw.DB_ID,
+                tableId: aw.COL_ID,
+                queries: [aw.Query.equal('type', 'profile'), aw.Query.limit(500)]
+            }),
+            aw.tablesDB.listRows({
+                databaseId: aw.DB_ID,
+                tableId: aw.COL_ID,
+                queries: [aw.Query.equal('type', 'sessions'), aw.Query.limit(500)]
+            })
+        ]);
+
+        const profiles = {};
+        (profRes.rows || []).forEach(r => {
+            try {
+                const p = JSON.parse(r.payload || '{}');
+                if (p.role === 'student') {
+                    const uid = p.id || p.$id || r.user_id;
+                    if (uid) profiles[uid] = p;
+                }
+            } catch (e) {}
+        });
+
+        const sessionsByUser = {};
+        (sessRes.rows || []).forEach(r => {
+            const uid = r.user_id;
+            if (!profiles[uid]) return;
+            try {
+                const arr = JSON.parse(r.payload || '[]');
+                if (Array.isArray(arr)) {
+                    if (!sessionsByUser[uid]) sessionsByUser[uid] = [];
+                    sessionsByUser[uid].push(...arr);
+                }
+            } catch (e) {}
+        });
+
+        return { profiles, sessionsByUser };
+    } catch (e) {
+        console.error('lb load:', e);
+        return null;
+    }
+}
+
+function computeLeaderboard(data, period, metric) {
+    if (!data) return [];
+
+    const now = new Date();
+    const todayStr = getLocalDateStr(now);
+
+    const dayOfWeek = now.getDay();
+    const diffToSat = (dayOfWeek + 1) % 7;
+    const startOfWeek = new Date(now);
+    startOfWeek.setDate(now.getDate() - diffToSat);
+    const startOfWeekStr = getLocalDateStr(startOfWeek);
+
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    const startOfMonthStr = getLocalDateStr(startOfMonth);
+
+    let currentUid = null;
+    try {
+        const cu = JSON.parse(localStorage.getItem('studybox_current_user') || '{}');
+        currentUid = cu.id || cu.$id || cu.user_id || null;
+    } catch (e) {}
+
+    const entries = [];
+
+    Object.entries(data.profiles).forEach(([uid, profile]) => {
+        const allSessions = data.sessionsByUser[uid] || [];
+
+        let filtered = allSessions;
+        if (period === 'daily') filtered = allSessions.filter(s => s.date === todayStr);
+        else if (period === 'weekly') filtered = allSessions.filter(s => s.date && s.date >= startOfWeekStr && s.date <= todayStr);
+        else if (period === 'monthly') filtered = allSessions.filter(s => s.date && s.date >= startOfMonthStr && s.date <= todayStr);
+
+        let periodSecs = 0, periodEx = 0;
+        filtered.forEach(s => {
+            periodSecs += s.duration || 0;
+            periodEx += s.exerciseCount || 0;
+        });
+        const periodMinutes = Math.floor(periodSecs / 60);
+        const periodXP = Math.floor((periodSecs / 60 * 10) + (periodEx * 5) + (filtered.length * 20));
+
+        let allSecs = 0, allEx = 0;
+        allSessions.forEach(s => {
+            allSecs += s.duration || 0;
+            allEx += s.exerciseCount || 0;
+        });
+        const allXP = Math.floor((allSecs / 60 * 10) + (allEx * 5) + (allSessions.length * 20));
+
+        let level = 1, needed = 1000, current = allXP;
+        while (current >= needed) {
+            current -= needed;
+            level++;
+            needed += (level * 1000);
+        }
+const fa = currentLang === 'fa';
+let leagueName, leagueColor;
+if (level >= 31) { leagueName = fa ? 'افسانه‌ای' : 'Legend'; leagueColor = '#f472b6'; }
+else if (level >= 21) { leagueName = fa ? 'الماس' : 'Diamond'; leagueColor = '#38bdf8'; }
+else if (level >= 11) { leagueName = fa ? 'طلایی' : 'Gold'; leagueColor = '#fbbf24'; }
+else if (level >= 6) { leagueName = fa ? 'نقره‌ای' : 'Silver'; leagueColor = '#94a3b8'; }
+else { leagueName = fa ? 'برنز' : 'Bronze'; leagueColor = '#cd7f32'; }
+        entries.push({
+            uid, username: profile.username || '',
+            firstname: profile.firstname || '',
+            lastname: profile.lastname || '',
+            minutes: periodMinutes, exercises: periodEx, xp: periodXP,
+            level, leagueName, leagueColor,
+            isCurrent: uid === currentUid
+        });
+    });
+
+    if (metric === 'xp') entries.sort((a, b) => b.xp - a.xp);
+    else if (metric === 'study') entries.sort((a, b) => b.minutes - a.minutes);
+    else if (metric === 'exercises') entries.sort((a, b) => b.exercises - a.exercises);
+
+    let currentRank = 0;
+    entries.forEach(e => {
+        const has = metric === 'xp' ? e.xp > 0 : metric === 'study' ? e.minutes > 0 : e.exercises > 0;
+        if (has) { currentRank++; e.rank = currentRank; }
+        else { e.rank = null; }
+    });
+
+    return entries;
+}
+
+function lbFormatValue(entry) {
+    const fa = currentLang === 'fa';
+    if (lbCurrentMetric === 'study') {
+        const h = Math.floor(entry.minutes / 60);
+        const m = entry.minutes % 60;
+        if (fa) return h > 0 ? `${toPersianDigits(h)} ساعت ${toPersianDigits(m)} دقیقه` : `${toPersianDigits(m)} دقیقه`;
+        return h > 0 ? `${h}h ${m}m` : `${m}m`;
+    }
+    if (lbCurrentMetric === 'exercises') {
+        return fa ? `${toPersianDigits(entry.exercises)} تست` : `${entry.exercises} exercises`;
+    }
+    return fa ? `${toPersianDigits(entry.xp)} XP` : `${entry.xp} XP`;
+}
+
+function lbPodiumSpotHTML(entry, rank) {
+    const fa = currentLang === 'fa';
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉';
+    const name = `${entry.firstname} ${entry.lastname}`.trim() || entry.username || (fa ? 'کاربر' : 'User');
+    const avatar = (entry.firstname || entry.username || '?').charAt(0).toUpperCase();
+    return `
+        <div class="lb-podium-spot rank-${rank} ${entry.isCurrent ? 'is-current' : ''}">
+            <div class="lb-podium-medal">${medal}</div>
+            <div class="lb-podium-avatar-wrap">
+                ${rank === 1 ? '<div class="lb-podium-crown">👑</div>' : ''}
+                <div class="lb-podium-avatar" style="background: linear-gradient(135deg, ${entry.leagueColor}, ${entry.leagueColor}dd);">${escapeHTML(avatar)}</div>
+            </div>
+            <div class="lb-podium-name">${escapeHTML(name)}${entry.isCurrent ? ` <span class="lb-podium-you">(${fa ? 'شما' : 'You'})</span>` : ''}</div>
+            <div class="lb-podium-league" style="color: ${entry.leagueColor};">🏆 ${fa ? 'لیگ' : 'League'} ${entry.leagueName} · ${fa ? 'سطح' : 'Level'} ${fa ? toPersianDigits(entry.level) : entry.level}</div>
+            <div class="lb-podium-value">${lbFormatValue(entry)}</div>
+        </div>
+    `;
+}
+
+function lbRestRowHTML(entry) {
+    const fa = currentLang === 'fa';
+    const rank = entry.rank;
+    const has = rank !== null;
+    const name = `${entry.firstname} ${entry.lastname}`.trim() || entry.username || (fa ? 'کاربر' : 'User');
+    const avatar = (entry.firstname || entry.username || '?').charAt(0).toUpperCase();
+    return `
+        <div class="lb-rest-row ${entry.isCurrent ? 'is-current' : ''} ${!has ? 'no-activity' : ''}">
+            <div class="lb-rest-rank">${has ? (fa ? toPersianDigits(rank) : rank) : '—'}</div>
+            <div class="lb-rest-user">
+                <div class="lb-rest-avatar" style="background: linear-gradient(135deg, ${entry.leagueColor}, ${entry.leagueColor}dd);">${escapeHTML(avatar)}</div>
+                <div class="lb-rest-info">
+                    <div class="lb-rest-name">${escapeHTML(name)}${entry.isCurrent ? ` <span class="lb-rest-you">(${fa ? 'شما' : 'You'})</span>` : ''}</div>
+                    <div class="lb-rest-level">${fa ? 'سطح' : 'Level'} ${fa ? toPersianDigits(entry.level) : entry.level}</div>
+                </div>
+            </div>
+            <div class="lb-rest-league" style="color: ${entry.leagueColor};">🏆 ${entry.leagueName}</div>
+            <div class="lb-rest-value">${has ? lbFormatValue(entry) : '—'}</div>
+        </div>
+    `;
+}
+
+async function renderLeaderboard() {
+    const podiumEl = document.getElementById('lb-podium');
+    const restEl = document.getElementById('lb-rest-list');
+    const pinEl = document.getElementById('lb-current-pin');
+    if (!podiumEl || !restEl || !pinEl) return;
+
+    injectLeaderboardStyles();
+
+    const now = Date.now();
+    if (!lbDataCache || (now - lbCacheTime) > LB_CACHE_DURATION) {
+        podiumEl.innerHTML = `<div class="lb-loader-state" style="grid-column: 1/-1;"><div class="lb-spinner"></div><div>${t('lbLoading')}</div></div>`;
+        restEl.innerHTML = '';
+        pinEl.style.display = 'none';
+        lbDataCache = await loadLeaderboardData();
+        lbCacheTime = Date.now();
+    }
+
+    if (!lbDataCache) {
+        podiumEl.innerHTML = `<div class="lb-empty-state" style="grid-column: 1/-1;">${t('lbErrorLoad')}</div>`;
+        return;
+    }
+
+    let entries;
+    try { entries = computeLeaderboard(lbDataCache, lbCurrentPeriod, lbCurrentMetric); }
+    catch (e) {
+        podiumEl.innerHTML = `<div class="lb-empty-state" style="grid-column: 1/-1;">${t('lbErrorCompute')}</div>`;
+        return;
+    }
+
+    const withRank = entries.filter(e => e.rank !== null);
+    const withoutRank = entries.filter(e => e.rank === null);
+
+    if (withRank.length === 0) {
+        podiumEl.classList.add('is-empty');
+        podiumEl.innerHTML = `
+            <div class="lb-empty-state">
+                <div class="lb-empty-icon"><i data-lucide="trophy"></i></div>
+                <div class="lb-empty-title">${t('lbEmptyTitle')}</div>
+                <div class="lb-empty-desc">${t('lbEmptyDesc')}</div>
+                <button class="btn-primary" onclick="switchTab('planner', document.getElementById('nav-planner'))" style="padding: 12px 26px; font-size: 13.5px; gap: 7px; display: inline-flex; margin-top: 12px;">
+                    <i data-lucide="plus"></i> ${t('lbGoPlanner')}
+                </button>
+            </div>
+        `;
+        restEl.innerHTML = '';
+        const restSection = document.querySelector('.lb-rest-section');
+        if (restSection) restSection.style.display = 'none';
+        pinEl.style.display = 'none';
+        if (window.lucide) lucide.createIcons();
+        return;
+    }
+
+    podiumEl.classList.remove('is-empty');
+    const restSectionShow = document.querySelector('.lb-rest-section');
+    if (restSectionShow) restSectionShow.style.display = '';
+
+    const top3 = withRank.slice(0, 3);
+    const rest = withRank.slice(3, 10);
+    const allRest = rest;
+
+    podiumEl.innerHTML = top3.map((e, i) => lbPodiumSpotHTML(e, i + 1)).join('');
+
+    const restSection = document.querySelector('.lb-rest-section');
+    if (allRest.length > 0) {
+        if (restSection) restSection.style.display = '';
+        restEl.innerHTML = allRest.map(e => lbRestRowHTML(e)).join('');
+    } else {
+        if (restSection) restSection.style.display = 'none';
+    }
+    const currentEntry = withRank.find(e => e.isCurrent);
+    const currentInTop3 = top3.some(e => e.isCurrent);
+    const currentInRest = rest.some(e => e.isCurrent);
+
+    if (currentEntry && !currentInTop3 && !currentInRest) {
+        pinEl.style.display = 'block';
+        pinEl.innerHTML = `<div class="lb-current-pin-inner">${lbRestRowHTML(currentEntry)}</div>`;
+    } else {
+        pinEl.style.display = 'none';
+    }
+
+    if (window.lucide) lucide.createIcons();
+}
+
+function setLbPeriod(period) {
+    lbCurrentPeriod = period;
+    document.querySelectorAll('.lb-period-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.period === period);
+    });
+    renderLeaderboard();
+}
+
+function setLbMetric(metric) {
+    lbCurrentMetric = metric;
+    document.querySelectorAll('.lb-metric-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.metric === metric);
+    });
+    renderLeaderboard();
+}
+
+async function refreshLeaderboard() {
+    lbDataCache = null;
+    lbCacheTime = 0;
+    await renderLeaderboard();
+    if (typeof showToast === 'function') {
+showToast(t('lbRefreshed'), 'success', { duration: 2000 });
+    }
+}
+
+window.setLbPeriod = setLbPeriod;
+window.setLbMetric = setLbMetric;
+window.refreshLeaderboard = refreshLeaderboard;
+
+document.addEventListener('DOMContentLoaded', () => {
+    injectLeaderboardStyles();
+});
+// =========================================
+// RESET APP
+// =========================================
+async function resetApp() {
+    showConfirm(
+        'بازنشانی برنامه',
+        'تمام داده‌های شما (اسلات‌ها، جلسات، اهداف) از Appwrite و حافظه‌ی مرورگر پاک می‌شود. ادامه؟',
+        async () => {
+            try {
+                const aw = window.appwrite;
+                const u = JSON.parse(localStorage.getItem('studybox_current_user') || '{}');
+                const uid = u.id || u.$id || u.user_id;
+
+                if (aw && aw.tablesDB && uid) {
+                    for (const type of ['slots', 'sessions', 'goals']) {
+                        try {
+                            await aw.tablesDB.deleteRow({
+                                databaseId: aw.DB_ID,
+                                tableId: aw.COL_ID,
+                                rowId: `${uid}_${type}`.slice(0, 36)
+                            });
+                        } catch (e) { /* ignore if not exists */ }
+                    }
+                }
+
+                Object.keys(localStorage).forEach(k => {
+                    if (k.startsWith('studybox_data_v3') || k.startsWith('studybox_sessions') || k.startsWith('studybox_goals')) {
+                        localStorage.removeItem(k);
+                    }
+                });
+
+                slots = [];
+                sessions = [];
+                goals = [];
+
+                renderAll();
+                if (typeof renderGoals === 'function') renderGoals();
+                if (typeof renderReport === 'function') renderReport();
+
+                showToast('✅ همه‌چیز پاک شد', 'success', { duration: 3500 });
+            } catch (e) {
+                console.error(e);
+                showToast('خطا: ' + (e.message || e), 'error');
+            }
+        }
+    );
+}
+// =========================================
+// RESET APP
+// =========================================
+async function resetApp() {
+    showConfirm(
+        'بازنشانی برنامه',
+        'تمام داده‌ها (اسلات‌ها، جلسات، اهداف) از سرور و مرورگر پاک می‌شود. ادامه؟',
+        async () => {
+            try {
+                const aw = window.appwrite;
+                const u = JSON.parse(localStorage.getItem('studybox_current_user') || '{}');
+                const uid = u.id || u.$id || u.user_id;
+
+                if (aw && aw.tablesDB) {
+                    // حذف از Appwrite
+                    for (const type of ['slots', 'sessions', 'goals']) {
+                        if (uid) {
+                            try {
+                                await aw.tablesDB.deleteRow({
+                                    databaseId: aw.DB_ID, tableId: aw.COL_ID,
+                                    rowId: `${uid}_${type}`.slice(0, 36)
+                                });
+                            } catch (e) {}
+                        }
+                        // برای مشاور: پاک کردن همه‌ی ردیف‌های دانش‌آموز فعلی
+                    }
+                }
+
+                // پاک کردن localStorage
+                Object.keys(localStorage).forEach(k => {
+                    if (/^studybox_(data_v3|sessions|goals)/.test(k)) {
+                        localStorage.removeItem(k);
+                    }
+                });
+
+                slots = []; sessions = []; goals = [];
+                renderAll();
+                if (typeof renderGoals === 'function') renderGoals();
+                if (typeof renderReport === 'function') renderReport();
+
+                showToast('✅ همه‌چیز پاک شد', 'success', { duration: 3500 });
+            } catch (e) {
+                console.error(e);
+                showToast('خطا: ' + (e.message || e), 'error');
+            }
+        }
+    );
+}
+// =========================================
+// AUTO-FIX: Ensure all headers/pages are direct children of main
+// =========================================
+(function() {
+    function ensureCorrectPositions() {
+        const main = document.querySelector('.main-content');
+        if (!main) {
+            console.warn('[lb-fix] main not found');
+            return;
+        }
+
+        const allHeaders = document.querySelectorAll('.top-header');
+        const allPages = document.querySelectorAll('.page-container');
+
+        let movedHeaders = 0, movedPages = 0;
+
+        allHeaders.forEach(h => {
+            if (h.parentElement !== main) {
+                main.appendChild(h);
+                movedHeaders++;
+            }
+        });
+
+        allPages.forEach(p => {
+            if (p.parentElement !== main) {
+                main.appendChild(p);
+                movedPages++;
+            }
+        });
+
+        if (movedHeaders + movedPages > 0) {
+            console.log(`[lb-fix] ✅ moved ${movedHeaders} headers + ${movedPages} pages to main`);
+        }
+
+        // چک کردن اینکه همه هستن
+        const expected = ['planner', 'timer', 'report', 'goals', 'league', 'leaderboard', 'settings', 'archive'];
+        const missing = [];
+        expected.forEach(name => {
+            if (!document.getElementById(`${name}-page`)) missing.push(`${name}-page`);
+            if (!document.getElementById(`${name}-header`)) missing.push(`${name}-header`);
+        });
+
+        if (missing.length > 0) {
+            console.warn('[lb-fix] ⚠️ Missing elements:', missing);
+        } else {
+            console.log('[lb-fix] ✅ All pages present');
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ensureCorrectPositions);
+    } else {
+        ensureCorrectPositions();
+    }
+})();

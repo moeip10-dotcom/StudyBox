@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرداخت | StudyBox</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="lucide.min.js"></script>
+    <script src="toast.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Vazirmatn', sans-serif; }
+        :root {
+            --bg-color: #03050f; --text-main: #ffffff; --text-muted: #8a9ab8;
+            --accent-blue: #38bdf8; --accent-purple: #c084fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --danger-red: #f87171;
+            --card-bg: rgba(16, 26, 46, 0.55); --border-color: rgba(255, 255, 255, 0.08); --nav-bg: rgba(13, 21, 38, 0.85);
+            --gradient-primary: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            --gradient-gold: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+        body.light-mode {
+            --bg-color: #f8fafc; --text-main: #0f172a; --text-muted: #64748b;
+            --accent-blue: #0284c7; --accent-purple: #9333ea; --accent-green: #16a34a; --accent-amber: #d97706; --danger-red: #dc2626;
+            --card-bg: rgba(255, 255, 255, 0.65); --border-color: rgba(0, 0, 0, 0.05); --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: 0.5s; min-height: 100vh; overflow-x: hidden; position: relative; }
+        h1, h2, h3 { font-family: 'Outfit', 'Vazirmatn', sans-serif; }
+
+        .space-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+        .nebula { position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.12) 0%, transparent 55%), radial-gradient(circle at 80% 70%, rgba(192, 132, 252, 0.1) 0%, transparent 55%); animation: pulseNebula 8s infinite alternate; }
+        .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 40% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 75% 35%, #fff, transparent), radial-gradient(1px 1px at 90% 80%, #fff, transparent); opacity: 0.35; animation: twinkle 4s infinite alternate; }
+        body.light-mode .stars { display: none; }
+        body.light-mode .nebula { background: radial-gradient(circle at 20% 30%, rgba(186, 230, 253, 0.65) 0%, transparent 55%), radial-gradient(circle at 80% 70%, rgba(233, 213, 255, 0.65) 0%, transparent 55%); animation: none; }
+
+        .orb { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: -1; opacity: 0.45; animation: floatOrb 12s ease-in-out infinite; }
+        .orb-1 { width: 320px; height: 320px; background: var(--accent-blue); top: 12%; right: -90px; }
+        .orb-2 { width: 260px; height: 260px; background: var(--accent-purple); bottom: 12%; left: -70px; animation-delay: -5s; }
+        body.light-mode .orb { opacity: 0.28; }
+
+        @keyframes pulseNebula { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 1; transform: scale(1.05); } }
+        @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.5; } }
+        @keyframes floatOrb { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -40px) scale(1.08); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); } 70% { box-shadow: 0 0 0 12px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--nav-bg); backdrop-filter: blur(20px); position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000; }
+        body.light-mode .navbar { border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', 'Vazirmatn', sans-serif; font-size: 22px; font-weight: 700; }
+        .logo-icon { background: var(--gradient-primary); padding: 8px; border-radius: 10px; color: #fff; display: flex; }
+        .logo-icon i { width: 20px; height: 20px; }
+        .icon-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .icon-btn:hover { color: var(--accent-blue); border-color: var(--accent-blue); transform: rotate(15deg) scale(1.1); }
+        .icon-btn i { width: 18px; height: 18px; }
+
+        .container { max-width: 760px; margin: 110px auto 60px auto; padding: 0 5%; width: 100%; }
+
+        /* ====== Hero ====== */
+        .page-head { text-align: center; margin-bottom: 30px; animation: fadeInUp 0.6s ease-out; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(56, 189, 248, 0.12)); border: 1px solid rgba(74, 222, 128, 0.35); padding: 7px 16px; border-radius: 30px; font-size: 12px; font-weight: 700; color: var(--accent-green); margin-bottom: 16px; }
+        .hero-badge svg { width: 14px; height: 14px; }
+        .page-head h1 { font-size: 36px; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+        .page-head h1 .grad { background: linear-gradient(135deg, #38bdf8 0%, #c084fc 50%, #f472b6 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientMove 4s linear infinite; }
+        .page-head p { color: var(--text-muted); font-size: 15px; }
+
+        /* ====== Progress Steps ====== */
+        .steps-progress { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 22px; }
+        .step-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 14px; background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 2px solid rgba(56, 189, 248, 0.35); transition: 0.3s; }
+        .step-dot.active { background: var(--gradient-primary); color: #fff; border-color: transparent; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45); transform: scale(1.1); }
+        .step-line { width: 40px; height: 2px; background: rgba(56, 189, 248, 0.25); border-radius: 2px; }
+
+        /* ====== Order Card ====== */
+        .order-card { position: relative; background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(192, 132, 252, 0.12)); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 22px; padding: 24px; margin-bottom: 22px; overflow: hidden; animation: fadeInUp 0.5s ease-out 0.05s backwards; box-shadow: 0 10px 40px rgba(56, 189, 248, 0.08); }
+        .order-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 200px; height: 200px; background: var(--accent-blue); filter: blur(60px); opacity: 0.25; border-radius: 50%; pointer-events: none; }
+        .order-card::after { content: ''; position: absolute; bottom: -50%; left: -20%; width: 180px; height: 180px; background: var(--accent-purple); filter: blur(60px); opacity: 0.25; border-radius: 50%; pointer-events: none; }
+        .order-card > * { position: relative; z-index: 1; }
+
+        .order-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed rgba(255, 255, 255, 0.15); }
+        body.light-mode .order-header { border-bottom: 1px dashed rgba(0, 0, 0, 0.1); }
+        .order-header svg { width: 22px; height: 22px; color: var(--accent-blue); }
+        .order-header h3 { font-size: 17px; font-weight: 800; }
+
+        .order-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+        .order-row + .order-row { border-top: 1px dashed rgba(255, 255, 255, 0.1); }
+        body.light-mode .order-row + .order-row { border-top: 1px dashed rgba(0, 0, 0, 0.1); }
+        .order-label { font-size: 13px; color: var(--text-muted); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+        .order-label svg { width: 15px; height: 15px; }
+        .order-value { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        .order-value.price { color: var(--accent-blue); font-size: 22px; font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -0.5px; }
+        .order-value.username { font-family: 'JetBrains Mono', monospace; background: rgba(0, 0, 0, 0.3); padding: 5px 14px; border-radius: 10px; direction: ltr; border: 1px solid rgba(56, 189, 248, 0.25); color: var(--accent-blue); }
+        body.light-mode .order-value.username { background: rgba(0, 0, 0, 0.05); }
+
+        .order-note { margin-top: 14px; padding: 12px 14px; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 12px; font-size: 12.5px; color: var(--text-main); line-height: 1.8; display: flex; align-items: flex-start; gap: 8px; }
+        .order-note svg { width: 16px; height: 16px; color: var(--accent-amber); flex-shrink: 0; margin-top: 3px; }
+        .order-note strong { color: var(--accent-amber); }
+
+        /* ====== Step Cards ====== */
+        .step-card { position: relative; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; padding: 24px; margin-bottom: 18px; backdrop-filter: blur(14px); animation: fadeInUp 0.5s ease-out backwards; transition: 0.3s; }
+        .step-card:hover { border-color: rgba(56, 189, 248, 0.35); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .step-card:nth-of-type(1) { animation-delay: 0.1s; }
+        .step-card:nth-of-type(2) { animation-delay: 0.16s; }
+        .step-card:nth-of-type(3) { animation-delay: 0.22s; }
+        .step-card:nth-of-type(4) { animation-delay: 0.28s; }
+
+        .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .step-num { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(192, 132, 252, 0.25)); color: var(--accent-blue); font-weight: 900; font-family: 'Outfit', sans-serif; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .step-title { font-size: 16px; font-weight: 800; }
+
+        /* ====== Credit Card Visual ====== */
+        .bank-card { position: relative; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 50%, #164e63 100%); border-radius: 20px; padding: 22px; color: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15); overflow: hidden; margin-bottom: 14px; direction: ltr; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; }
+        .bank-card::before { content: ''; position: absolute; top: -40%; right: -30%; width: 250px; height: 250px; background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%); border-radius: 50%; pointer-events: none; }
+        .bank-card::after { content: ''; position: absolute; bottom: -40%; left: -25%; width: 220px; height: 220px; background: radial-gradient(circle, rgba(192, 132, 252, 0.3), transparent 70%); border-radius: 50%; pointer-events: none; }
+        .bank-card > * { position: relative; z-index: 1; }
+
+        .card-top { display: flex; justify-content: space-between; align-items: center; }
+        .card-chip { width: 46px; height: 34px; border-radius: 7px; background: linear-gradient(135deg, #fbbf24, #d97706); position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+        .card-chip::before, .card-chip::after { content: ''; position: absolute; background: rgba(0,0,0,0.25); }
+        .card-chip::before { top: 50%; left: 0; right: 0; height: 1.5px; transform: translateY(-50%); }
+        .card-chip::after { left: 50%; top: 0; bottom: 0; width: 1.5px; transform: translateX(-50%); }
+        .card-brand { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.5px; opacity: 0.9; }
+
+        .card-number-row { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 22px; font-weight: 800; letter-spacing: 3px; text-align: center; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); user-select: all; margin: 14px 0; }
+
+        .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; }
+        .card-info-label { opacity: 0.55; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 3px; }
+        .card-info-value { font-weight: 700; font-size: 13px; }
+        .card-bank-name { opacity: 0.85; font-weight: 800; font-size: 13px; letter-spacing: 0.5px; }
+
+        /* ====== Copy Row ====== */
+        .copy-row { display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 12px; }
+        body.light-mode .copy-row { background: rgba(0, 0, 0, 0.04); }
+        .copy-row .value { flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--text-main); direction: ltr; user-select: all; word-break: break-all; }
+        .copy-btn { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.35); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; transition: 0.2s; flex-shrink: 0; }
+        .copy-btn:hover { background: var(--accent-blue); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4); }
+        .copy-btn svg { width: 14px; height: 14px; }
+        .copy-btn.copied { background: var(--accent-green); color: #fff; border-color: var(--accent-green); box-shadow: 0 4px 14px rgba(74, 222, 128, 0.4); }
+
+        /* ====== Contact Grid ====== */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .contact-card { background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: 0.3s; }
+        body.light-mode .contact-card { background: rgba(0, 0, 0, 0.03); }
+        .contact-card:hover { border-color: rgba(56, 189, 248, 0.35); transform: translateY(-2px); }
+        .contact-header { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+        .contact-header svg { width: 20px; height: 20px; }
+        .contact-header.telegram { color: #229ED9; }
+        .contact-header.bale { color: #4ade80; }
+        .contact-id { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; color: var(--text-main); direction: ltr; user-select: all; }
+        .contact-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+        .contact-link:hover { text-decoration: underline; }
+
+        /* ====== Checklist ====== */
+        .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.8; color: var(--text-main); }
+        .checklist li svg { width: 20px; height: 20px; color: var(--accent-green); flex-shrink: 0; margin-top: 2px; }
+        .checklist li strong { color: var(--accent-amber); font-weight: 800; }
+
+        /* ====== Warning ====== */
+        .warning-box { background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--text-main); display: flex; align-items: flex-start; gap: 10px; line-height: 1.8; margin-top: 14px; }
+        .warning-box svg { width: 18px; height: 18px; color: var(--accent-amber); flex-shrink: 0; margin-top: 2px; }
+
+        /* ====== Action Buttons ====== */
+        .actions-row { display: flex; gap: 12px; margin-top: 26px; animation: fadeInUp 0.5s ease-out 0.35s backwards; }
+        .btn-ghost { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 18px; border-radius: 13px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; font-weight: 700; font-size: 14px; transition: 0.25s; font-family: inherit; cursor: pointer; }
+        .btn-ghost:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-2px); }
+        .btn-ghost svg { width: 16px; height: 16px; }
+        .btn-primary { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 18px; border-radius: 13px; background: var(--gradient-primary); border: none; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; transition: 0.25s; font-family: inherit; cursor: pointer; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); position: relative; overflow: hidden; }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.6s ease; }
+        .btn-primary:hover::before { left: 130%; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(56, 189, 248, 0.6); }
+        .btn-primary svg { width: 16px; height: 16px; }
+
+        .error-state { text-align: center; padding: 44px 20px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 22px; animation: popIn 0.4s ease-out; }
+        .error-state .emoji { font-size: 60px; margin-bottom: 12px; display: block; }
+        .error-state h2 { font-size: 22px; margin-bottom: 10px; font-weight: 800; }
+        .error-state p { color: var(--text-muted); margin-bottom: 22px; line-height: 1.7; }
+        .error-state .btn-primary { display: inline-flex; width: auto; padding: 13px 26px; }
+
+        @media (max-width: 640px) {
+            .container { margin-top: 90px; }
+            .page-head h1 { font-size: 26px; }
+            .bank-card { padding: 18px; min-height: 170px; }
+            .card-number-row { font-size: 17px; letter-spacing: 2px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .actions-row { flex-direction: column-reverse; }
+            .order-value.username { font-size: 13px; }
+            .order-value.price { font-size: 19px; }
+            .steps-progress { transform: scale(0.9); }
+        }
+    </style>
+</head>
+<body>
+    <div class="space-bg"><div class="nebula"></div><div class="stars"></div></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header class="navbar">
+        <div class="logo"><div class="logo-icon"><i data-lucide="graduation-cap"></i></div> StudyBox</div>
+        <button class="icon-btn" onclick="toggleTheme()"><i data-lucide="moon" id="theme-icon"></i></button>
+    </header>
+
+    <main class="container" id="main-container"></main>
+
+    <script>
+               const DEFAULT_PLANS = {
+            '1':  { months: 1,  price: 100000,  title: '۱ ماهه' },
+            '3':  { months: 3,  price: 250000,  title: '۳ ماهه' },
+            '12': { months: 12, price: 800000,  title: '۱ ساله' },
+            '36': { months: 36, price: 2200000, title: '۳ ساله' }
+        };
+        let PLANS = { ...DEFAULT_PLANS };
+
+        let PAYMENT = {
+            cardNumber: '5892101625711755',
+            cardHolder: 'معین صدقی',
+            bankName: 'بانک سپه',
+            telegram: 'Moeip10',
+            telegramUrl: 'https://t.me/Moeip10',
+            bale: 'Moeip10'
+        };
+
+        async function loadPaymentSettings() {
+            const aw = window.appwrite;
+            if (!aw || !aw.tablesDB) return;
+            try {
+                const row = await aw.tablesDB.getRow({ databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: 'app_settings' });
+                const s = JSON.parse(row.payload || '{}');
+                if (s.cardNumber) PAYMENT.cardNumber = s.cardNumber;
+                if (s.cardHolder) PAYMENT.cardHolder = s.cardHolder;
+                if (s.bankName) PAYMENT.bankName = s.bankName;
+                if (s.telegram) PAYMENT.telegram = s.telegram;
+                if (s.telegramUrl) PAYMENT.telegramUrl = s.telegramUrl;
+                if (s.bale) PAYMENT.bale = s.bale;
+                if (Array.isArray(s.plans) && s.plans.length > 0) {
+                    const newPlans = {};
+                    s.plans.forEach(p => { newPlans[String(p.months)] = { months: p.months, price: p.price, title: p.title }; });
+                    PLANS = newPlans;
+                }
+            } catch (e) { console.log('settings not found — using defaults'); }
+        }
+
+        function toFa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+        function formatPrice(n) { return toFa(n.toLocaleString('en-US')) + ' تومان'; }
+        function formatCard(c) { return toFa(c.replace(/(\d{4})(?=\d)/g, '$1 ')); }
+        function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            localStorage.setItem('studybox_theme', isLight ? 'light' : 'dark');
+            lucide.createIcons();
+        }
+
+        function renderError(title, message, btnText, btnLink) {
+            document.getElementById('main-container').innerHTML = `
+                <div class="error-state">
+                    <span class="emoji">🔒</span>
+                    <h2>${title}</h2>
+                    <p>${message}</p>
+                    <a href="${btnLink}" class="btn-primary">
+                        <i data-lucide="arrow-right"></i> ${btnText}
+                    </a>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function renderPayment(planKey, user) {
+            const plan = PLANS[planKey];
+            const priceFormatted = formatPrice(plan.price);
+            const cardFormatted = formatCard(PAYMENT.cardNumber);
+
+            document.getElementById('main-container').innerHTML = `
+                <div class="page-head">
+                    <div class="hero-badge">
+                        <i data-lucide="shield-check"></i>
+                        <span>پرداخت امن — فعال‌سازی سریع</span>
+                    </div>
+                    <h1>تکمیل <span class="grad">خرید اشتراک</span></h1>
+                    <p>فقط ۳ قدم ساده تا فعال شدن اشتراک StudyBox</p>
+                    <div class="steps-progress">
+                        <div class="step-dot active">۱</div>
+                        <div class="step-line"></div>
+                        <div class="step-dot">۲</div>
+                        <div class="step-line"></div>
+                        <div class="step-dot">۳</div>
+                    </div>
+                </div>
+
+                <!-- کارت سفارش -->
+                <div class="order-card">
+                    <div class="order-header">
+                        <i data-lucide="shopping-bag"></i>
+                        <h3>خلاصه‌ی سفارش</h3>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label"><i data-lucide="package"></i> پلن انتخابی</span>
+                        <span class="order-value">${plan.title}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label"><i data-lucide="wallet"></i> مبلغ قابل پرداخت</span>
+                        <span class="order-value price">${priceFormatted}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label"><i data-lucide="user"></i> نام کاربری شما</span>
+                        <span class="order-value username">${escapeHtml(user.username)}</span>
+                    </div>
+                    <div class="order-note">
+                        <i data-lucide="alert-triangle"></i>
+                        <span><strong>حتماً نام کاربری بالا را همراه رسید پرداخت ارسال کن</strong> تا اشتراک برای همین حساب فعال شود.</span>
+                    </div>
+                </div>
+
+                <!-- مرحله ۱ -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">۱</div>
+                        <div class="step-title">مبلغ را به کارت زیر واریز کن</div>
+                    </div>
+
+                    <div class="bank-card">
+                        <div class="card-top">
+                            <div class="card-chip"></div>
+                            <div class="card-brand">StudyBox</div>
+                        </div>
+                        <div class="card-number-row">${cardFormatted}</div>
+                        <div class="card-bottom">
+                            <div>
+                                <div class="card-info-label">به نام</div>
+                                <div class="card-info-value">${PAYMENT.cardHolder}</div>
+                            </div>
+                            <div class="card-bank-name">${PAYMENT.bankName}</div>
+                        </div>
+                    </div>
+
+                    <div class="copy-row">
+                        <span class="value">${PAYMENT.cardNumber}</span>
+                        <button class="copy-btn" onclick="copyText('${PAYMENT.cardNumber}', this)">
+                            <i data-lucide="copy"></i> کپی
+                        </button>
+                    </div>
+
+                    <div class="warning-box">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>دقیقاً <strong>${priceFormatted}</strong> واریز کن. مبلغ کمتر یا بیشتر ممکنه باعث تأخیر در فعال‌سازی بشه.</span>
+                    </div>
+                </div>
+
+                <!-- مرحله ۲ -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">۲</div>
+                        <div class="step-title">رسید پرداخت را برای من بفرست</div>
+                    </div>
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <div class="contact-header telegram">
+                                <i data-lucide="send"></i> تلگرام
+                            </div>
+                            <div class="contact-id">@${PAYMENT.telegram}</div>
+                            <a href="${PAYMENT.telegramUrl}" target="_blank" class="contact-link">
+                                <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+                                رفتن به تلگرام
+                            </a>
+                            <button class="copy-btn" onclick="copyText('@${PAYMENT.telegram}', this)" style="width: 100%; justify-content: center;">
+                                <i data-lucide="copy"></i> کپی آیدی
+                            </button>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-header bale">
+                                <i data-lucide="message-circle"></i> بله
+                            </div>
+                            <div class="contact-id">@${PAYMENT.bale}</div>
+                            <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">در اپلیکیشن بله جستجو کن</span>
+                            <button class="copy-btn" onclick="copyText('${PAYMENT.bale}', this)" style="width: 100%; justify-content: center;">
+                                <i data-lucide="copy"></i> کپی آیدی
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مرحله ۳ -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">۳</div>
+                        <div class="step-title">این اطلاعات را برایم بفرست</div>
+                    </div>
+                    <ul class="checklist">
+                        <li>
+                            <i data-lucide="check-circle-2"></i>
+                            <span><strong>اسکرین‌شات رسید پرداخت</strong> (یا شماره پیگیری تراکنش)</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2"></i>
+                            <span><strong>نام کاربری StudyBox</strong>: <code style="font-family: monospace; background: rgba(56,189,248,0.15); padding: 2px 10px; border-radius: 6px; direction: ltr; color: var(--accent-blue); font-weight: 700;">${escapeHtml(user.username)}</code></span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2"></i>
+                            <span>پلنی که خریداری کردی: <strong>${plan.title}</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- بعد از فعال‌سازی -->
+                <div class="step-card" style="background: linear-gradient(135deg, rgba(74, 222, 128, 0.08), rgba(56, 189, 248, 0.06)); border-color: rgba(74, 222, 128, 0.3);">
+                                    <!-- مرحله ۴: اعلام پرداخت -->
+                <div class="step-card" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(192, 132, 252, 0.12)); border-color: rgba(56, 189, 248, 0.45);">
+                    <div class="step-header">
+                        <div class="step-num" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(192, 132, 252, 0.3)); color: #fff;">۴</div>
+                        <div class="step-title">وقتی پرداخت کردی، اینجا کلیک کن</div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 13px; line-height: 1.8; margin-bottom: 14px;">
+                        بعد از اینکه رسید رو برای ادمین فرستادی، روی دکمه‌ی زیر بزن تا ادمین سریع‌تر ببینه و اشتراکت رو فعال کنه.
+                    </p>
+                    <button id="pay-done-btn" onclick="submitPaymentDone()" style="width: 100%; background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #fff; border: none; padding: 15px; border-radius: 13px; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); transition: 0.25s;">
+                        <i data-lucide="check-circle-2"></i> ✅ پرداخت کردم — ارسال رسید به ادمین
+                    </button>
+                </div>
+                    <div class="step-header">
+                        <div class="step-num" style="background: linear-gradient(135deg, rgba(74, 222, 128, 0.3), rgba(56, 189, 248, 0.25)); color: var(--accent-green); border-color: rgba(74, 222, 128, 0.4);">✓</div>
+                        <div class="step-title">اشتراکت فعال می‌شود</div>
+                    </div>
+                    <ul class="checklist">
+                        <li>
+                            <i data-lucide="check-circle-2"></i>
+                            <span>معمولاً <strong>بین ۱۰ دقیقه تا ۱۲ ساعت</strong> بعد از ارسال رسید، اشتراکت فعال می‌شود.</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2"></i>
+                            <span>وقتی فعال شد، از حساب خودت <strong>خارج و دوباره وارد</strong> شو تا به داشبورد دسترسی پیدا کنی.</span>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2"></i>
+                            <span>اگه بیشتر از ۱۲ ساعت طول کشید، دوباره پیام بده.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="actions-row">
+                    <a href="pricing.html" class="btn-ghost">
+                        <i data-lucide="arrow-right"></i> تغییر پلن
+                    </a>
+                    <a href="dashboard.html" class="btn-primary">
+                        <i data-lucide="layout-dashboard"></i> بازگشت به داشبورد
+                    </a>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        window.copyText = function (text, btnEl) {
+            const doFallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                markCopied(btnEl, text);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => markCopied(btnEl, text)).catch(doFallback);
+            } else {
+                doFallback();
+            }
+        };
+
+        function markCopied(btnEl, originalText) {
+            if (!btnEl) return;
+            const originalHTML = btnEl.innerHTML;
+            btnEl.classList.add('copied');
+            btnEl.innerHTML = '<i data-lucide="check"></i> کپی شد!';
+            if (window.lucide) lucide.createIcons();
+            showToast(`کپی شد: ${originalText}`, 'success', { duration: 2500 });
+            setTimeout(() => {
+                btnEl.classList.remove('copied');
+                btnEl.innerHTML = originalHTML;
+                if (window.lucide) lucide.createIcons();
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            if (localStorage.getItem('studybox_theme') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+            const userStr = localStorage.getItem('studybox_current_user');
+            if (!userStr) {
+                renderError('ابتدا وارد حساب شو', 'برای خرید اشتراک باید وارد حساب StudyBox خودت باشی.', 'رفتن به صفحه ورود', 'landing.html');
+                return;
+            }
+            let user;
+            try { user = JSON.parse(userStr); }
+            catch (e) {
+                renderError('خطا در داده‌های کاربر', 'اطلاعات حساب شما نامعتبر است. لطفاً دوباره وارد شو.', 'ورود مجدد', 'landing.html');
+                return;
+            }
+            if (user.role !== 'student') {
+                renderError('نیازی به اشتراک نیست', 'حساب‌های غیر دانش‌آموز نیازی به خرید اشتراک ندارند.', 'رفتن به داشبورد', 'dashboard.html');
+                return;
+            }
+            const urlParams = new URLSearchParams(window.location.search);
+            const planKey = urlParams.get('plan');
+            if (!planKey || !PLANS[planKey]) {
+                renderError('پلن انتخابی نامعتبر است', 'لطفاً از صفحه‌ی پلن‌ها یک پلن انتخاب کن.', 'رفتن به پلن‌ها', 'pricing.html');
+                return;
+            }
+             loadPaymentSettings();
+            renderPayment(planKey, user);
+                        showActivePremiumNotice(user);
+                        
+        });
+                function showActivePremiumNotice(user) {
+            const now = Date.now();
+            const active = user && user.plan === 'premium' && user.planExpires && new Date(user.planExpires).getTime() > now;
+            if (!active) return;
+
+            const box = document.createElement('div');
+            box.style.cssText = 'margin-bottom:18px;padding:14px 18px;border-radius:14px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.4);color:var(--text-main);font-size:13.5px;font-weight:600;text-align:center;';
+            box.innerHTML = '💎 اشتراک پریمیوم شما فعال است. انتخاب پلن جدید به معنی تمدید اشتراک خواهد بود.';
+
+            const main = document.getElementById('main-container');
+            if (main) main.insertBefore(box, main.firstChild);
+        }
+                        async function submitPaymentDone() {
+            const uStr = localStorage.getItem('studybox_current_user');
+            if (!uStr) return;
+            const user = JSON.parse(uStr);
+            const params = new URLSearchParams(window.location.search);
+            const planKey = params.get('plan');
+            const plan = PLANS[planKey];
+            if (!plan) return;
+
+            // ⚡ اگه Appwrite لود نشده بود، خودمون داینامیک لود می‌کنیم
+            if (!window.appwrite || !window.appwrite.tablesDB) {
+                console.log('[submitPaymentDone] appwrite not loaded — trying dynamic import...');
+                try {
+                    await import('./appwrite-config.js');
+                    console.log('[submitPaymentDone] dynamic import succeeded');
+                } catch (e) {
+                    console.error('[submitPaymentDone] dynamic import FAILED:', e);
+                }
+                // چند لحظه صبر تا window.appwrite ست بشه
+                let tries = 0;
+                while ((!window.appwrite || !window.appwrite.tablesDB) && tries < 30) {
+                    await new Promise(r => setTimeout(r, 100));
+                    tries++;
+                }
+            }
+
+            const aw = window.appwrite;
+            console.log('[submitPaymentDone] check — aw:', !!aw, 'tablesDB:', !!(aw && aw.tablesDB));
+
+            if (!aw || !aw.tablesDB) {
+                showToast('Appwrite لود نشد — Ctrl+Shift+R بزن و دوباره امتحان کن', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('pay-done-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = 'در حال ارسال...';
+            }
+
+            try {
+                const uid = user.id || user.$id || user.user_id;
+                const rowId = `${uid}_payment_pending`.slice(0, 36);
+                const payload = {
+                    userId: uid,
+                    username: user.username,
+                    firstname: user.firstname || '',
+                    lastname: user.lastname || '',
+                    plan: planKey,
+                    planTitle: plan.title,
+                    months: plan.months,
+                    price: plan.price,
+                    submittedAt: new Date().toISOString()
+                };
+
+                try {
+                    await aw.tablesDB.createRow({
+                        databaseId: aw.DB_ID,
+                        tableId: aw.COL_ID,
+                        rowId: rowId,
+                        data: {
+                            user_id: uid,
+                            type: 'payment_pending',
+                            payload: JSON.stringify(payload)
+                        }
+                    });
+                } catch (e) {
+                    await aw.tablesDB.updateRow({
+                        databaseId: aw.DB_ID,
+                        tableId: aw.COL_ID,
+                        rowId: rowId,
+                        data: {
+                            user_id: uid,
+                            type: 'payment_pending',
+                            payload: JSON.stringify(payload)
+                        }
+                    });
+                }
+
+                showToast('✅ پرداخت‌ت ثبت شد! ادمین به‌زودی فعال می‌کنه.', 'success', { duration: 5000 });
+                if (btn) {
+                    btn.innerHTML = '<i data-lucide="check"></i> ✅ ثبت شد — منتظر تأیید ادمین';
+                    btn.style.background = 'linear-gradient(135deg, #4ade80, #16a34a)';
+                    btn.disabled = true;
+                    if (window.lucide) lucide.createIcons();
+                }
+            } catch (err) {
+                console.error('submitPaymentDone error:', err);
+                showToast('خطا در ثبت: ' + (err.message || err), 'error');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="check-circle-2"></i> ✅ پرداخت کردم — ارسال رسید به ادمین';
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

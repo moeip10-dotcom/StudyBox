@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | StudyBox</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="lucide.min.js"></script>
+    <script type="module" src="appwrite-config.js"></script>
+    <script src="toast.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Vazirmatn', sans-serif; }
+        :root {
+            --bg-color: #03050f; --text-main: #ffffff; --text-muted: #8a9ab8;
+            --accent-blue: #38bdf8; --accent-purple: #c084fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --danger-red: #f87171;
+            --card-bg: rgba(16, 26, 46, 0.55); --border-color: rgba(255, 255, 255, 0.08); --nav-bg: rgba(13, 21, 38, 0.85);
+            --gradient-primary: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        }
+        body.light-mode {
+            --bg-color: #f8fafc; --text-main: #0f172a; --text-muted: #64748b;
+            --accent-blue: #0284c7; --accent-purple: #9333ea; --accent-green: #16a34a; --accent-amber: #d97706; --danger-red: #dc2626;
+            --card-bg: rgba(255, 255, 255, 0.65); --border-color: rgba(0, 0, 0, 0.05); --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: 0.5s; min-height: 100vh; overflow-x: hidden; }
+        body.rtl { direction: rtl; }
+        h1, h2, h3 { font-family: 'Outfit', 'Vazirmatn', sans-serif; }
+
+        .space-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .nebula { position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(192, 132, 252, 0.08) 0%, transparent 50%); animation: pulseNebula 8s infinite alternate; }
+        .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 40% 60%, #fff, transparent); opacity: 0.3; animation: twinkle 4s infinite alternate; }
+        body.light-mode .stars { display: none; }
+        body.light-mode .nebula { background: radial-gradient(circle at 20% 30%, rgba(186, 230, 253, 0.6) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(233, 213, 255, 0.6) 0%, transparent 50%); animation: none; }
+        @keyframes pulseNebula { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 1; transform: scale(1.05); } }
+        @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.5; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--nav-bg); backdrop-filter: blur(20px); position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000; transition: all 0.4s ease; }
+        body.light-mode .navbar { border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; }
+        .logo-icon { background: var(--gradient-primary); padding: 8px; border-radius: 10px; color: #fff; display: flex; }
+        .logo-icon i { width: 20px; height: 20px; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: 0.3s; padding: 6px 12px; border-radius: 10px; }
+        .nav-links a.active { color: var(--accent-blue); font-weight: 600; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .icon-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .icon-btn:hover { color: var(--accent-blue); border-color: var(--accent-blue); transform: rotate(15deg) scale(1.1); }
+        .icon-btn i { width: 18px; height: 18px; }
+        .user-menu { display: flex; align-items: center; gap: 10px; padding-left: 10px; border-left: 1px solid var(--border-color); }
+        .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #c084fc); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'Outfit'; font-size: 14px; }
+        .logout-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 8px; border-radius: 50%; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        .logout-btn:hover { color: var(--danger-red); background: rgba(248,113,113,0.1); transform: scale(1.1); }
+        .logout-btn i { width: 18px; height: 18px; }
+
+        .container { max-width: 1300px; margin: 120px auto 40px auto; padding: 0 5%; width: 100%; }
+        .header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; animation: fadeInUp 0.6s ease-out; }
+        .header-area h1 { font-size: 32px; }
+        .btn-primary { background: var(--gradient-primary); color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 600; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(56,189,248,0.4); font-family: inherit; }
+        .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 20px rgba(56,189,248,0.6); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; backdrop-filter: blur(12px); display: flex; align-items: center; gap: 15px; opacity: 0; animation: fadeInUp 0.6s ease-out forwards; position: relative; overflow: hidden; }
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        .stat-card:hover { border-color: var(--accent-blue); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .stat-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: 0.3s; flex-shrink: 0; }
+        .stat-info h3 { font-size: 24px; font-family: 'Outfit'; }
+        .stat-info p { color: var(--text-muted); font-size: 13px; font-weight: 500; }
+
+        .table-container { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 24px; backdrop-filter: blur(12px); overflow-x: auto; animation: fadeInUp 0.6s ease-out 0.4s forwards; opacity: 0; }
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        .search-box { display: flex; align-items: center; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 15px; gap: 10px; width: 100%; max-width: 300px; transition: 0.3s; }
+        .search-box:focus-within { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+        .search-box i { color: var(--text-muted); width: 18px; height: 18px; }
+        .search-box input { background: transparent; border: none; color: var(--text-main); outline: none; width: 100%; font-family: inherit; font-size: 14px; }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        body.rtl table { text-align: right; }
+        th { padding: 15px 10px; color: var(--text-muted); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--border-color); text-transform: uppercase; white-space: nowrap; }
+        td { padding: 15px 10px; border-bottom: 1px solid var(--border-color); font-size: 14px; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tbody tr { transition: 0.2s; opacity: 0; animation: fadeInUp 0.4s ease-out forwards; }
+        tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+        
+        .user-cell { display: flex; align-items: center; gap: 12px; }
+        .table-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 12px; flex-shrink: 0; }
+        
+        .role-badge { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+        .role-owner { background: rgba(248, 113, 113, 0.15); color: var(--danger-red); border: 1px solid rgba(248, 113, 113, 0.3); }
+        .role-admin { background: rgba(192, 132, 252, 0.15); color: var(--accent-purple); }
+        .role-student { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); }
+        .role-teacher { background: rgba(74, 222, 128, 0.15); color: var(--accent-green); }
+        .role-counselor { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); }
+                .role-supporter { background: rgba(45, 212, 191, 0.15); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.3); }
+        .role-support_head { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.4); }
+
+        .plan-badge { padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .plan-premium { background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(217, 119, 6, 0.15)); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); box-shadow: 0 0 12px rgba(251, 191, 36, 0.15); }
+        .plan-demo { background: rgba(192, 132, 252, 0.15); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.3); }
+        .plan-expired { background: rgba(248, 113, 113, 0.12); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+        .plan-none { background: rgba(148, 163, 184, 0.1); color: var(--text-muted); border: 1px solid rgba(148, 163, 184, 0.2); }
+        
+        .action-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 8px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .action-btn.edit:hover { color: var(--accent-blue); background: rgba(56,189,248,0.1); transform: scale(1.1); }
+        .action-btn.delete:hover { color: var(--danger-red); background: rgba(248,113,113,0.1); transform: scale(1.1); }
+        .action-btn.activate { color: var(--accent-amber); }
+        .action-btn.activate:hover { color: #fbbf24; background: rgba(251,191,36,0.15); transform: scale(1.1); }
+        .action-btn i { width: 16px; height: 16px; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content { background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98)); width: 100%; max-width: 500px; border-radius: 24px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px rgba(0,0,0,0.5); animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); max-height: 90vh; overflow-y: auto; }
+        @keyframes slideUp { from { transform: translateY(30px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .modal-header h2 { font-size: 22px; }
+        .close-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 5px; border-radius: 8px; transition: 0.3s; display: flex; }
+        .close-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.1); transform: rotate(90deg); }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 6px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+        .input-group input, .input-group select { width: 100%; padding: 12px 14px; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-main); outline: none; font-family: inherit; transition: 0.3s; }
+        .input-group input:focus, .input-group select:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+         .input-group select option {
+            background-color: #0d1526 !important;
+            color: #e8edf7 !important;
+            padding: 10px;
+        }
+        body.light-mode .input-group select option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }       
+        .toast-container { position: fixed; top: 90px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; }
+        
+        @media (max-width: 768px) { .nav-links { display: none; } .header-area { flex-direction: column; align-items: flex-start; gap: 15px; } .modal-content { padding: 20px; } .toast-container { top: auto; bottom: 20px; right: 20px; left: 20px; } table { font-size: 12px; } th, td { padding: 10px 6px; } }
+    .mode-btn { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.mode-btn:hover { border-color: var(--accent-blue); color: var(--text-main); }
+.mode-btn.active { background: rgba(56,189,248,0.15); border-color: var(--accent-blue); color: var(--accent-blue); }
+.mode-btn.active.replace { background: rgba(251,191,36,0.15); border-color: var(--accent-amber); color: var(--accent-amber); }
+.btn-danger { background: linear-gradient(135deg, #f87171, #dc2626); color: #fff; padding: 12px 20px; border-radius: 12px; font-weight: 600; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; font-family: inherit; font-size: 14px; }
+.btn-danger:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(248,113,113,0.5); }
+#activate-modal .modal-content { direction: rtl; }
+        /* ====== Plan Filter Select ====== */
+        .plan-filter-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: rgba(16, 26, 46, 0.85);
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 14px center;
+            background-size: 16px;
+            padding: 10px 16px 10px 42px;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            min-width: 190px;
+            transition: 0.2s;
+            direction: rtl;
+        }
+
+        .plan-filter-select:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .plan-filter-select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .plan-filter-select option {
+            background-color: #0d1526 !important;
+            color: #e8edf7 !important;
+            padding: 12px 16px !important;
+            font-family: 'Vazirmatn', 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+            font-size: 13.5px !important;
+        }
+
+        .plan-filter-select option:checked {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9) !important;
+            color: #fff !important;
+        }
+
+        body.light-mode .plan-filter-select {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.light-mode .plan-filter-select option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="space-bg"><div class="nebula"></div><div class="stars"></div></div>
+
+    <header class="navbar">
+        <div class="logo"><div class="logo-icon"><i data-lucide="graduation-cap"></i></div> StudyBox</div>
+        <nav class="nav-links">
+            <a href="landing.html">خانه</a>
+            <a href="dashboard.html">داشبورد</a>
+            <a href="index.html">برنامه‌ریز</a>
+            <a href="admin.html" class="active">پنل مدیریت</a>
+            <a href="support-panel.html">پنل پشتیبانی</a>
+            <a href="counselor.html">پنل مشاور</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()"><i data-lucide="moon" id="theme-icon"></i></button>
+            <div class="user-menu">
+                <div class="avatar" id="admin-avatar">A</div>
+                <button class="logout-btn" onclick="logout()" title="Logout"><i data-lucide="log-out"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="header-area">
+            <h1>Admin Panel</h1>
+            <div style="display: flex; gap: 12px;">
+                <button class="btn-primary" id="btn-payment-settings" onclick="openSettingsModal()" style="background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0b1120;">
+                    <i data-lucide="settings"></i> Payment Settings
+                </button>
+                <button class="btn-primary" onclick="openAddUserModal()"><i data-lucide="plus"></i> Add New User</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-blue);"><i data-lucide="users"></i></div>
+                <div class="stat-info"><h3 id="total-users">0</h3><p>Total Users</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;"><i data-lucide="graduation-cap"></i></div>
+                <div class="stat-info"><h3 id="total-students">0</h3><p>Students</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(74, 222, 128, 0.15); color: var(--accent-green);"><i data-lucide="book-open"></i></div>
+                <div class="stat-info"><h3 id="total-teachers">0</h3><p>Teachers</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(251, 191, 36, 0.15); color: var(--accent-amber);"><i data-lucide="user-check"></i></div>
+                <div class="stat-info"><h3 id="total-counselors">0</h3><p>Counselors</p></div>
+            </div>
+        </div>
+                <!-- بخش درخواست‌های پرداخت -->
+        <div id="pending-payments-section" style="display: none; margin-bottom: 24px; background: linear-gradient(135deg, rgba(74, 222, 128, 0.12), rgba(56, 189, 248, 0.08)); border: 1px solid rgba(74, 222, 128, 0.4); border-radius: 20px; padding: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                <i data-lucide="bell" style="color: var(--accent-green); width: 22px; height: 22px;"></i>
+                <h2 style="font-size: 18px; font-weight: 800;">درخواست‌های پرداخت</h2>
+                <span id="pending-count" style="background: rgba(248, 113, 113, 0.2); color: #f87171; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 800;">0</span>
+            </div>
+            <div id="pending-payments-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <div class="table-container">
+                        <div class="table-header">
+                <h2 style="font-size: 20px;">All Users</h2>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: nowrap;">
+    <select id="plan-filter" class="plan-filter-select" onchange="filterUsers()">
+        <option value="all">👥 همه کاربران</option>
+        <option value="premium">💎 پریمیوم فعال</option>
+        <option value="demo">🎁 دموی فعال</option>
+        <option value="expired">⛔ منقضی</option>
+        <option value="noplan">➖ بدون پلن</option>
+        <option value="student">🎓 فقط دانش‌آموز</option>
+    </select>
+    <div class="search-box" style="width: 260px; flex: 0 0 260px;">
+        <i data-lucide="search"></i>
+        <input type="text" id="search-input" placeholder="جستجو (نام، یوزرنیم، موبایل)..." onkeyup="filterUsers()">
+    </div>
+</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Subscription</th>
+                        <th>Details</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit User Modal -->
+    <div class="modal-overlay" id="add-user-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Create New User</h2>
+                <button class="close-btn" onclick="closeAddUserModal()"><i data-lucide="x"></i></button>
+            </div>
+            <form onsubmit="saveUser(event)">
+                <input type="hidden" id="edit-username">
+                <div class="input-group">
+                    <label>Role <span style="color:var(--danger-red)">*</span></label>
+                    <select id="new-role" required>
+                        <option value="student">Student (دانش‌آموز)</option>
+                        <option value="teacher">Teacher (دبیر)</option>
+                        <option value="counselor">Counselor (مشاور)</option>
+                        <option value="supporter">Supporter (پشتیبان)</option>
+                        <option value="support_head">Support Head (سرپرست پشتیبانی)</option>
+                        <option value="admin">Admin (مدیر)</option>
+                    </select>
+                </div>
+                <div class="input-group" id="support-type-group" style="display:none;">
+                    <label>نوع پشتیبانی <span style="color:var(--danger-red)">*</span></label>
+                    <select id="new-support-type">
+                        <option value="technical">فنی (Technical)</option>
+                        <option value="study">درسی (Study)</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1;"><label>First Name <span style="color:var(--danger-red)">*</span></label><input type="text" id="new-firstname" required></div>
+                    <div class="input-group" style="flex: 1;"><label>Last Name <span style="color:var(--danger-red)">*</span></label><input type="text" id="new-lastname" required></div>
+                </div>
+                <div class="input-group"><label>Username <span style="color:var(--danger-red)">*</span></label><input type="text" id="new-username" required></div>
+                <div class="input-group"><label>Password <span style="color:var(--danger-red)">*</span></label><input type="text" id="new-password" required></div>
+                                <div class="input-group">
+                    <label>شماره موبایل</label>
+                    <input type="tel" id="new-mobile" dir="ltr" placeholder="09123456789">
+                </div>
+                
+                <div class="input-group" id="grade-group">
+                    <label>Grade (For Students)</label>
+                    <select id="new-grade">
+                        <option value="10th">10th Grade</option>
+                        <option value="11th">11th Grade</option>
+                        <option value="12th">12th Grade</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="track-group">
+                    <label>Track (For Students)</label>
+                    <select id="new-track">
+                        <option value="science">علوم تجربی</option>
+                        <option value="math">ریاضی و فیزیک</option>
+                        <option value="humanities">علوم انسانی</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="counselor-assign-group">
+                    <label>Assign to Counselor (For Students)</label>
+                    <select id="new-counselor">
+                        <option value="">-- No Counselor --</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 15px; justify-content: center; padding: 14px;">Save User</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Activate Subscription Modal -->
+    <div class="modal-overlay" id="activate-modal">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2 id="activate-modal-title">فعال‌سازی اشتراک</h2>
+                <button class="close-btn" onclick="closeActivateModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2); border-radius: 14px; padding: 14px; margin-bottom: 18px; text-align: center;">
+                <div style="font-size: 15px; font-weight: 700;" id="activate-username-display">-</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="activate-current-plan-display">-</div>
+            </div>
+
+            <div class="input-group">
+                <label>مدت اشتراک</label>
+                <select id="activate-duration" onchange="updateActivatePreview()">
+                    <option value="1">۱ ماهه — ۱۰۰,۰۰۰ تومان</option>
+                    <option value="3">۳ ماهه — ۲۵۰,۰۰۰ تومان</option>
+                    <option value="12">۱ ساله — ۸۰۰,۰۰۰ تومان</option>
+                    <option value="36">۳ ساله — ۲,۲۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+<div class="input-group" id="sub-mode-group">
+    <label>نوع عملیات</label>
+    <div style="display: flex; gap: 8px;">
+        <button type="button" class="mode-btn active" id="mode-extend" onclick="setSubMode('extend')">
+            <i data-lucide="plus-circle" style="width:14px;"></i> تمدید (اضافه)
+        </button>
+        <button type="button" class="mode-btn" id="mode-replace" onclick="setSubMode('replace')">
+            <i data-lucide="refresh-cw" style="width:14px;"></i> جایگزینی از الان
+        </button>
+    </div>
+</div>
+            <div id="activate-preview" style="text-align: center; padding: 12px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.25); border-radius: 12px; margin-bottom: 18px;">
+                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">تاریخ انقضای جدید:</div>
+                <div style="font-size: 15px; font-weight: 700; color: var(--accent-green);" id="activate-new-expiry">-</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" id="activate-duration-info"></div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; justify-content: center; padding: 14px;" onclick="confirmActivate()">
+                <i data-lucide="check"></i> <span id="activate-btn-text">تأیید و فعال‌سازی</span>
+            </button>
+            <div id="cancel-sub-container" style="margin-top: 12px; display: none;">
+    <button class="btn-danger" style="width: 100%; justify-content: center; padding: 12px;" onclick="cancelSubscription()">
+        <i data-lucide="x-circle"></i> لغو اشتراک فعلی
+    </button>
+</div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content" style="max-width: 620px;">
+            <div class="modal-header">
+                <h2>Payment Settings</h2>
+                <button class="close-btn" onclick="closeSettingsModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div style="padding: 20px 26px 26px 26px;">
+                <div class="input-group">
+                    <label>Card Number</label>
+                    <input type="text" id="set-cardNumber" dir="ltr">
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Card Holder</label>
+                        <input type="text" id="set-cardHolder">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Bank Name</label>
+                        <input type="text" id="set-bankName">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Telegram ID</label>
+                        <input type="text" id="set-telegram" dir="ltr">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Bale ID</label>
+                        <input type="text" id="set-bale" dir="ltr">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Telegram URL</label>
+                    <input type="text" id="set-telegramUrl" dir="ltr">
+                </div>
+                <div style="border-top: 1px dashed var(--border-color); padding-top: 16px; margin-top: 16px;">
+                    <h3 style="font-size: 15px; margin-bottom: 12px;">Plans (prices in Toman)</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="input-group"><label>1 Month</label><input type="number" id="set-plan-1" min="0"></div>
+                        <div class="input-group"><label>3 Months</label><input type="number" id="set-plan-3" min="0"></div>
+                        <div class="input-group"><label>1 Year</label><input type="number" id="set-plan-12" min="0"></div>
+                        <div class="input-group"><label>3 Years</label><input type="number" id="set-plan-36" min="0"></div>
+                    </div>
+                </div>
+                <button onclick="saveSettings()" style="width: 100%; background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #fff; border: none; padding: 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i data-lucide="check"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let allUsers = [];
+        let currentAdmin = null;
+        let activateTargetUsername = null;
+        let currentSubMode = 'extend';
+
+        const ROLE_ORDER = { owner: 1, admin: 2, counselor: 3, teacher: 4, student: 5 };
+
+        async function waitForAppwrite(timeoutMs = 4000) {
+            const start = Date.now();
+            while (!window.appwrite && Date.now() - start < timeoutMs) {
+                await new Promise(r => setTimeout(r, 100));
+            }
+            return window.appwrite;
+        }
+
+        function toPersianDigits(str) {
+            return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {    // Guard: چک پلن برای دانش‌آموز (مشاور/ادمین معاف هستن)
+    const startGuard = Date.now();
+    while (!window.guardStudentPage && Date.now() - startGuard < 4000) {
+        await new Promise(r => setTimeout(r, 100));
+    }
+    if (window.guardStudentPage && !window.guardStudentPage()) return;
+            lucide.createIcons();
+            const userStr = localStorage.getItem('studybox_current_user');
+            if (!userStr) { window.location.href = 'landing.html'; return; }
+            
+            currentAdmin = JSON.parse(userStr);
+            if (!['admin', 'owner'].includes(currentAdmin.role)) {
+                showToast('Access Denied. Admin only.', 'error');
+                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+                return;
+            }
+
+            document.getElementById('admin-avatar').innerText = (currentAdmin.firstname || 'A').charAt(0).toUpperCase();
+            if (currentAdmin.role !== 'owner') {
+                const psBtn = document.getElementById('btn-payment-settings');
+                if (psBtn) psBtn.style.display = 'none';
+            }
+            
+            if (localStorage.getItem('studybox_theme') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+
+            document.getElementById('new-role').addEventListener('change', function() {
+                const isStudent = this.value === 'student';
+                const isSupporter = this.value === 'supporter';
+                document.getElementById('grade-group').style.display = isStudent ? 'block' : 'none';
+                document.getElementById('track-group').style.display = isStudent ? 'block' : 'none';
+                document.getElementById('counselor-assign-group').style.display = isStudent ? 'block' : 'none';
+                const stg = document.getElementById('support-type-group');
+                if (stg) stg.style.display = isSupporter ? 'block' : 'none';
+            });
+
+            await waitForAppwrite();
+            await loadUsers();
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            localStorage.setItem('studybox_theme', isLight ? 'light' : 'dark');
+            lucide.createIcons();
+        }
+
+                async function loadUsers() {
+            const aw = await waitForAppwrite();
+
+            if (aw && aw.tablesDB) {
+                try {
+                    const [res, pendRes] = await Promise.all([
+                        aw.tablesDB.listRows({
+                            databaseId: aw.DB_ID,
+                            tableId: aw.COL_ID,
+                            queries: [aw.Query.equal('type', 'profile'), aw.Query.limit(200)]
+                        }),
+                        aw.tablesDB.listRows({
+                            databaseId: aw.DB_ID,
+                            tableId: aw.COL_ID,
+                            queries: [aw.Query.equal('type', 'payment_pending'), aw.Query.limit(50)]
+                        })
+                    ]);
+                    const awProfiles = (res.rows || []).map(r => {
+                        try { return JSON.parse(r.payload); } catch { return null; }
+                    }).filter(Boolean);
+
+                    allUsers = awProfiles;
+                    renderTable(sortUsers(allUsers));
+                    renderPendingPayments(pendRes.rows || []);
+                    return;
+                } catch (err) {
+                    console.warn('Appwrite loadUsers error:', err);
+                }
+            }
+
+            allUsers = JSON.parse(localStorage.getItem('studybox_users') || '[]');
+            renderTable(sortUsers(allUsers));
+        }
+
+        function sortUsers(users) {
+            return [...users].sort((a, b) => {
+                const ao = ROLE_ORDER[a.role] || 99;
+                const bo = ROLE_ORDER[b.role] || 99;
+                if (ao !== bo) return ao - bo;
+                return (a.username || '').localeCompare(b.username || '');
+            });
+        }
+
+        function populateCounselors(selectedVal = '') {
+            const select = document.getElementById('new-counselor');
+            select.innerHTML = '<option value="">-- No Counselor --</option>';
+            const counselors = allUsers.filter(u => u.role === 'counselor');
+            counselors.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.username;
+                opt.textContent = `${c.firstname} ${c.lastname} (@${c.username})`;
+                select.appendChild(opt);
+            });
+            if (selectedVal) select.value = selectedVal;
+        }
+
+        // محاسبه وضعیت اشتراک برای نمایش
+        function getPlanStatus(user) {
+            if (user.role !== 'student') return null;
+
+            const now = Date.now();
+            const plan = user.plan;
+            const expiresMs = user.planExpires ? new Date(user.planExpires).getTime() : null;
+
+            if (!plan || plan === 'expired') {
+                if (plan === 'expired') {
+                    return { text: '⛔ Expired', cls: 'plan-expired', isActive: false, isPremium: false };
+                }
+                return { text: '➖ No plan', cls: 'plan-none', isActive: false, isPremium: false };
+            }
+
+            if (!expiresMs || expiresMs <= now) {
+                return { text: '⛔ Expired', cls: 'plan-expired', isActive: false, isPremium: false };
+            }
+
+            const diff = expiresMs - now;
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+
+            if (plan === 'demo') {
+                let timeStr;
+                if (days > 0) timeStr = `${toPersianDigits(days)} روز و ${toPersianDigits(hours)} ساعت`;
+                else timeStr = `${toPersianDigits(hours)} ساعت`;
+                return { text: `🎁 Demo · ${timeStr}`, cls: 'plan-demo', isActive: true, isPremium: false };
+            }
+
+            if (plan === 'premium') {
+                let timeStr;
+                if (days > 0) timeStr = `${toPersianDigits(days)} روز`;
+                else timeStr = `${toPersianDigits(hours)} ساعت`;
+                return { text: `💎 Premium · ${timeStr} مونده`, cls: 'plan-premium', isActive: true, isPremium: true };
+            }
+
+            return { text: '➖ No plan', cls: 'plan-none', isActive: false, isPremium: false };
+        }
+
+        function renderTable(users) {
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = '';
+
+            let students = 0, teachers = 0, counselors = 0;
+
+            users.forEach((u, index) => {
+                if (u.role === 'student') students++;
+                if (u.role === 'teacher') teachers++;
+                if (u.role === 'counselor') counselors++;
+
+                const tr = document.createElement('tr');
+                tr.style.animationDelay = `${index * 0.03}s`;
+                const colors = ['#38bdf8', '#c084fc', '#4ade80', '#fbbf24', '#f87171'];
+                const fname = u.firstname || '?';
+                const color = colors[fname.charCodeAt(0) % colors.length];
+
+                let extraInfo = '-';
+                if (u.role === 'student') {
+                    const trackFarsi = u.track === 'science' ? 'تجربی' : (u.track === 'math' ? 'ریاضی' : (u.track === 'humanities' ? 'انسانی' : (u.track || '-')));
+                    extraInfo = `${u.grade || '-'} (${trackFarsi})`;
+                    if (u.counselorId) {
+                        const counselor = allUsers.find(c => c.username === u.counselorId);
+                        if (counselor) extraInfo += ` - 👨‍🏫 ${counselor.firstname}`;
+                        else extraInfo += ` - 👨‍🏫 ${u.counselorId}`;
+                    }
+                    if (u.mobile) {
+                        extraInfo += `<br><span style="display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; direction: ltr; font-family: monospace; background: rgba(56,189,248,0.1); padding: 2px 8px; border-radius: 6px; font-size: 12px;"><i data-lucide="phone" style="width: 12px; height: 12px;"></i>${u.mobile}</span>`;
+                    }
+                } else if (u.role === 'supporter') {
+                    const typeLabel = u.supportType === 'technical' ? 'Technical' : (u.supportType === 'study' ? 'Study' : '-');
+                    extraInfo = `Supporter (${typeLabel})`;
+                    if (u.mobile) {
+                        extraInfo += `<br><span style="display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; direction: ltr; font-family: monospace; background: rgba(56,189,248,0.1); padding: 2px 8px; border-radius: 6px; font-size: 12px;"><i data-lucide="phone" style="width: 12px; height: 12px;"></i>${u.mobile}</span>`;
+                    }
+                } else {
+                    if (u.mobile) {
+                        extraInfo = `<span style="display: inline-flex; align-items: center; gap: 5px; direction: ltr; font-family: monospace; background: rgba(56,189,248,0.1); padding: 2px 8px; border-radius: 6px; font-size: 12px;"><i data-lucide="phone" style="width: 12px; height: 12px;"></i>${u.mobile}</span>`;
+                    }
+                }
+
+                // ستون اشتراک
+                const planStatus = getPlanStatus(u);
+                let subscriptionCell = '-';
+                if (planStatus) {
+                    subscriptionCell = `<span class="plan-badge ${planStatus.cls}">${planStatus.text}</span>`;
+                }
+
+                // دکمه‌های Action
+                let actionButtons = '';
+                if (u.role === 'owner') {
+                    actionButtons = `<span style="color: var(--text-muted); font-size: 12px; display:flex; align-items:center; gap:4px;"><i data-lucide="lock" style="width:14px; height:14px;"></i> Protected</span>`;
+                } else {
+                    actionButtons += `<button class="action-btn edit" onclick="openEditUserModal('${u.username}')" title="Edit"><i data-lucide="edit"></i></button>`;
+                    
+                    if (u.role === 'student') {
+                        const isPremium = planStatus && planStatus.isPremium;
+                        const isActive = planStatus && planStatus.isActive;
+                        let btnTitle = 'فعال‌سازی اشتراک';
+                        let btnIcon = 'gem';
+                        if (isPremium) {
+                            btnTitle = 'تمدید اشتراک';
+                            btnIcon = 'refresh-cw';
+                        } else if (isActive) {
+                            btnTitle = 'ارتقا به پریمیوم';
+                            btnIcon = 'gem';
+                        }
+                        actionButtons += `<button class="action-btn activate" onclick="openActivateModal('${u.username}')" title="${btnTitle}"><i data-lucide="${btnIcon}"></i></button>`;
+                    }
+                    
+                    actionButtons += `<button class="action-btn delete" onclick="deleteUser('${u.username}')" title="Delete"><i data-lucide="trash-2"></i></button>`;
+                }
+
+                tr.innerHTML = `
+                    <td>
+                        <div class="user-cell">
+                            <div class="table-avatar" style="background: ${color}">${fname.charAt(0).toUpperCase()}</div>
+                            <strong>${u.firstname || ''} ${u.lastname || ''}</strong>
+                        </div>
+                    </td>
+                    <td style="color: var(--text-muted); font-family: monospace; font-size: 13px;">${u.username || ''}</td>
+                    <td><span class="role-badge role-${u.role}">${u.role === 'owner' ? '<i data-lucide="crown" style="width:12px;"></i>' : ''} ${u.role}</span></td>
+                    <td>${subscriptionCell}</td>
+                    <td style="font-size: 13px; color: var(--text-muted);">${extraInfo}</td>
+                    <td>${actionButtons}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('total-users').innerText = users.length;
+            document.getElementById('total-students').innerText = students;
+            document.getElementById('total-teachers').innerText = teachers;
+            document.getElementById('total-counselors').innerText = counselors;
+            lucide.createIcons();
+        }
+
+                function filterUsers() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const planFilter = document.getElementById('plan-filter').value;
+            const now = Date.now();
+
+            const filtered = allUsers.filter(u => {
+                // فیلتر جستجو (نام/فامیل/یوزرنیم/موبایل)
+                const searchMatch = !query
+                    || (u.firstname || '').toLowerCase().includes(query)
+                    || (u.lastname || '').toLowerCase().includes(query)
+                    || (u.username || '').toLowerCase().includes(query)
+                    || (u.mobile || '').includes(query);
+
+                if (!searchMatch) return false;
+
+                // فیلتر پلن
+                if (planFilter === 'all') return true;
+                if (planFilter === 'student') return u.role === 'student';
+
+                // بقیه‌ی فیلترها فقط روی دانش‌آموزا اعمال می‌شن
+                if (u.role !== 'student') return false;
+
+                const expMs = u.planExpires ? new Date(u.planExpires).getTime() : 0;
+                const isActive = expMs > now;
+
+                if (planFilter === 'premium') return u.plan === 'premium' && isActive;
+                if (planFilter === 'demo') return u.plan === 'demo' && isActive;
+                if (planFilter === 'expired') return u.plan === 'expired' || (u.plan && ['premium', 'demo'].includes(u.plan) && !isActive);
+                if (planFilter === 'noplan') return !u.plan || u.plan === 'expired' || !u.planExpires;
+                return true;
+            });
+
+            renderTable(sortUsers(filtered));
+        }
+        function filterRoleOptionsForCurrentUser() {
+            const sel = document.getElementById('new-role');
+            if (!sel || currentAdmin.role === 'owner') return;
+            Array.from(sel.options).forEach(opt => {
+                if (['admin', 'owner', 'support_head'].includes(opt.value)) {
+                    opt.hidden = true;
+                    opt.disabled = true;
+                } else {
+                    opt.hidden = false;
+                    opt.disabled = false;
+                }
+            });
+        }
+        function openAddUserModal() {
+            document.getElementById('modal-title').innerText = 'Create New User';
+            document.getElementById('edit-username').value = '';
+            document.querySelector('#add-user-modal form').reset();
+            document.getElementById('new-mobile').value = '';
+            document.getElementById('new-role').value = 'student';
+            document.getElementById('new-role').dispatchEvent(new Event('change'));
+            populateCounselors();
+            filterRoleOptionsForCurrentUser();
+            document.getElementById('add-user-modal').classList.add('active');
+        }
+
+        function openEditUserModal(username) {
+            const user = allUsers.find(u => u.username === username);
+            if (!user) return;
+            if (currentAdmin.role !== 'owner' && ['owner', 'admin', 'support_head'].includes(user.role)) {
+                showToast('You cannot edit this user', 'error');
+                return;
+            }
+
+            document.getElementById('modal-title').innerText = 'Edit User';
+            document.getElementById('edit-username').value = user.username;
+            
+            document.getElementById('new-role').value = user.role;
+            document.getElementById('new-firstname').value = user.firstname || '';
+            document.getElementById('new-lastname').value = user.lastname || '';
+            document.getElementById('new-username').value = user.username || '';
+            document.getElementById('new-password').value = user.password || '';
+            document.getElementById('new-mobile').value = user.mobile || '';
+
+            if (user.role === 'student') {
+                document.getElementById('new-grade').value = user.grade || '10th';
+                document.getElementById('new-track').value = user.track || 'science';
+                populateCounselors(user.counselorId || '');
+            }
+
+            const stSel = document.getElementById('new-support-type');
+            if (stSel) stSel.value = user.supportType || 'technical';
+
+            document.getElementById('new-role').dispatchEvent(new Event('change'));
+            document.getElementById('add-user-modal').classList.add('active');
+        }
+
+        function closeAddUserModal() {
+            document.getElementById('add-user-modal').classList.remove('active');
+        }
+
+        // ==========================================
+        // ACTIVATE / RENEW SUBSCRIPTION
+        // ==========================================
+        function openActivateModal(username) {
+            const user = allUsers.find(u => u.username === username);
+            if (!user) return;
+
+            activateTargetUsername = username;
+
+            const status = getPlanStatus(user);
+            const isPremium = status && status.isPremium;
+            const isActive = status && status.isActive;
+
+            // تنظیم عنوان و متن دکمه
+            if (isPremium) {
+                document.getElementById('activate-modal-title').innerText = 'تمدید اشتراک';
+                document.getElementById('activate-btn-text').innerText = 'تأیید و تمدید';
+            } else if (isActive) {
+                document.getElementById('activate-modal-title').innerText = 'ارتقا به پریمیوم';
+                document.getElementById('activate-btn-text').innerText = 'تأیید و ارتقا';
+            } else {
+                document.getElementById('activate-modal-title').innerText = 'فعال‌سازی اشتراک';
+                document.getElementById('activate-btn-text').innerText = 'تأیید و فعال‌سازی';
+            }
+
+            // نمایش نام کاربر
+            document.getElementById('activate-username-display').innerText = `${user.firstname || ''} ${user.lastname || ''} (@${username})`;
+
+            // نمایش وضعیت فعلی
+            let currentDesc = 'بدون پلن';
+            if (status) {
+                if (isPremium) currentDesc = `💎 پریمیوم فعال — انقضا: ${new Date(user.planExpires).toLocaleDateString('fa-IR')}`;
+                else if (isActive) currentDesc = `🎁 دموی فعال — انقضا: ${new Date(user.planExpires).toLocaleDateString('fa-IR')}`;
+                else currentDesc = '⛔ اشتراک منقضی شده';
+            }
+            document.getElementById('activate-current-plan-display').innerText = currentDesc;
+
+            // انتخاب پیش‌فرض ۱ ماهه
+            document.getElementById('activate-duration').value = '1';
+            // ریست حالت به extend
+currentSubMode = 'extend';
+document.getElementById('mode-extend').classList.add('active');
+document.getElementById('mode-replace').classList.remove('active');
+document.getElementById('mode-replace').classList.remove('replace');
+
+// نمایش/مخفی کردن دکمه‌ی لغو
+document.getElementById('cancel-sub-container').style.display = isActive ? 'block' : 'none';
+document.getElementById('sub-mode-group').style.display = isPremium ? 'block' : 'none';
+            updateActivatePreview();
+
+            document.getElementById('activate-modal').classList.add('active');
+            lucide.createIcons();
+        }
+
+        function closeActivateModal() {
+            document.getElementById('activate-modal').classList.remove('active');
+            activateTargetUsername = null;
+        }
+
+        function calcNewExpiry(user, months, mode = 'extend') {
+    const now = new Date();
+    let base = now;
+    if (mode === 'extend' && user.plan === 'premium' && user.planExpires) {
+        const existing = new Date(user.planExpires);
+        if (existing.getTime() > now.getTime()) {
+            base = existing;
+        }
+    }
+    const result = new Date(base);
+    result.setMonth(result.getMonth() + months);
+    return result;
+}
+function setSubMode(mode) {
+    currentSubMode = mode;
+    document.getElementById('mode-extend').classList.toggle('active', mode === 'extend');
+    const replaceBtn = document.getElementById('mode-replace');
+    replaceBtn.classList.toggle('active', mode === 'replace');
+    replaceBtn.classList.toggle('replace', mode === 'replace');
+    updateActivatePreview();
+}
+        function updateActivatePreview() {
+    if (!activateTargetUsername) return;
+    const user = allUsers.find(u => u.username === activateTargetUsername);
+    if (!user) return;
+
+    const months = parseInt(document.getElementById('activate-duration').value) || 1;
+    const newExpiry = calcNewExpiry(user, months, currentSubMode);
+    const now = new Date();
+    const totalDays = Math.floor((newExpiry.getTime() - now.getTime()) / 86400000);
+
+    const persianDate = newExpiry.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('activate-new-expiry').innerText = persianDate;
+
+    const isActivePremium = user.plan === 'premium' && user.planExpires && new Date(user.planExpires).getTime() > now.getTime();
+    const infoEl = document.getElementById('activate-duration-info');
+
+    if (currentSubMode === 'extend' && isActivePremium) {
+        infoEl.innerText = `به اشتراک فعلی اضافه می‌شود — مجموعاً ${toPersianDigits(totalDays)} روز از الان`;
+    } else if (currentSubMode === 'replace' && isActivePremium) {
+        infoEl.innerText = `⚠️ اشتراک فعلی جایگزین می‌شود — ${toPersianDigits(totalDays)} روز از الان`;
+    } else {
+        infoEl.innerText = `${toPersianDigits(totalDays)} روز از الان`;
+    }
+}
+        // ==========================================
+        // SAVE PAYMENT HISTORY (helper)
+        // ==========================================
+        async function savePaymentHistory(uid, pendingData) {
+            console.log('[savePaymentHistory] called with uid:', uid, '| data:', pendingData);
+            const aw = window.appwrite;
+            if (!aw || !aw.tablesDB) {
+                console.error('[savePaymentHistory] ❌ Appwrite not loaded');
+                return false;
+            }
+            if (!uid || !pendingData) {
+                console.error('[savePaymentHistory] ❌ uid or data missing');
+                return false;
+            }
+
+            const historyRowId = `${uid}_payments`.slice(0, 36);
+            console.log('[savePaymentHistory] rowId will be:', historyRowId);
+
+            try {
+                // ۱) تلاش برای خواندن تاریخچه‌ی موجود
+                let historyArr = [];
+                try {
+                    const existing = await aw.tablesDB.getRow({
+                        databaseId: aw.DB_ID,
+                        tableId: aw.COL_ID,
+                        rowId: historyRowId
+                    });
+                    const raw = existing.payload || '[]';
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) historyArr = parsed;
+                    console.log('[savePaymentHistory] existing history:', historyArr.length, 'entries');
+                } catch (e) {
+                    console.log('[savePaymentHistory] no existing history yet — starting fresh');
+                }
+
+                // ۲) اضافه کردن رکورد جدید
+                historyArr.push({
+                    date: new Date().toISOString(),
+                    plan: pendingData.plan,
+                    planTitle: pendingData.planTitle,
+                    months: pendingData.months,
+                    price: pendingData.price,
+                    submittedAt: pendingData.submittedAt
+                });
+
+                const payloadStr = JSON.stringify(historyArr);
+                console.log('[savePaymentHistory] saving new total:', historyArr.length, 'entries');
+
+                // ۳) ذخیره (اول update، اگه نبود create)
+                let saved = false;
+                try {
+                    await aw.tablesDB.updateRow({
+                        databaseId: aw.DB_ID,
+                        tableId: aw.COL_ID,
+                        rowId: historyRowId,
+                        data: {
+                            user_id: uid,
+                            type: 'payments',
+                            payload: payloadStr
+                        }
+                    });
+                    console.log('[savePaymentHistory] ✅ updateRow succeeded');
+                    saved = true;
+                } catch (updateErr) {
+                    console.log('[savePaymentHistory] updateRow failed, trying createRow...');
+                    try {
+                        await aw.tablesDB.createRow({
+                            databaseId: aw.DB_ID,
+                            tableId: aw.COL_ID,
+                            rowId: historyRowId,
+                            data: {
+                                user_id: uid,
+                                type: 'payments',
+                                payload: payloadStr
+                            }
+                        });
+                        console.log('[savePaymentHistory] ✅ createRow succeeded');
+                        saved = true;
+                    } catch (createErr) {
+                        // 409 Conflict = ردیف از قبل وجود داره ولی نمی‌تونیم بخونیمش
+                        if (createErr.code === 409 || /already exists/i.test(createErr.message || '')) {
+                            console.warn('[savePaymentHistory] ⚠️ 409 conflict — row exists but is unreadable. Delete it manually in Appwrite console.');
+                            showToast('تاریخچه‌ی قبلی خوانده نشد. لطفاً ردیف _payments رو از پنل Appwrite حذف کن و دوباره امتحان کن.', 'warning', { duration: 6000 });
+                            saved = false;
+                        } else {
+                            console.error('[savePaymentHistory] ❌ createRow failed:', createErr);
+                            saved = false;
+                        }
+                    }
+                }
+
+                return saved;
+            } catch (e) {
+                console.error('[savePaymentHistory] ❌ FATAL:', e);
+                return false;
+            }
+        }
+                async function confirmActivate() {
+            console.log('[confirmActivate] === START ===');
+            console.log('[confirmActivate] __pendingRowToDelete:', window.__pendingRowToDelete);
+
+            if (!activateTargetUsername) {
+                console.warn('[confirmActivate] no activateTargetUsername');
+                return;
+            }
+
+            const user = allUsers.find(u => u.username === activateTargetUsername);
+            if (!user) {
+                console.warn('[confirmActivate] user not found');
+                return;
+            }
+
+            const uid = user.id || user.$id || user.user_id;
+            if (!uid) {
+                showToast('User ID not found in profile', 'error');
+                return;
+            }
+
+            const months = parseInt(document.getElementById('activate-duration').value) || 1;
+            const now = new Date();
+            const newExpiry = calcNewExpiry(user, months, currentSubMode);
+
+            const isRenewalActive = currentSubMode === 'extend'
+                && user.plan === 'premium'
+                && user.planExpires
+                && new Date(user.planExpires).getTime() > now.getTime();
+
+            const updatedProfile = {
+                ...user,
+                plan: 'premium',
+                planStart: isRenewalActive ? (user.planStart || now.toISOString()) : now.toISOString(),
+                planExpires: newExpiry.toISOString()
+            };
+
+            const aw = await waitForAppwrite();
+            if (!aw || !aw.tablesDB) {
+                showToast('Appwrite not loaded!', 'error');
+                return;
+            }
+
+            // ═══ مرحله ۱: خواندن داده‌ی pending (قبل از حذف) ═══
+            let pendingData = null;
+            let pendingRowId = window.__pendingRowToDelete;
+
+            if (pendingRowId) {
+                try {
+                    console.log('[confirmActivate] reading pending row...');
+                    const pendingRow = await aw.tablesDB.getRow({
+                        databaseId: aw.DB_ID,
+                        tableId: aw.COL_ID,
+                        rowId: pendingRowId
+                    });
+                    pendingData = JSON.parse(pendingRow.payload || '{}');
+                    console.log('[confirmActivate] ✅ pending read:', pendingData);
+                } catch (e) {
+                    console.error('[confirmActivate] ❌ failed to read pending:', e);
+                }
+            } else {
+                console.log('[confirmActivate] no pending row — manual activation');
+            }
+
+            // ═══ مرحله ۲: آپدیت پروفایل ═══
+            try {
+                console.log('[confirmActivate] updating profile...');
+                await aw.tablesDB.updateRow({
+                    databaseId: aw.DB_ID,
+                    tableId: aw.COL_ID,
+                    rowId: `${uid}_profile`.slice(0, 36),
+                    data: {
+                        user_id: uid,
+                        type: 'profile',
+                        payload: JSON.stringify(updatedProfile)
+                    }
+                });
+                console.log('[confirmActivate] ✅ profile updated');
+            } catch (e) {
+                console.error('[confirmActivate] ❌ profile update failed:', e);
+                showToast('خطا در ذخیره‌ی پروفایل: ' + (e.message || e), 'error');
+                return;
+            }
+
+            // ═══ مرحله ۳: ذخیره‌ی تاریخچه‌ی پرداخت ═══
+            if (pendingData) {
+                console.log('[confirmActivate] saving payment history...');
+                const saved = await savePaymentHistory(uid, pendingData);
+                if (saved) {
+                    console.log('[confirmActivate] ✅ payment history saved');
+                } else {
+                    console.error('[confirmActivate] ❌ payment history FAILED');
+                    showToast('اشتراک فعال شد ولی تاریخچه ذخیره نشد', 'warning', { duration: 4000 });
+                }
+            } else {
+                console.log('[confirmActivate] skipping history (no pending data)');
+            }
+
+            // ═══ مرحله ۴: حذف ردیف pending ═══
+            if (pendingRowId) {
+                try {
+                    console.log('[confirmActivate] deleting pending row...');
+                    await aw.tablesDB.deleteRow({
+                        databaseId: aw.DB_ID,
+                        tableId: aw.COL_ID,
+                        rowId: pendingRowId
+                    });
+                    console.log('[confirmActivate] ✅ pending deleted');
+                } catch (e) {
+                    console.error('[confirmActivate] ❌ pending delete failed:', e);
+                }
+                window.__pendingRowToDelete = null;
+            }
+
+            // ═══ مرحله ۵: پیام و بستن ═══
+            const msg = isRenewalActive
+                ? `اشتراک ${toPersianDigits(months)} ماهه تمدید شد`
+                : `اشتراک ${toPersianDigits(months)} ماهه فعال شد`;
+            showToast(`${msg} برای ${activateTargetUsername}`, 'success', { duration: 4500 });
+
+            closeActivateModal();
+            await loadUsers();
+
+            console.log('[confirmActivate] === END ===');
+        }
+
+        // ==========================================
+        // SAVE USER (create via Function, edit via DB)
+        // ==========================================
+        function cancelSubscription() {
+    if (!activateTargetUsername) return;
+    const targetUsername = activateTargetUsername;
+    closeActivateModal();
+
+    showConfirm('لغو اشتراک', `آیا مطمئنی می‌خوای اشتراک ${targetUsername} رو لغو کنی؟`, async () => {
+        const user = allUsers.find(u => u.username === targetUsername);
+        if (!user) return;
+
+        const uid = user.id || user.$id || user.user_id;
+        if (!uid) { showToast('User ID not found', 'error'); return; }
+
+        const updatedProfile = {
+            ...user,
+            plan: 'expired',
+            planExpires: new Date().toISOString()
+        };
+
+        try {
+            const aw = await waitForAppwrite();
+            await aw.tablesDB.updateRow({
+                databaseId: aw.DB_ID,
+                tableId: aw.COL_ID,
+                rowId: `${uid}_profile`.slice(0, 36),
+                data: {
+                    user_id: uid,
+                    type: 'profile',
+                    payload: JSON.stringify(updatedProfile)
+                }
+            });
+            showToast('اشتراک لغو شد', 'success');
+            await loadUsers();
+        } catch (err) {
+            showToast('Error: ' + (err.message || err), 'error');
+        }
+    });
+}
+                async function saveUser(e) {
+            e.preventDefault();
+
+            const editUsername = document.getElementById('edit-username').value;
+            const role = document.getElementById('new-role').value;
+            const firstname = document.getElementById('new-firstname').value.trim();
+            const lastname = document.getElementById('new-lastname').value.trim();
+            const username = document.getElementById('new-username').value.trim().toLowerCase();
+            const password = document.getElementById('new-password').value;
+            const mobileRaw = document.getElementById('new-mobile').value.trim();
+
+            // نرمال‌سازی موبایل
+            let mobile = mobileRaw.replace(/[\s-]/g, '');
+            if (mobile) {
+                if (!/^(?:\+98|0098|98|0)?9\d{9}$/.test(mobile)) {
+                    showToast('شماره موبایل معتبر وارد کن (مثلاً 09123456789)', 'error');
+                    return;
+                }
+                if (mobile.startsWith('+98')) mobile = '0' + mobile.slice(3);
+                else if (mobile.startsWith('0098')) mobile = '0' + mobile.slice(4);
+                else if (mobile.startsWith('98') && mobile.length === 12) mobile = '0' + mobile.slice(2);
+                else if (!mobile.startsWith('0')) mobile = '0' + mobile;
+            }
+
+            let grade = '-', track = '-', counselorId = null;
+            if (role === 'student') {
+                grade = document.getElementById('new-grade').value;
+                track = document.getElementById('new-track').value;
+                counselorId = document.getElementById('new-counselor').value || null;
+            }
+            let supportType = null;
+            if (role === 'supporter') {
+                supportType = document.getElementById('new-support-type').value || null;
+            }
+
+            const aw = await waitForAppwrite();
+            if (!aw) {
+                showToast('Appwrite not loaded!', 'error');
+                return;
+            }
+
+            const email = window.usernameToEmail(username);
+
+            try {
+                if (!editUsername) {
+                    if (!aw.functions) {
+                        showToast('Appwrite Functions client not loaded!', 'error');
+                        return;
+                    }
+
+                    const payloadStr = JSON.stringify({
+                        email: email,
+                        password: password,
+                        name: `${firstname} ${lastname}`.trim(),
+                        username: username,
+                        firstname: firstname,
+                        lastname: lastname,
+                        role: role,
+                        grade: grade,
+                        track: track,
+                        counselorId: counselorId,
+                        supportType: supportType,
+                        mobile: mobile || null
+                    });
+
+                    let execution;
+                    try {
+                        execution = await aw.functions.createExecution({
+                            functionId: 'create-user',
+                            body: payloadStr,
+                            async: false
+                        });
+                    } catch (firstErr) {
+                        execution = await aw.functions.createExecution('create-user', payloadStr, false);
+                    }
+
+                    let data = null;
+                    try {
+                        data = JSON.parse(execution.responseBody || '{}');
+                    } catch (parseErr) {
+                        showToast('Error parsing response: ' + (execution.responseBody || ''), 'error');
+                        return;
+                    }
+
+                    if (!data.success) {
+                        showToast(data.error || 'Error creating user', 'error');
+                        return;
+                    }
+
+                    showToast('User created successfully!');
+                } else {
+                    const existing = allUsers.find(u => u.username === editUsername);
+                    if (!existing) {
+                        showToast('User not found', 'error');
+                        return;
+                    }
+
+                    const uid = existing.id || existing.$id || existing.user_id;
+                    if (!uid) {
+                        showToast('User ID not found in profile', 'error');
+                        return;
+                    }
+
+                    // چک یونیک بودن موبایل (اگه تغییر کرده)
+                    if (mobile && mobile !== existing.mobile) {
+                        try {
+                            const res = await aw.tablesDB.listRows({
+                                databaseId: aw.DB_ID,
+                                tableId: aw.COL_ID,
+                                queries: [aw.Query.equal('type', 'profile'), aw.Query.limit(200)]
+                            });
+                            let taken = false;
+                            for (const row of (res.rows || [])) {
+                                try {
+                                    const p = JSON.parse(row.payload || '{}');
+                                    const pid = p.id || p.$id || row.user_id;
+                                    if (p.mobile === mobile && pid !== uid) { taken = true; break; }
+                                } catch (e) {}
+                            }
+                            if (taken) {
+                                showToast('این شماره موبایل قبلاً استفاده شده است', 'error');
+                                return;
+                            }
+                        } catch (e) { console.warn('mobile check:', e); }
+                    }
+
+                    const updatedProfile = {
+                        ...existing,
+                        firstname: firstname,
+                        lastname: lastname,
+                        mobile: mobile || existing.mobile || null,
+                        role: role,
+                        grade: grade,
+                        track: track,
+                        counselorId: counselorId,
+                        supportType: role === 'supporter' ? supportType : null
+                    };
+
+                    if (aw.tablesDB) {
+                        await aw.tablesDB.updateRow({
+                            databaseId: aw.DB_ID,
+                            tableId: aw.COL_ID,
+                            rowId: `${uid}_profile`.slice(0, 36),
+                            data: {
+                                user_id: uid,
+                                type: 'profile',
+                                payload: JSON.stringify(updatedProfile)
+                            }
+                        });
+                    }
+
+                    showToast('User updated successfully!');
+                }
+
+                closeAddUserModal();
+                await loadUsers();
+            } catch (err) {
+                console.error('saveUser error:', err);
+                showToast('Error: ' + (err.message || err), 'error');
+            }
+        }
+
+        async function deleteUser(username) {
+            const userToDelete = allUsers.find(u => u.username === username);
+            if (userToDelete && userToDelete.role === 'owner') {
+                showToast('Access Denied: You cannot delete the Owner account!', 'error');
+                return;
+            }
+            if (currentAdmin.role !== 'owner' && userToDelete && ['admin', 'support_head'].includes(userToDelete.role)) {
+                showToast('Access Denied: You cannot delete this user', 'error');
+                return;
+            }
+
+    showConfirm('Delete User', `آیا مطمئنی می‌خوای ${username} رو کامل حذف کنی؟ (شامل تمام داده‌ها)`, async () => {
+        const aw = await waitForAppwrite();
+        if (!aw || !aw.functions) {
+            showToast('Appwrite Functions not loaded!', 'error');
+            return;
+        }
+
+        const uid = userToDelete?.id || userToDelete?.$id || userToDelete?.user_id;
+        if (!uid) {
+            showToast('User ID not found', 'error');
+            return;
+        }
+
+        try {
+            const payloadStr = JSON.stringify({ userId: uid });
+
+            let execution;
+            try {
+                execution = await aw.functions.createExecution({
+                    functionId: 'delete-user',
+                    body: payloadStr,
+                    async: false
+                });
+            } catch (err) {
+                execution = await aw.functions.createExecution('delete-user', payloadStr, false);
+            }
+
+            let data = null;
+            try {
+                data = JSON.parse(execution.responseBody || '{}');
+            } catch (e) {
+                showToast('Error parsing response', 'error');
+                return;
+            }
+
+            if (!data.success) {
+                showToast(data.error || 'Error deleting user', 'error');
+                return;
+            }
+
+            showToast('User deleted completely.', 'success');
+            await loadUsers();
+                            // حذف ردیف pending اگه از طریق درخواست پرداخت اومده بودیم
+                if (window.__pendingRowToDelete) {
+                    try {
+                        await aw.tablesDB.deleteRow({
+                            databaseId: aw.DB_ID,
+                            tableId: aw.COL_ID,
+                            rowId: window.__pendingRowToDelete
+                        });
+                        window.__pendingRowToDelete = null;
+                        await loadUsers();
+                    } catch (e) { console.warn('pending delete:', e); }
+                }
+        } catch (err) {
+            console.error('deleteUser error:', err);
+            showToast('Error: ' + (err.message || err), 'error');
+        }
+    });
+}
+
+        function logout() {
+            showConfirm('Logout', 'Logout from Admin Panel?', async () => {
+                try {
+                    const aw = await waitForAppwrite(1500);
+                    if (aw && aw.account) {
+                        await aw.account.deleteSession('current');
+                    }
+                } catch (e) {}
+                localStorage.removeItem('studybox_current_user');
+                window.location.href = 'landing.html';
+            });
+        }
+                        function renderPendingPayments(rows) {
+            const section = document.getElementById('pending-payments-section');
+            const list = document.getElementById('pending-payments-list');
+            const count = document.getElementById('pending-count');
+            if (!section || !list) return;
+
+            if (!rows || rows.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            count.textContent = rows.length;
+            list.innerHTML = '';
+
+            rows.forEach(row => {
+                try {
+                    const p = JSON.parse(row.payload);
+                    const item = document.createElement('div');
+                    item.style.cssText = 'background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;';
+
+                    item.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 14px; flex: 1 1 280px; min-width: 0;">
+                            <div style="width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #c084fc); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; flex-shrink: 0;">${(p.firstname || p.username || '?').charAt(0).toUpperCase()}</div>
+                            <div style="min-width: 0; flex: 1;">
+                                <div style="font-weight: 800; font-size: 15px; margin-bottom: 4px;">
+                                    ${p.firstname || ''} ${p.lastname || ''}
+                                    <span style="color: var(--text-muted); font-family: monospace; font-weight: 500; font-size: 13px;">@${p.username}</span>
+                                </div>
+                                <div style="font-size: 12.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                                    <span>💎 ${p.planTitle || (p.months + ' ماهه')}</span>
+                                    <span style="color: var(--accent-green); font-weight: 700;">${(p.price || 0).toLocaleString('fa-IR')} تومان</span>
+                                    <span>⏰ ${new Date(p.submittedAt).toLocaleString('fa-IR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-shrink: 0; align-items: center;">
+                            <button onclick="activateFromPending('${p.username}', ${p.months}, '${row.$id || row.id || ''}')" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-family: 'Vazirmatn', 'Inter', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 14px rgba(74, 222, 128, 0.35); display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; transition: 0.2s;">
+                                ✅ تأیید و فعال‌سازی
+                            </button>
+                            <button onclick="dismissPending('${row.$id || row.id || ''}')" style="background: rgba(248, 113, 113, 0.15); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); padding: 10px 16px; border-radius: 10px; font-family: 'Vazirmatn', 'Inter', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.2s;">
+                                رد کردن
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                } catch (e) {
+                    console.warn('parse pending error:', e);
+                }
+            });
+        }
+
+        function activateFromPending(username, months, pendingRowId) {
+            console.log('[activateFromPending]', { username, months, pendingRowId });
+            window.__pendingRowToDelete = pendingRowId;
+            openActivateModal(username);
+            document.getElementById('activate-duration').value = String(months);
+            updateActivatePreview();
+        }
+
+        async function dismissPending(rowId) {
+            if (!confirm('رد کردن این درخواست پرداخت؟')) return;
+            const aw = await waitForAppwrite();
+            if (!aw) return;
+            try {
+                await aw.tablesDB.deleteRow({
+                    databaseId: aw.DB_ID,
+                    tableId: aw.COL_ID,
+                    rowId: rowId
+                });
+                showToast('درخواست رد شد', 'success');
+                await loadUsers();
+            } catch (e) {
+                showToast('خطا: ' + (e.message || e), 'error');
+            }
+        }
+                // ==========================================
+        // PAYMENT SETTINGS
+        // ==========================================
+                function canEditSettings() {
+            return currentAdmin && currentAdmin.role === 'owner';
+        }
+        async function openSettingsModal() {
+            const aw = await waitForAppwrite();
+                        if (!canEditSettings()) {
+                showToast('Only owner can change payment settings', 'error');
+                return;
+            }
+            if (!aw || !aw.tablesDB) return;
+            try {
+                const row = await aw.tablesDB.getRow({ databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: 'app_settings' });
+                const s = JSON.parse(row.payload || '{}');
+                document.getElementById('set-cardNumber').value = s.cardNumber || '';
+                document.getElementById('set-cardHolder').value = s.cardHolder || '';
+                document.getElementById('set-bankName').value = s.bankName || '';
+                document.getElementById('set-telegram').value = s.telegram || '';
+                document.getElementById('set-telegramUrl').value = s.telegramUrl || '';
+                document.getElementById('set-bale').value = s.bale || '';
+                const planByMonths = {};
+                (s.plans || []).forEach(p => { planByMonths[p.months] = p; });
+                [1, 3, 12, 36].forEach(m => {
+                    const el = document.getElementById(`set-plan-${m}`);
+                    if (el) el.value = planByMonths[m]?.price || '';
+                });
+            } catch (e) { showToast('Settings not found. Create them first.', 'error'); return; }
+            document.getElementById('settings-modal').classList.add('active');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.remove('active');
+        }
+
+        async function saveSettings() {
+            const aw = await waitForAppwrite();
+            if (!aw || !aw.tablesDB) return;
+
+            try {
+                const row = await aw.tablesDB.getRow({ databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: 'app_settings' });
+                const s = JSON.parse(row.payload || '{}');
+
+                s.cardNumber = document.getElementById('set-cardNumber').value.trim();
+                s.cardHolder = document.getElementById('set-cardHolder').value.trim();
+                s.bankName = document.getElementById('set-bankName').value.trim();
+                s.telegram = document.getElementById('set-telegram').value.trim();
+                s.telegramUrl = document.getElementById('set-telegramUrl').value.trim();
+                s.bale = document.getElementById('set-bale').value.trim();
+
+                s.plans = (s.plans || []).map(p => {
+                    const el = document.getElementById(`set-plan-${p.months}`);
+                    if (el && el.value) p.price = parseInt(el.value) || 0;
+                    return p;
+                });
+
+                await aw.tablesDB.updateRow({
+                    databaseId: aw.DB_ID,
+                    tableId: aw.COL_ID,
+                    rowId: 'app_settings',
+                    data: { user_id: 'system', type: 'settings', payload: JSON.stringify(s) }
+                });
+
+                showToast('Settings saved!', 'success');
+                closeSettingsModal();
+            } catch (e) {
+                showToast('Error: ' + (e.message || e), 'error');
+            }
+        }
+    </script>
+</body>
+</html>

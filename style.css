@@ -3588,77 +3588,92 @@ body.light-mode .ripple {
     opacity: 1;
 }
 /* =========================================
-   STARRY NIGHT BACKGROUND (SITE WIDE)
+   STATIC SPACE BACKGROUND (no lag)
    ========================================= */
 .space-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-color: #03050f; /* آبی خیلی تیره */
+    overflow: hidden;
+    background: #03050f;
 }
 
+/* لایه‌ی گرادیانت اصلی — سحابی نرم */
+.space-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 85% 75%, rgba(192, 132, 252, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(251, 191, 36, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 70% at 50% 0%, rgba(244, 114, 182, 0.05) 0%, transparent 70%);
+}
+
+/* هاله‌ی درخشان ملایم بالا */
+.space-bg::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 80%;
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+/* ستاره‌های ثابت — بدون حرکت */
+.space-bg .stars-layer {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 25% 70%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 40% 40%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 70% 85%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 92% 65%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 65% 50%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 30% 10%, rgba(255,255,255,0.75), transparent);
+    opacity: 0.75;
+}
+
+/* لایه‌ی دوم ستاره‌های ریزتر و پراکنده‌تر */
+.space-bg .stars-layer.fine {
+    background-image:
+        radial-gradient(0.8px 0.8px at 5% 55%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(0.8px 0.8px at 18% 35%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(0.8px 0.8px at 33% 88%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(0.8px 0.8px at 47% 22%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(0.8px 0.8px at 62% 72%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(0.8px 0.8px at 78% 18%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(0.8px 0.8px at 88% 48%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(0.8px 0.8px at 96% 88%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(0.8px 0.8px at 12% 78%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(0.8px 0.8px at 42% 58%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(0.8px 0.8px at 72% 38%, rgba(255,255,255,0.5), transparent);
+    opacity: 0.55;
+}
+
+/* حالت روشن */
 body.light-mode .space-bg {
-    display: none; /* توی تم روشن مخفی میشه */
+    background: #f8fafc;
 }
 
-/* سحابی */
-.space-bg .nebula {
-    position: absolute;
-    inset: 0;
-    background: 
-        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(192, 132, 252, 0.06) 0%, transparent 50%);
+body.light-mode .space-bg::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(186, 230, 253, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 85% 75%, rgba(233, 213, 255, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(254, 243, 199, 0.4) 0%, transparent 60%);
 }
 
-/* لایه‌های ستاره */
-.space-bg .stars {
-    position: absolute;
-    inset: 0;
-}
-
-.space-bg .stars-1 {
-    width: 1px; height: 1px;
-    background: transparent;
-    box-shadow: 
-        10vw 20vh #fff, 25vw 10vh #fff, 40vw 50vh #fff, 55vw 80vh #fff, 70vw 30vh #fff, 85vw 60vh #fff, 95vw 15vh #fff,
-        15vw 70vh #fff, 30vw 90vh #fff, 45vw 30vh #fff, 60vw 10vh #fff, 75vw 85vh #fff, 90vw 40vh #fff, 5vw 50vh #fff,
-        35vw 15vh #fff, 50vw 60vh #fff, 65vw 95vh #fff, 80vw 25vh #fff, 98vw 75vh #fff, 20vw 45vh #fff, 42vw 75vh #fff;
-    animation: twinkle 4s infinite alternate;
-}
-
-.space-bg .stars-2 {
-    width: 2px; height: 2px;
-    background: transparent;
-    box-shadow: 
-        12vw 25vh rgba(255,255,255,0.8), 38vw 60vh rgba(255,255,255,0.8), 62vw 15vh rgba(255,255,255,0.8), 
-        88vw 80vh rgba(255,255,255,0.8), 78vw 40vh rgba(255,255,255,0.8), 8vw 85vh rgba(255,255,255,0.8),
-        52vw 35vh rgba(255,255,255,0.8), 28vw 75vh rgba(255,255,255,0.8);
-    animation: twinkle 3s infinite alternate-reverse;
-}
-
-.space-bg .stars-3 {
-    width: 3px; height: 3px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 
-        0 0 10px 2px rgba(255,255,255,0.8),
-        35vw 45vh #fff, 72vw 65vh #fff, 18vw 15vh #fff;
-    animation: twinkle 5s infinite alternate;
-}
-
-@keyframes twinkle {
-    0% { opacity: 0.3; }
-    100% { opacity: 1; }
-}
-
-#canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%; 
-    height: 100%;
-    z-index: 2;
-}
+body.light-mode .space-bg::after { display: none; }
+body.light-mode .space-bg .stars-layer { display: none; }
 
 /* ست کردن z-index لایه‌های اصلی سایت تا روی پس‌زمینه قرار بگیرن */
 .sidebar { z-index: 10 !important; } /* منو همیشه بالاترین لایه باشه */
@@ -4428,4 +4443,48 @@ body.rtl .league-level-text span#league-level {
 /* 5. اصلاح خط جداکننده وسط کارت‌های آمار (اون خط مورب عجیب رو تمیز میکنه) */
 .league-stat-card .stat-wave {
     opacity: 0.5 !important;
+}
+/* =========================================
+   USER PROFILE WIDGET (SIDEBAR)
+   ========================================= */
+.user-profile-widget {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color);
+    padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; transition: all 0.3s var(--ease-smooth);
+}
+.user-profile-widget:hover { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.2); }
+.profile-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+.profile-avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #c084fc);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-family: 'Outfit', sans-serif; flex-shrink: 0; text-transform: uppercase;
+}
+.profile-details { display: flex; flex-direction: column; overflow: hidden; }
+.profile-name { font-size: 13px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-role { font-size: 11px; color: var(--text-muted); text-transform: capitalize; }
+.logout-btn {
+    background: transparent; border: none; color: var(--text-muted); cursor: pointer;
+    padding: 6px; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: 0.2s;
+}
+.logout-btn:hover { color: var(--danger-red); background: rgba(248, 113, 113, 0.15); }
+.logout-btn svg { width: 18px; height: 18px; }
+.sidebar.collapsed .profile-details, .sidebar.collapsed .logout-btn { display: none; }
+.sidebar.collapsed .user-profile-widget { justify-content: center; padding: 8px; background: transparent; border-color: transparent; }
+.ltr-text { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+/* Goals Header - force column stack (override RTL) */
+#goals-header .header-left {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    flex-wrap: nowrap !important;
+}
+/* Fix: Persian digits font for calendar year */
+.calendar-year-select {
+    font-family: 'Vazirmatn', 'Outfit', sans-serif !important;
+}
+.lb-podium-value,
+.lb-rest-value,
+.lb-rest-rank,
+.lb-podium-value .ltr-text {
+    font-family: 'Vazirmatn', 'Outfit', 'JetBrains Mono', monospace !important;
 }

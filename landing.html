@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBox | برنامه‌ریز مطالعه</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@600;700;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- اگر lucide.min.js لوکال را درست کردی، این خط را با <script src="lucide.min.js"></script> عوض کن -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="landing.css">
+    <script type="module" src="appwrite-config.js"></script>
+    <script src="toast.js"></script>
+    <style>
+        .nav-user-menu {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
+            padding: 4px 12px; border-radius: 50px;
+        }
+        .nav-user-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .nav-avatar {
+            width: 30px; height: 30px; border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #c084fc);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 13px; font-family: 'Outfit', sans-serif; flex-shrink: 0;
+        }
+        .nav-name { font-size: 14px; font-weight: 600; color: var(--text-main); max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .nav-logout-btn { background: transparent; border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .nav-logout-btn:hover { color: #f87171; background: rgba(248,113,113,0.15); }
+        .nav-logout-btn i { width: 16px; height: 16px; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8, #c084fc, #f472b6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .section-heading { text-align: center; margin-bottom: 28px; }
+        .section-heading h2 { font-size: 30px; margin-bottom: 8px; }
+        .section-heading p { color: var(--text-muted); font-size: 15px; }
+
+        .dash-cta {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, #38bdf8, #c084fc);
+            color: #fff; padding: 14px 28px; border-radius: 50px;
+            font-weight: 800; font-size: 16px; text-decoration: none;
+            box-shadow: 0 0 0 0 rgba(56,189,248,0.6);
+            animation: ctaPulse 1.6s infinite, ctaFloat 2.4s ease-in-out infinite;
+            cursor: pointer; margin-bottom: 18px; position: relative; overflow: hidden;
+            font-family: 'Outfit', 'Vazirmatn', sans-serif;
+        }
+        .dash-cta::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            animation: ctaShimmer 2s infinite; pointer-events: none;
+        }
+        .dash-cta i { width: 18px; height: 18px; }
+        .dash-cta:hover { filter: brightness(1.1); transform: translateY(-2px) scale(1.02); }
+        @keyframes ctaPulse { 0% { box-shadow: 0 0 0 0 rgba(56,189,248,0.6); } 70% { box-shadow: 0 0 0 18px rgba(56,189,248,0); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }
+        @keyframes ctaFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes ctaShimmer { 0% { left: -100%; } 100% { left: 130%; } }
+    </style>
+</head>
+<body class="rtl">
+    <div class="space-bg">
+        <div class="nebula"></div>
+        <div class="stars"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i data-lucide="graduation-cap"></i></div>
+            <span class="logo-text">StudyBox</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active">خانه</a>
+            <a href="#" id="nav-dashboard-link" style="display:none;" onclick="goToDashboard(); return false;">داشبورد</a>
+            <a href="#" onclick="showInfoModal('planner'); return false;">برنامه‌ریز</a>
+            <a href="#" onclick="showInfoModal('testBank'); return false;">بانک تست</a>
+            <a href="#" onclick="showInfoModal('mentorship'); return false;">مشاوره</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="تغییر تم">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+            <a href="#" class="btn-login" id="nav-login-btn" onclick="openAuthModal(); return false;">ورود / ثبت‌نام</a>
+            <div class="nav-user-menu" id="nav-user-menu" style="display:none;">
+                <div class="nav-user-info" onclick="goToDashboard()" title="رفتن به پنل">
+                    <div class="nav-avatar" id="nav-avatar">؟</div>
+                    <span class="nav-name" id="nav-name">کاربر</span>
+                </div>
+                <button class="nav-logout-btn" onclick="logoutUser()" title="خروج"><i data-lucide="log-out"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content reveal">
+            <div class="badge">
+                <i data-lucide="sparkles"></i> <span>برنامه‌ریز، تایمر و گزارش مطالعه</span>
+            </div>
+            <h1>برنامه‌ی مطالعه‌ت رو <br><span class="gradient-text animated-gradient">منظم کن.</span></h1>
+            <div class="glow-line"></div>
+            <p>StudyBox کمک می‌کنه کلاس‌ها و ساعت‌های مطالعه‌ت رو تو تقویم هفتگی بچینی، با تایمر تمرکز کنی، جلسه‌هات رو ثبت کنی و آخر هر روز گزارش ببینی. اگه مشاور داری، اون هم می‌تونه برنامه‌ت رو ببینه.</p>
+            <div class="hero-buttons">
+                <a href="#" onclick="openAuthTab('register'); return false;" class="btn-primary">
+                    <i data-lucide="play"></i> <span>شروع رایگان</span>
+                </a>
+                <a href="#" onclick="openAuthTab('login'); return false;" class="btn-ghost">
+                    <span>حساب دارم، وارد می‌شم</span> <i data-lucide="log-in"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="mockup-dashboard float-anim" id="mockup">
+                <div class="mockup-header">
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <i data-lucide="trending-up" class="mockup-icon"></i>
+                </div>
+                <div class="mockup-chart-container">
+                    <div class="mockup-chart">
+                        <div class="bar" style="--h: 40%;"></div>
+                        <div class="bar" style="--h: 65%;"></div>
+                        <div class="bar" style="--h: 45%;"></div>
+                        <div class="bar active" style="--h: 90%;"></div>
+                        <div class="bar" style="--h: 70%;"></div>
+                        <div class="bar" style="--h: 50%;"></div>
+                    </div>
+                </div>
+                <div class="mockup-timer">
+                    <div class="timer-circle"><i data-lucide="clock"></i></div>
+                    <div class="timer-text">
+                        <p>تایمر تمرکز</p>
+                        <h3>۴۵:۰۰</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-heading reveal">
+            <h2>داخل StudyBox چی هست؟</h2>
+            <p>ابزارهایی که برای منظم موندن لازم داری.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card glass reveal tilt-card">
+                <i data-lucide="calendar" class="feature-icon blue"></i>
+                <h3>برنامه‌ریز هفتگی</h3>
+                <p>کلاس‌ها و ساعت‌های مطالعه‌ت رو تو تقویم هفتگی بچین. برنامه‌ی هر روز رو جدا ببین و مرتب کن.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card" style="transition-delay: 80ms;">
+                <i data-lucide="clock" class="feature-icon purple"></i>
+                <h3>تایمر تمرکز</h3>
+                <p>با تایمر معکوس یا کرنومتر تمرکز کن. تایمر رو به اسلات برنامه‌ت وصل کن؛ استراحت خودکار هم داری.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card" style="transition-delay: 160ms;">
+                <i data-lucide="pencil" class="feature-icon blue"></i>
+                <h3>ثبت جلسه و تمرین</h3>
+                <p>بعد از هر جلسه تعداد تمرین و تست‌هایی که زدی رو ثبت کن تا تو گزارش‌ها بیاد.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card" style="transition-delay: 240ms;">
+                <i data-lucide="bar-chart-2" class="feature-icon purple"></i>
+                <h3>گزارش روزانه و نمودار</h3>
+                <p>جمع ساعت مطالعه، تعداد تست، بهترین درس روز و نمودار هفتگی. خروجی متنی و PDF هم می‌گیری.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card">
+                <i data-lucide="target" class="feature-icon blue"></i>
+                <h3>اهداف</h3>
+                <p>هدف بذار؛ ساعت مطالعه، تعداد تمرین یا تعداد جلسه، با مهلت مشخص. پیشرفتش رو دنبال کن.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card" style="transition-delay: 80ms;">
+                <i data-lucide="trophy" class="feature-icon purple"></i>
+                <h3>لیگ و بج</h3>
+                <p>با مطالعه‌ی منظم سطحت می‌ره بالا، وارد لیگ‌های مختلف می‌شی و بج می‌گیری.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card" style="transition-delay: 160ms;">
+                <i data-lucide="archive" class="feature-icon blue"></i>
+                <h3>آرشیو</h3>
+                <p>روی تقویم ببین کدوم روزها مطالعه داشتی و گزارش هر روز رو جدا باز کن.</p>
+            </div>
+            <div class="feature-card glass reveal tilt-card" style="transition-delay: 240ms;">
+                <i data-lucide="save" class="feature-icon purple"></i>
+                <h3>ذخیره‌ی داده‌ها</h3>
+                <p>داده‌هات تو مرورگر ذخیره می‌شه؛ اگه بخوای می‌تونی به فایل <code>.studybox</code> یا حسابت وصلش کنی.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-banner glass reveal">
+            <h2>از همین امروز شروع کن</h2>
+            <p>ثبت‌نام کن؛ سه روز اول رایگانه و بعدش می‌تونی یکی از پلن‌ها رو انتخاب کنی.</p>
+            <a href="#" onclick="openAuthTab('register'); return false;" class="btn-primary pulse-glow" style="margin-top: 20px;">ساختن حساب</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo"><i data-lucide="graduation-cap"></i> StudyBox</div>
+        <p>© ۲۰۲۵ StudyBox. تمامی حقوق محفوظ است.</p>
+        <div class="footer-links">
+            <a href="#">پشتیبانی</a>
+            <a href="#">قوانین</a>
+            <a href="#">حریم خصوصی</a>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="info-modal">
+        <div class="modal-content" style="max-width: 500px; text-align: center;">
+            <div class="modal-header" style="justify-content: center; border-bottom: none; position: relative;">
+                <h2 id="info-title" style="color: var(--accent-blue); font-family: 'Outfit', 'Vazirmatn';">عنوان</h2>
+                <button class="close-btn" onclick="closeInfoModal()" style="position: absolute; left: 15px; top: 15px;"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 10px 30px 30px;">
+                <div id="info-icon" style="margin-bottom: 20px; color: var(--accent-purple); display: flex; justify-content: center;"></div>
+                <p id="info-desc" style="color: var(--text-muted); line-height: 1.8; font-size: 15px;"></p>
+                <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-primary" onclick="closeInfoModal()" style="border-radius: 50px; padding: 12px 30px;">متوجه شدم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <div class="auth-logo">
+                    <div class="logo-icon"><i data-lucide="graduation-cap"></i></div>
+                    <span>StudyBox</span>
+                </div>
+                <button class="close-btn" onclick="closeAuthModal()" type="button"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">ورود</button>
+                <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">ثبت‌نام</button>
+            </div>
+
+            <div class="modal-body auth-body">
+                <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label><span>نام کاربری</span> <span class="required">*</span></label>
+                        <input type="text" id="login-username" required placeholder="نام کاربری خود را وارد کنید">
+                    </div>
+                    <div class="input-group">
+                        <label><span>رمز عبور</span> <span class="required">*</span></label>
+                        <input type="password" id="login-password" required placeholder="رمز عبور خود را وارد کنید">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">ورود به حساب</button>
+                    <p class="auth-switch"><span>حساب کاربری ندارید؟</span> <a href="#" onclick="switchAuthTab('register'); return false;">اینجا ثبت‌نام کنید</a></p>
+                </form>
+
+                <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>نام <span class="required">*</span></label>
+                            <input type="text" id="reg-firstname" required placeholder="مثلا علی">
+                        </div>
+                        <div class="input-group">
+                            <label>نام خانوادگی <span class="required">*</span></label>
+                            <input type="text" id="reg-lastname" required placeholder="مثلا رضایی">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>ایمیل <span class="optional">(اختیاری)</span></label>
+                        <input type="email" id="reg-email" placeholder="مثلا ali@gmail.com">
+                    </div>
+                    <div class="input-group">
+                        <label>شماره موبایل <span class="required">*</span></label>
+                        <input type="tel" id="reg-mobile" required placeholder="مثلاً ۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>پایه تحصیلی <span class="required">*</span></label>
+                            <select id="reg-grade" required>
+                                <option value="10th">پایه دهم</option>
+                                <option value="11th">پایه یازدهم</option>
+                                <option value="12th">پایه دوازدهم</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>رشته <span class="required">*</span></label>
+                            <select id="reg-track" required>
+                                <option value="science">علوم تجربی</option>
+                                <option value="math">ریاضی و فیزیک</option>
+                                <option value="humanities">علوم انسانی</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>نام کاربری <span class="required">*</span></label>
+                        <input type="text" id="reg-username" required placeholder="یک نام کاربری انتخاب کنید">
+                    </div>
+                    <div class="input-group">
+                        <label>رمز عبور <span class="required">*</span></label>
+                        <input type="password" id="reg-password" required placeholder="یک رمز عبور بسازید">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">ایجاد حساب کاربری</button>
+                    <p class="auth-switch"><span>قبلاً ثبت‌نام کرده‌اید؟</span> <a href="#" onclick="switchAuthTab('login'); return false;">اینجا وارد شوید</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const INFO_DATA = {
+            planner: {
+                title: 'برنامه‌ریز StudyBox',
+                icon: 'calendar',
+                desc: 'کلاس‌ها و ساعت‌های مطالعه‌ت رو تو تقویم هفتگی بچین. برنامه‌ی هر روز رو جدا ببین، با تایمر تمرکز کن و بعد از هر جلسه ثبتش کن تا تو گزارش‌ها و نمودار هفتگی بیاد.'
+            },
+            testBank: {
+                title: 'بانک تست',
+                icon: 'file-text',
+                desc: 'بانک تست هنوز آماده نیست و به‌زودی اضافه می‌شه. فعلاً می‌تونی تعداد تمرین و تست‌هایی که خودت می‌زنی رو بعد از هر جلسه ثبت کنی.'
+            },
+            mentorship: {
+                title: 'مشاوره',
+                icon: 'users',
+                desc: 'اگه مشاور داری، از پنل مشاور می‌تونه برنامه و گزارش‌های مطالعه‌ت رو ببینه و بهت راهنمایی بده. برای دیدن پنل مشاور باید حساب مشاور داشته باشی.'
+            }
+        };
+
+        function showInfoModal(type) {
+            const modal = document.getElementById('info-modal');
+            const title = document.getElementById('info-title');
+            const desc = document.getElementById('info-desc');
+            const icon = document.getElementById('info-icon');
+            const data = INFO_DATA[type];
+            title.innerText = data.title;
+            desc.innerText = data.desc;
+            icon.innerHTML = `<i data-lucide="${data.icon}" style="width: 48px; height: 48px; filter: drop-shadow(0 0 15px currentColor);"></i>`;
+            modal.classList.add('active');
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.remove('active');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            localStorage.setItem('studybox_theme', isLight ? 'light' : 'dark');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openAuthModal() {
+            document.getElementById('auth-modal').classList.add('active');
+            if (window.lucide) lucide.createIcons();
+        }
+        function openAuthTab(tab) { openAuthModal(); switchAuthTab(tab); }
+        function closeAuthModal() { document.getElementById('auth-modal').classList.remove('active'); }
+        function switchAuthTab(tab) {
+            document.getElementById('login-form').classList.toggle('active', tab === 'login');
+            document.getElementById('register-form').classList.toggle('active', tab === 'register');
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+        }
+
+        async function waitForAppwrite(ms) {
+            ms = ms || 4000;
+            const start = Date.now();
+            while (!window.appwrite && Date.now() - start < ms) await new Promise(r => setTimeout(r, 100));
+            return window.appwrite;
+        }
+
+        function getPersianAuthError(err) {
+            const msg = String(err && err.message || err || '');
+            const code = err && (err.code || err.status) || 0;
+            if (code === 409 || /already exists/i.test(msg)) return 'این نام کاربری یا شماره موبایل قبلاً ثبت شده است. اگر قبلاً حساب ساخته‌ای، از تب «ورود» وارد شو.';
+            if (code === 401 || /invalid credentials/i.test(msg)) return 'نام کاربری یا رمز عبور اشتباه است.';
+            if (code === 429 || /rate limit/i.test(msg)) return 'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره تلاش کن.';
+            if (/network|fetch|failed to fetch/i.test(msg)) return 'خطای شبکه؛ اتصال اینترنت را بررسی کن.';
+            return 'خطا در انجام عملیات. لطفاً دوباره تلاش کن.';
+        }
+
+        async function isMobileTaken(mobile, excludeUid) {
+            const aw = window.appwrite;
+            if (!aw || !aw.tablesDB) return false;
+            try {
+                let offset = 0;
+                const limit = 200;
+                while (true) {
+                    const res = await aw.tablesDB.listRows({
+                        databaseId: aw.DB_ID, tableId: aw.COL_ID,
+                        queries: [aw.Query.equal('type', 'profile'), aw.Query.limit(limit), aw.Query.offset(offset)]
+                    });
+                    const rows = res.rows || [];
+                    for (const r of rows) {
+                        try {
+                            const p = JSON.parse(r.payload);
+                            if (p.mobile && p.mobile === mobile) {
+                                const pid = p.id || p.$id || r.user_id;
+                                if (excludeUid && pid === excludeUid) continue;
+                                return true;
+                            }
+                        } catch (e) {}
+                    }
+                    if (rows.length < limit) break;
+                    offset += limit;
+                    if (offset > 5000) break;
+                }
+            } catch (e) { console.warn('isMobileTaken error:', e); }
+            return false;
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const firstname = document.getElementById('reg-firstname').value.trim();
+            const lastname = document.getElementById('reg-lastname').value.trim();
+            const emailInput = document.getElementById('reg-email').value.trim();
+            const mobileRaw = document.getElementById('reg-mobile').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const track = document.getElementById('reg-track').value;
+            const username = document.getElementById('reg-username').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+
+            await waitForAppwrite();
+            if (!window.appwrite) { showToast('کلاینت Appwrite لود نشد!', 'error'); return; }
+            if (!/^[a-zA-Z0-9._-]+$/.test(username)) { showToast('نام کاربری فقط می‌تونه حروف انگلیسی، عدد، نقطه یا خط تیره داشته باشه.', 'error'); return; }
+
+            const mobileClean = mobileRaw.replace(/[\s-]/g, '');
+            if (!/^(?:\+98|0098|98|0)?9\d{9}$/.test(mobileClean)) { showToast('شماره موبایل معتبر وارد کن (مثلاً ۰۹۱۲۳۴۵۶۷۸۹)', 'error'); return; }
+            let mobile = mobileClean;
+            if (mobile.startsWith('+98')) mobile = '0' + mobile.slice(3);
+            else if (mobile.startsWith('0098')) mobile = '0' + mobile.slice(4);
+            else if (mobile.startsWith('98') && mobile.length === 12) mobile = '0' + mobile.slice(2);
+            else if (!mobile.startsWith('0')) mobile = '0' + mobile;
+
+            if (await isMobileTaken(mobile)) { showToast('این شماره موبایل قبلاً استفاده شده است', 'error'); return; }
+
+            const email = (window.usernameToEmail || (u => `${u.toLowerCase()}@studybox.app`))(username);
+
+            try {
+                const { account, ID, tablesDB, DB_ID, COL_ID } = window.appwrite;
+                try { await account.deleteSession('current'); } catch (e) {}
+                await account.create(ID.unique(), email, password, `${firstname} ${lastname}`);
+                await account.createEmailPasswordSession(email, password);
+                await account.updatePrefs({ username, firstname, lastname, grade, track, role: 'student', mobile });
+                const acc = await account.get();
+
+                const now = new Date();
+                const demoExpires = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
+                const profile = {
+                    id: acc.$id, username, firstname, lastname, email: emailInput || email, mobile,
+                    role: 'student', grade, track,
+                    plan: 'demo', planStart: now.toISOString(), planExpires: demoExpires.toISOString(), demoUsed: true
+                };
+                try {
+                    await tablesDB.createRow({
+                        databaseId: DB_ID, tableId: COL_ID, rowId: `${acc.$id}_profile`.slice(0, 36),
+                        data: { user_id: acc.$id, type: 'profile', payload: JSON.stringify(profile) }
+                    });
+                } catch (e) { console.warn('profile save:', e); }
+
+                localStorage.setItem('studybox_current_user', JSON.stringify(profile));
+                localStorage.removeItem('studybox_sessions');
+localStorage.removeItem('studybox_data_v3');
+localStorage.removeItem('studybox_goals');
+localStorage.removeItem('studybox_subject_colors');
+                showToast('حساب ساخته شد. سه روز اول رایگانه.', 'success', { duration: 4000 });
+                closeAuthModal();
+                window.updateNavbarAuth();
+                if (window.__sbwRefreshAuth) window.__sbwRefreshAuth();
+                window.showDashboardCTA();
+            } catch (err) {
+                showToast(getPersianAuthError(err), 'error');
+                console.error(err);
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            if (!/^[a-zA-Z0-9._-]+$/.test(username)) { showToast('نام کاربری فقط می‌تونه حروف انگلیسی، عدد، نقطه یا خط تیره داشته باشه.', 'error'); return; }
+
+            await waitForAppwrite();
+            if (!window.appwrite) { showToast('کلاینت Appwrite لود نشد!', 'error'); return; }
+
+            const email = (window.usernameToEmail || (u => `${u.toLowerCase()}@studybox.app`))(username);
+            try {
+                const { account, tablesDB, DB_ID, COL_ID } = window.appwrite;
+                try { await account.deleteSession('current'); } catch (e) {}
+                await account.createEmailPasswordSession(email, password);
+                const acc = await account.get();
+                const prefs = acc.prefs || {};
+
+                let profileFromDB = null;
+                try {
+                    const row = await tablesDB.getRow({ databaseId: DB_ID, tableId: COL_ID, rowId: `${acc.$id}_profile`.slice(0, 36) });
+                    if (row && row.payload) profileFromDB = JSON.parse(row.payload);
+                } catch (e) {}
+
+                const nameParts = (acc.name || '').split(' ');
+                const profile = profileFromDB || {
+                    id: acc.$id, username: prefs.username || username,
+                    firstname: prefs.firstname || nameParts[0] || '',
+                    lastname: prefs.lastname || nameParts.slice(1).join(' ') || '',
+                    email: acc.email, role: prefs.role || 'student',
+                    grade: prefs.grade || '10th', track: prefs.track || 'science'
+                };
+                localStorage.setItem('studybox_current_user', JSON.stringify(profile));
+
+                if (!profileFromDB) {
+                    try {
+                        await tablesDB.createRow({
+                            databaseId: DB_ID, tableId: COL_ID, rowId: `${acc.$id}_profile`.slice(0, 36),
+                            data: { user_id: acc.$id, type: 'profile', payload: JSON.stringify(profile) }
+                        });
+                    } catch (e) { console.warn('profile create:', e); }
+                }
+
+                closeAuthModal();
+                window.updateNavbarAuth();
+                if (window.__sbwRefreshAuth) window.__sbwRefreshAuth();
+
+                if (profile.role !== 'student') {
+                    showToast(`خوش آمدی، ${profile.firstname}!`, 'success', { duration: 2000 });
+                    let dest = 'support-panel.html';
+                    if (profile.role === 'owner' || profile.role === 'admin') dest = 'admin.html';
+                    else if (profile.role === 'counselor') dest = 'counselor.html';
+                    setTimeout(() => { window.location.href = dest; }, 600);
+                    return;
+                }
+
+                showToast(`خوش آمدی، ${profile.firstname}!`, 'success');
+
+                const isActive = profile.plan && ['demo', 'premium'].includes(profile.plan) && profile.planExpires && new Date(profile.planExpires).getTime() > Date.now();
+                if (!isActive) {
+                    showToast('اشتراکت تمام شده. برای ادامه یکی از پلن‌ها رو انتخاب کن.', 'warning', { duration: 4000 });
+                }
+
+                window.showDashboardCTA();
+            } catch (err) {
+                showToast(getPersianAuthError(err), 'error');
+                console.error(err);
+            }
+        }
+
+        function applyAuthUI() {
+            const userStr = localStorage.getItem('studybox_current_user');
+            const loginBtn = document.getElementById('nav-login-btn');
+            const userMenu = document.getElementById('nav-user-menu');
+            const dashLink = document.getElementById('nav-dashboard-link');
+            if (!loginBtn || !userMenu) return;
+
+            if (userStr) {
+                try {
+                    const u = JSON.parse(userStr);
+                    const name = u.firstname || u.username || 'کاربر';
+                    document.getElementById('nav-name').innerText = name;
+                    document.getElementById('nav-avatar').innerText = name.charAt(0).toUpperCase();
+                    loginBtn.style.display = 'none';
+                    userMenu.style.display = 'flex';
+                    if (dashLink) {
+                        let label = 'داشبورد';
+                        if (u.role === 'owner' || u.role === 'admin') label = 'پنل مدیریت';
+                        else if (u.role === 'counselor') label = 'پنل مشاور';
+                        else if (u.role === 'teacher' || u.role === 'supporter' || u.role === 'support_head') label = 'پنل پشتیبانی';
+                        dashLink.textContent = label;
+                        dashLink.style.display = '';
+                    }
+                    if (window.lucide) lucide.createIcons();
+                    return;
+                } catch (e) {}
+            }
+            loginBtn.style.display = '';
+            userMenu.style.display = 'none';
+            if (dashLink) dashLink.style.display = 'none';
+        }
+        window.updateNavbarAuth = applyAuthUI;
+
+        function goToDashboard() {
+            const userStr = localStorage.getItem('studybox_current_user');
+            if (!userStr) return;
+            try {
+                const u = JSON.parse(userStr);
+                if (u.role === 'admin' || u.role === 'owner') window.location.href = 'admin.html';
+                else if (u.role === 'counselor') window.location.href = 'counselor.html';
+                else if (u.role === 'teacher' || u.role === 'supporter' || u.role === 'support_head') window.location.href = 'support-panel.html';
+                else window.location.href = 'dashboard.html';
+            } catch (e) {}
+        }
+        window.goToDashboard = goToDashboard;
+
+        function logoutUser() {
+            showConfirm('خروج از حساب', 'آیا مطمئن هستید که می‌خواهید خارج شوید؟', async () => {
+                try {
+                    const aw = window.appwrite;
+                    if (aw && aw.account) await aw.account.deleteSession('current');
+                } catch (e) {}
+                localStorage.removeItem('studybox_current_user');
+                applyAuthUI();
+                document.querySelectorAll('.dash-cta').forEach(el => el.remove());
+                if (window.__sbwRefreshAuth) window.__sbwRefreshAuth();
+                showToast('از حساب خارج شدی', 'success');
+            });
+        }
+        window.logoutUser = logoutUser;
+
+        function showDashboardCTA() {
+            document.querySelectorAll('.dash-cta').forEach(el => el.remove());
+            const userStr = localStorage.getItem('studybox_current_user');
+            if (!userStr) return;
+            let u;
+            try { u = JSON.parse(userStr); } catch { return; }
+
+            let target = 'dashboard.html', label = 'ورود به داشبورد', icon = 'layout-dashboard';
+            if (u.role === 'admin' || u.role === 'owner') { target = 'admin.html'; label = 'ورود به پنل مدیریت'; icon = 'shield'; }
+            else if (u.role === 'counselor') { target = 'counselor.html'; label = 'ورود به پنل مشاور'; icon = 'users'; }
+            else if (u.role === 'teacher' || u.role === 'supporter' || u.role === 'support_head') { target = 'support-panel.html'; label = 'ورود به پنل پشتیبانی'; icon = 'life-buoy'; }
+            else if (u.role === 'student') {
+                const isActive = u.plan && ['demo', 'premium'].includes(u.plan) && u.planExpires && new Date(u.planExpires).getTime() > Date.now();
+                if (!isActive) { target = 'pricing.html'; label = 'تمدید اشتراک'; icon = 'credit-card'; }
+            }
+
+            const cta = document.createElement('a');
+            cta.className = 'dash-cta';
+            cta.href = target;
+            cta.innerHTML = `<i data-lucide="${icon}"></i> <span>${label}</span> <i data-lucide="arrow-left"></i>`;
+            const heroContent = document.querySelector('.hero-content');
+            const h1 = heroContent ? heroContent.querySelector('h1') : null;
+            if (heroContent && h1) heroContent.insertBefore(cta, h1);
+            else document.body.prepend(cta);
+            if (window.lucide) lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.showDashboardCTA = showDashboardCTA;
+
+        function revealOnScroll() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('active');
+            });
+        }
+
+        document.querySelectorAll('.tilt-card, .mockup-dashboard').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                card.style.setProperty('--mx', x + 'px');
+                card.style.setProperty('--my', y + 'px');
+                const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+                const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            if (localStorage.getItem('studybox_theme') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                if (window.lucide) lucide.createIcons();
+            }
+            applyAuthUI();
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+    <script src="support-widget.js"></script>
+</body>
+</html>

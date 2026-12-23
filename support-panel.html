@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل پشتیبانی | StudyBox</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="appwrite-config.js"></script>
+    <script src="toast.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Vazirmatn', sans-serif; }
+        :root {
+            --bg-color: #03050f; --text-main: #ffffff; --text-muted: #8a9ab8;
+            --accent-blue: #38bdf8; --accent-purple: #c084fc; --accent-green: #4ade80; --accent-amber: #fbbf24; --danger-red: #f87171;
+            --card-bg: rgba(16, 26, 46, 0.55); --border-color: rgba(255, 255, 255, 0.08); --nav-bg: rgba(13, 21, 38, 0.85);
+            --gradient-primary: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        }
+        body.light-mode {
+            --bg-color: #f8fafc; --text-main: #0f172a; --text-muted: #64748b;
+            --accent-blue: #0284c7; --accent-purple: #9333ea; --accent-green: #16a34a; --accent-amber: #d97706; --danger-red: #dc2626;
+            --card-bg: rgba(255, 255, 255, 0.65); --border-color: rgba(0, 0, 0, 0.05); --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: 0.4s; min-height: 100vh; overflow-x: hidden; }
+        .space-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .nebula { position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(56,189,248,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(192,132,252,0.08) 0%, transparent 50%); }
+        .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 40% 60%, #fff, transparent); opacity: 0.3; }
+        body.light-mode .stars { display: none; }
+        h1, h2, h3 { font-family: 'Outfit', 'Vazirmatn', sans-serif; }
+
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--nav-bg); backdrop-filter: blur(20px); position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000; }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; }
+        .logo-icon { background: var(--gradient-primary); padding: 8px; border-radius: 10px; color: #fff; display: flex; }
+        .nav-links { display: flex; gap: 18px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px; border-radius: 10px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+        .nav-links a.active { color: var(--accent-blue); font-weight: 600; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .icon-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .icon-btn:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
+        .icon-btn i { width: 18px; height: 18px; }
+        .user-menu { display: flex; align-items: center; gap: 8px; padding-right: 10px; border-right: 1px solid var(--border-color); }
+        .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #c084fc); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; font-family: 'Outfit', sans-serif; }
+        .user-name { font-size: 14px; font-weight: 600; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .logout-btn { background: transparent; border: none; color: var(--text-muted); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .logout-btn:hover { color: var(--danger-red); background: rgba(248,113,113,0.1); }
+
+        .container { max-width: 1100px; margin: 120px auto 50px; padding: 0 5%; width: 100%; }
+        .header-area { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .header-area h1 { font-size: 30px; margin-bottom: 6px; }
+        .role-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 20px; background: rgba(56,189,248,0.12); color: var(--accent-blue); font-size: 13px; font-weight: 700; border: 1px solid rgba(56,189,248,0.3); }
+        .role-badge.technical { background: rgba(45,212,191,0.12); color: #2dd4bf; border-color: rgba(45,212,191,0.3); }
+        .role-badge.study { background: rgba(192,132,252,0.12); color: var(--accent-purple); border-color: rgba(192,132,252,0.3); }
+        .role-badge.admin { background: rgba(251,191,36,0.12); color: var(--accent-amber); border-color: rgba(251,191,36,0.3); }
+
+        .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-tab { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
+        .filter-tab:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .filter-tab.active { background: rgba(56,189,248,0.15); border-color: var(--accent-blue); color: var(--accent-blue); font-weight: 700; }
+        .filter-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .status-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .status-chip { padding: 6px 12px; border-radius: 16px; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
+        .status-chip:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .status-chip.active { background: rgba(56,189,248,0.15); border-color: var(--accent-blue); color: var(--accent-blue); }
+        .search-box { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 9px 14px; min-width: 240px; }
+        .search-box i { width: 16px; height: 16px; color: var(--text-muted); }
+        .search-box input { background: transparent; border: none; outline: none; color: var(--text-main); font-family: inherit; font-size: 13px; width: 100%; }
+
+        .tickets-list { display: flex; flex-direction: column; gap: 12px; }
+        .ticket-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px 18px; cursor: pointer; transition: 0.25s; backdrop-filter: blur(12px); }
+        .ticket-card:hover { border-color: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,189,248,0.15); }
+        .tc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+        .tc-subject { font-size: 15.5px; font-weight: 700; }
+        .tc-meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text-muted); font-size: 12px; align-items: center; }
+        .tc-meta span { display: inline-flex; align-items: center; gap: 5px; }
+        .tc-meta i { width: 13px; height: 13px; }
+
+        .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .badge.status-open { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+        .badge.status-answered { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+        .badge.status-closed { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid rgba(148,163,184,0.3); }
+        .badge.prio-low { background: rgba(148,163,184,0.12); color: #94a3b8; border: 1px solid rgba(148,163,184,0.25); }
+        .badge.prio-medium { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+        .badge.prio-high { background: rgba(248,113,113,0.12); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+
+        .empty-state { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; background: var(--card-bg); border: 1px dashed var(--border-color); border-radius: 20px; text-align: center; color: var(--text-muted); }
+        .empty-state i { width: 56px; height: 56px; color: var(--accent-blue); margin-bottom: 14px; opacity: 0.8; }
+        .empty-state h3 { color: var(--text-main); font-size: 18px; margin-bottom: 6px; }
+        .empty-state p { font-size: 13px; line-height: 1.7; }
+        .tc-delete { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 5px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .tc-delete:hover { color: var(--danger-red); background: rgba(248,113,113,0.1); }
+        .tc-delete i { width: 15px; height: 15px; }
+        .tc-actions { display: flex; gap: 4px; align-items: center; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(3,7,18,0.75); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: linear-gradient(145deg, rgba(30,41,59,0.97), rgba(15,23,42,0.99)); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; width: 100%; max-width: 720px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+        body.light-mode .modal-content { background: linear-gradient(145deg, #fff, #f1f5f9); }
+        .modal-header { padding: 18px 22px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .modal-header h2 { font-size: 18px; margin-bottom: 4px; }
+        .tm-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+        .close-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 8px; display: flex; }
+        .close-btn:hover { color: var(--text-main); background: rgba(128,128,128,0.15); }
+        .tm-status-row { padding: 12px 22px; border-bottom: 1px solid var(--border-color); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .tm-status-row .lbl { font-size: 12px; color: var(--text-muted); }
+        .tm-messages { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; max-height: 46vh; overflow-y: auto; background: rgba(0,0,0,0.08); flex: 1; }
+        body.light-mode .tm-messages { background: rgba(0,0,0,0.03); }
+        .msg { padding: 10px 13px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--border-color); max-width: 92%; }
+        .msg.mine { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.3); }
+        .msg-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+        .msg-name { font-weight: 700; color: var(--text-main); font-size: 12px; }
+        .msg-role { background: rgba(192,132,252,0.12); color: #c084fc; padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+        .msg-time { margin-right: auto; }
+        .msg-text { font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+        .tm-reply { padding: 14px 22px; border-top: 1px solid var(--border-color); display: flex; gap: 10px; align-items: flex-end; }
+        .tm-reply textarea { flex: 1; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); padding: 11px 13px; font-family: inherit; font-size: 13.5px; outline: none; resize: vertical; min-height: 60px; max-height: 140px; }
+        body.light-mode .tm-reply textarea { background: rgba(0,0,0,0.04); }
+        .tm-reply textarea:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+        .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--gradient-primary); color: #fff; border: none; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; box-shadow: 0 4px 15px rgba(56,189,248,0.35); transition: 0.25s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,189,248,0.5); }
+        .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 9px 16px; border-radius: 11px; font-weight: 600; font-size: 12.5px; cursor: pointer; font-family: inherit; transition: 0.25s; }
+        .btn-ghost:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .chip { padding: 6px 12px; border-radius: 16px; border: 1px solid var(--border-color); background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.2s; }
+        .chip.active { background: rgba(56,189,248,0.15); border-color: var(--accent-blue); color: var(--accent-blue); }
+        .tm-closed-note { padding: 14px 22px; border-top: 1px solid var(--border-color); font-size: 13px; color: var(--text-muted); text-align: center; }
+
+        @media (max-width: 640px) {
+            .navbar { padding: 10px 16px; top: 10px; width: 95%; }
+            .nav-links { display: none; }
+            .container { margin-top: 100px; }
+            .header-area h1 { font-size: 22px; }
+            .tm-reply { flex-direction: column; align-items: stretch; }
+            .search-box { min-width: 100%; }
+        }
+    </style>
+</head>
+<body class="rtl">
+    <div class="space-bg"><div class="nebula"></div><div class="stars"></div></div>
+
+    <header class="navbar">
+        <div class="logo"><div class="logo-icon"><i data-lucide="graduation-cap"></i></div> StudyBox</div>
+        <nav class="nav-links">
+            <a href="landing.html">خانه</a>
+            <a href="dashboard.html">داشبورد</a>
+            <a href="index.html">برنامه‌ریز</a>
+            <a href="admin.html" id="nav-admin-link" style="display:none;">پنل مدیریت</a>
+            <a href="support-panel.html" class="active">پنل پشتیبانی</a>
+            <a href="counselor.html">پنل مشاور</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()" title="تغییر تم"><i data-lucide="moon" id="theme-icon"></i></button>
+            <div class="user-menu">
+                <div class="avatar" id="user-avatar">؟</div>
+                <span class="user-name" id="user-name">کاربر</span>
+                <button class="logout-btn" onclick="logout()" title="خروج"><i data-lucide="log-out"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="header-area">
+            <div>
+                <h1>پنل پشتیبانی</h1>
+                <div id="role-badge" class="role-badge">–</div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button class="btn-ghost" onclick="loadTickets(true)" title="بروزرسانی"><i data-lucide="refresh-cw"></i> بروزرسانی</button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="filter-tabs" id="category-tabs"></div>
+            <div class="filter-row">
+                <div class="status-chips" id="status-chips"></div>
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="جستجو در تیکت‌ها..." oninput="applyFilters()">
+                </div>
+            </div>
+        </div>
+
+        <div class="tickets-list" id="tickets-list"></div>
+
+        <div class="empty-state" id="empty-state">
+            <i data-lucide="life-buoy"></i>
+            <h3>تیکتی وجود ندارد</h3>
+            <p id="empty-desc">هیچ تیکتی در دسته‌های تحت پشتیبانی شما یافت نشد.</p>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="ticket-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="tm-subject">-</h2>
+                    <div class="tm-meta" id="tm-meta"></div>
+                </div>
+                <button class="close-btn" onclick="closeTicketModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="tm-status-row" id="tm-status-row"></div>
+            <div class="tm-messages" id="tm-messages"></div>
+            <div class="tm-reply" id="tm-reply-box">
+                <textarea id="tm-reply-text" placeholder="پاسخ خود را بنویس..."></textarea>
+                <button class="btn-primary" onclick="sendReply()"><i data-lucide="send"></i> ارسال</button>
+            </div>
+            <div class="tm-closed-note" id="tm-closed-note" style="display: none;">این تیکت بسته شده است.</div>
+        </div>
+    </div>
+
+    <script>
+        let aw = null;
+        let me = null;
+        let allowedCategories = [];
+        let tickets = [];
+        let activeCategory = 'all';
+        let activeStatus = 'all';
+        let searchQuery = '';
+        let currentTicketRowId = null;
+                let pollTimer = null;
+        let currentMessagesCount = 0;
+
+        const ROLE_FA = { owner: 'مالک', support_head: 'سرپرست پشتیبانی', admin: 'مدیر', counselor: 'مشاور', teacher: 'دبیر', supporter: 'پشتیبان', student: 'دانش‌آموز' };
+        const STATUS_FA = { open: 'باز', answered: 'پاسخ داده شده', closed: 'بسته شده' };
+        const PRIORITY_FA = { low: 'کم', medium: 'متوسط', high: 'زیاد' };
+        const CATEGORY_FA = { technical: 'مشکل فنی', account: 'حساب و اشتراک', study: 'سؤال درسی', feedback: 'پیشنهاد و انتقاد', other: 'سایر' };
+
+        function toFa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+        function escapeHtml(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        function faDateTime(iso) { try { return new Date(iso).toLocaleDateString('fa-IR', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return '-'; } }
+        function fullName(u) { return ((u.firstname || '') + ' ' + (u.lastname || '')).trim() || u.username || 'کاربر'; }
+        async function waitForAppwrite(ms) { ms = ms || 4000; const start = Date.now(); while (!window.appwrite && Date.now() - start < ms) await new Promise(r => setTimeout(r, 100)); return window.appwrite; }
+
+        function getRoleLabel(user) {
+            if (user.role === 'supporter') {
+                if (user.supportType === 'technical') return 'پشتیبان فنی';
+                if (user.supportType === 'study') return 'پشتیبان درسی';
+                return 'پشتیبان';
+            }
+            return ROLE_FA[user.role] || user.role;
+        }
+        function roleBadgeClass(user) {
+            if (user.role === 'supporter') return user.supportType || '';
+            if (user.role === 'owner' || user.role === 'support_head' || user.role === 'admin') return 'admin';
+            return '';
+        }
+        function getAllowedCategories(user) {
+            if (['owner', 'support_head', 'admin'].includes(user.role)) return ['technical', 'account', 'study', 'feedback', 'other'];
+            if (user.role === 'supporter') {
+                if (user.supportType === 'technical') return ['technical', 'account', 'other'];
+                if (user.supportType === 'study') return ['study'];
+                return [];
+            }
+            if (['counselor', 'teacher'].includes(user.role)) return ['study'];
+            return [];
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.lucide) lucide.createIcons();
+            const userStr = localStorage.getItem('studybox_current_user');
+            if (!userStr) { window.location.href = 'landing.html'; return; }
+            try { me = JSON.parse(userStr); } catch (e) { window.location.href = 'landing.html'; return; }
+
+            aw = await waitForAppwrite();
+            if (!aw || !aw.tablesDB) { showToast('Appwrite لود نشد', 'error'); return; }
+
+            // دریافت تازه‌ترین پروفایل از دیتابیس
+            if (window.refreshProfileFromDB) {
+                const refreshed = await window.refreshProfileFromDB({ redirectIfMissing: true });
+                if (!refreshed) return;
+                me = refreshed;
+            }
+
+            document.getElementById('user-avatar').innerText = (me.firstname || me.username || '؟').charAt(0).toUpperCase();
+            document.getElementById('user-name').innerText = me.firstname || me.username || 'کاربر';
+            const rb = document.getElementById('role-badge');
+            rb.innerText = getRoleLabel(me);
+            rb.className = 'role-badge ' + roleBadgeClass(me);
+                        const adminLink = document.getElementById('nav-admin-link');
+            if (adminLink) {
+                if (me.role === 'owner' || me.role === 'admin') adminLink.style.display = '';
+                else adminLink.style.display = 'none';
+            }
+
+            const allowedRoles = ['owner', 'support_head', 'admin', 'counselor', 'teacher', 'supporter'];
+            if (!allowedRoles.includes(me.role)) {
+                showToast('دسترسی رد شد', 'error');
+                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+                return;
+            }
+
+            if (me.role === 'supporter' && !['technical', 'study'].includes(me.supportType)) {
+                showToast('نوع پشتیبانی (فنی/درسی) این حساب مشخص نشده. در پنل مدیریت ویرایشش کن.', 'error', { duration: 5000 });
+                setTimeout(() => window.location.href = 'landing.html', 2500);
+                return;
+            }
+
+            allowedCategories = getAllowedCategories(me);
+            if (allowedCategories.length === 0) {
+                showToast('شما دسترسی پشتیبانی ندارید', 'error');
+                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+                return;
+            }
+
+            if (localStorage.getItem('studybox_theme') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            renderCategoryTabs();
+            renderStatusChips();
+            await loadTickets();
+            startPolling();
+        });
+
+        function renderCategoryTabs() {
+            const wrap = document.getElementById('category-tabs');
+            if (!wrap) return;
+            if (allowedCategories.length === 1) {
+                wrap.innerHTML = `<div class="filter-tab active">${CATEGORY_FA[allowedCategories[0]] || allowedCategories[0]}</div>`;
+                activeCategory = allowedCategories[0];
+                return;
+            }
+            let html = `<button class="filter-tab ${activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">همه</button>`;
+            allowedCategories.forEach(cat => {
+                html += `<button class="filter-tab ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${CATEGORY_FA[cat] || cat}</button>`;
+            });
+            wrap.innerHTML = html;
+        }
+        function setCategory(cat) { activeCategory = cat; renderCategoryTabs(); applyFilters(); }
+
+        function renderStatusChips() {
+            const wrap = document.getElementById('status-chips');
+            if (!wrap) return;
+            const items = [
+                { k: 'all', label: 'همه' },
+                { k: 'open', label: 'باز' },
+                { k: 'answered', label: 'پاسخ داده شده' },
+                { k: 'closed', label: 'بسته' }
+            ];
+            wrap.innerHTML = items.map(i => `<button class="status-chip ${activeStatus === i.k ? 'active' : ''}" onclick="setStatus('${i.k}')">${i.label}</button>`).join('');
+        }
+        function setStatus(k) { activeStatus = k; renderStatusChips(); applyFilters(); }
+
+        function applyFilters() {
+            searchQuery = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            renderList();
+        }
+
+                async function loadTickets(showToastOnSuccess) {
+            try {
+                const queries = [aw.Query.equal('type', 'ticket'), aw.Query.limit(200)];
+                const res = await aw.tablesDB.listRows({ databaseId: aw.DB_ID, tableId: aw.COL_ID, queries });
+                const myUid = me.id || me.$id || me.user_id;
+                tickets = (res.rows || []).map(r => {
+                    let p = {};
+                    try { p = JSON.parse(r.payload || '{}'); } catch (e) {}
+                    return Object.assign({ rowId: r.$id || r.id, rowUserId: r.user_id }, p);
+                }).filter(t =>
+                    t && t.subject &&
+                    allowedCategories.includes(t.category) &&
+                    !(Array.isArray(t.deletedBy) && t.deletedBy.includes(myUid))
+                );
+                tickets.sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+                renderList();
+                if (showToastOnSuccess) showToast('لیست بروزرسانی شد', 'success', { duration: 2000 });
+                if (typeof autoCleanupOldTickets === 'function') autoCleanupOldTickets();
+            } catch (e) {
+                console.error('loadTickets:', e);
+                showToast('خطا در دریافت تیکت‌ها', 'error');
+            }
+        }
+
+        function renderList() {
+            const list = document.getElementById('tickets-list');
+            const empty = document.getElementById('empty-state');
+            if (!list || !empty) return;
+            const q = searchQuery;
+
+            const filtered = tickets.filter(t => {
+                if (activeCategory !== 'all' && t.category !== activeCategory) return false;
+                if (activeStatus !== 'all' && t.status !== activeStatus) return false;
+                if (q) {
+                    const hay = [t.subject, t.username, t.firstname, t.lastname].concat((t.messages || []).map(m => m.text || '')).join(' ').toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = '';
+                empty.style.display = 'flex';
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+            empty.style.display = 'none';
+
+            list.innerHTML = filtered.map(t => {
+                const status = t.status || 'open';
+                const prio = t.priority || 'medium';
+                const msgCount = (t.messages || []).length;
+                return `
+                    <div class="ticket-card" onclick="openTicket('${t.rowId}')">
+                        <div class="tc-top">
+                            <span class="tc-subject">${escapeHtml(t.subject)}</span>
+                            <div class="tc-actions">
+                                <span class="badge prio-${prio}">اولویت: ${PRIORITY_FA[prio] || prio}</span>
+                                <span class="badge status-${status}">${STATUS_FA[status] || status}</span>
+                                <button class="tc-delete" onclick="event.stopPropagation(); deleteTicket('${t.rowId}')" title="حذف تیکت">
+                                    <i data-lucide="trash-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="tc-meta">
+                            <span><i data-lucide="user"></i> ${escapeHtml(fullName(t))}${t.username ? ' (@' + escapeHtml(t.username) + ')' : ''}</span>
+                            <span><i data-lucide="tag"></i> ${CATEGORY_FA[t.category] || t.category || '-'}</span>
+                            <span><i data-lucide="message-square"></i> ${toFa(msgCount)} پیام</span>
+                            <span><i data-lucide="clock"></i> ${faDateTime(t.updatedAt || t.createdAt)}</span>
+                        </div>
+                    </div>`;
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openTicket(rowId) {
+            const t = tickets.find(x => x.rowId === rowId);
+            if (!t) return;
+            currentTicketRowId = rowId;
+
+            document.getElementById('tm-subject').innerText = t.subject || 'بدون موضوع';
+            document.getElementById('tm-meta').innerHTML = `
+                <span>${escapeHtml(fullName(t))} ${t.username ? '(@' + escapeHtml(t.username) + ')' : ''}</span>
+                <span>${CATEGORY_FA[t.category] || t.category || ''}</span>
+                <span>ایجاد: ${faDateTime(t.createdAt)}</span>
+            `;
+            renderStatusRow(t);
+            renderMessages(t);
+            updateReplyBox(t);
+            currentMessagesCount = (t.messages || []).length;
+            document.getElementById('ticket-modal').classList.add('active');
+            if (window.lucide) lucide.createIcons();
+            const box = document.getElementById('tm-messages');
+            box.scrollTop = box.scrollHeight;
+        }
+        function closeTicketModal() {
+            document.getElementById('ticket-modal').classList.remove('active');
+            currentTicketRowId = null;
+            loadTickets();
+        }
+
+        function renderStatusRow(t) {
+            const el = document.getElementById('tm-status-row');
+            const status = t.status || 'open';
+            const btns = ['open', 'answered', 'closed'].map(s =>
+                `<button class="chip ${status === s ? 'active' : ''}" onclick="setTicketStatus('${s}')">${STATUS_FA[s]}</button>`
+            ).join('');
+            el.innerHTML = `<span class="lbl">وضعیت:</span>${btns}
+                <span class="badge prio-${t.priority || 'medium'}">اولویت: ${PRIORITY_FA[t.priority] || '-'}</span>
+                <button class="chip" style="margin-right: auto; color: var(--danger-red); border-color: rgba(248,113,113,0.4);" onclick="deleteTicket('${t.rowId}')">
+                    <i data-lucide="trash-2" style="width:14px; height:14px; vertical-align: middle;"></i> حذف
+                </button>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderMessages(t) {
+            const box = document.getElementById('tm-messages');
+            const msgs = t.messages || [];
+            if (msgs.length === 0) {
+                box.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 13px;">پیامی وجود ندارد</div>`;
+                return;
+            }
+            box.innerHTML = msgs.map(m => {
+                const mine = m.senderId === (me.id || me.$id || me.user_id);
+                return `
+                    <div class="msg ${mine ? 'mine' : ''}">
+                        <div class="msg-head">
+                            <span class="msg-name">${escapeHtml(m.senderName || 'کاربر')}</span>
+                            ${m.senderRole ? `<span class="msg-role">${ROLE_FA[m.senderRole] || m.senderRole}</span>` : ''}
+                            <span class="msg-time">${faDateTime(m.at)}</span>
+                        </div>
+                        <div class="msg-text">${escapeHtml(m.text || '')}</div>
+                    </div>`;
+            }).join('');
+        }
+
+        function updateReplyBox(t) {
+            const closed = (t.status || 'open') === 'closed';
+            document.getElementById('tm-reply-box').style.display = closed ? 'none' : 'flex';
+            document.getElementById('tm-closed-note').style.display = closed ? 'block' : 'none';
+        }
+
+        async function setTicketStatus(status) {
+            const t = tickets.find(x => x.rowId === currentTicketRowId);
+            if (!t) return;
+            t.status = status;
+            t.updatedAt = new Date().toISOString();
+            if (status === 'closed') t.closedAt = t.updatedAt;
+            else delete t.closedAt;
+            const ok = await saveTicket(t);
+            if (!ok) return;
+            showToast('وضعیت به‌روزرسانی شد', 'success', { duration: 2000 });
+            renderStatusRow(t);
+            updateReplyBox(t);
+            renderList();
+        }
+
+        async function saveTicket(t) {
+            try {
+                const payload = {};
+                for (const k in t) { if (k === 'rowId' || k === 'rowUserId') continue; payload[k] = t[k]; }
+                await aw.tablesDB.updateRow({
+                    databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: t.rowId,
+                    data: { user_id: t.userId || t.rowUserId, type: 'ticket', payload: JSON.stringify(payload) }
+                });
+                return true;
+            } catch (e) {
+                console.error('saveTicket:', e);
+                showToast('خطا در ذخیره‌ی تیکت', 'error');
+                return false;
+            }
+        }
+
+        async function sendReply() {
+            const t = tickets.find(x => x.rowId === currentTicketRowId);
+            if (!t) return;
+            const ta = document.getElementById('tm-reply-text');
+            const text = ta.value.trim();
+            if (!text) { showToast('پیام را وارد کن', 'error'); return; }
+            const now = new Date().toISOString();
+            if (!Array.isArray(t.messages)) t.messages = [];
+            t.messages.push({
+                id: aw.ID.unique(),
+                senderId: me.id || me.$id || me.user_id,
+                senderName: fullName(me),
+                senderRole: me.role,
+                text: text,
+                at: now
+            });
+            t.status = 'answered';
+            t.updatedAt = now;
+            t.deletedBy = [];
+            const ok = await saveTicket(t);
+            if (!ok) return;
+            ta.value = '';
+            renderMessages(t);
+            renderStatusRow(t);
+            updateReplyBox(t);
+            renderList();
+            const box = document.getElementById('tm-messages');
+            box.scrollTop = box.scrollHeight;
+            showToast('پیام ارسال شد', 'success', { duration: 2000 });
+        }
+        function startPolling() {
+            if (pollTimer) return;
+            pollTimer = setInterval(async () => {
+                if (document.hidden || !aw || !me) return;
+                if (currentTicketRowId) {
+                    try {
+                        const row = await aw.tablesDB.getRow({
+                            databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: currentTicketRowId
+                        });
+                        const fresh = JSON.parse(row.payload || '{}');
+                        fresh.rowId = row.$id || row.id;
+                        fresh.rowUserId = row.user_id;
+                        const idx = tickets.findIndex(x => x.rowId === currentTicketRowId);
+                        if (idx !== -1) tickets[idx] = Object.assign({}, tickets[idx], fresh);
+                        else tickets.push(fresh);
+                        const t = tickets[idx !== -1 ? idx : tickets.length - 1];
+                        const newCount = (t.messages || []).length;
+                        if (newCount !== currentMessagesCount) {
+                            currentMessagesCount = newCount;
+                            const ta = document.getElementById('tm-reply-text');
+                            const taVal = ta ? ta.value : '';
+                            const focused = document.activeElement === ta;
+                            renderStatusRow(t);
+                            renderMessages(t);
+                            updateReplyBox(t);
+                            const ta2 = document.getElementById('tm-reply-text');
+                            if (ta2 && taVal) { ta2.value = taVal; if (focused) ta2.focus(); }
+                            const box = document.getElementById('tm-messages');
+                            if (box) box.scrollTop = box.scrollHeight;
+                        }
+                    } catch (e) { /* ignore */ }
+                } else {
+                    await loadTickets();
+                }
+            }, 8000);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden || !aw || !me) return;
+            if (currentTicketRowId) {
+                (async () => {
+                    try {
+                        const row = await aw.tablesDB.getRow({
+                            databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: currentTicketRowId
+                        });
+                        const fresh = JSON.parse(row.payload || '{}');
+                        fresh.rowId = row.$id || row.id;
+                        fresh.rowUserId = row.user_id;
+                        const idx = tickets.findIndex(x => x.rowId === currentTicketRowId);
+                        if (idx !== -1) tickets[idx] = Object.assign({}, tickets[idx], fresh);
+                        const t = tickets[idx !== -1 ? idx : tickets.length - 1];
+                        const newCount = (t.messages || []).length;
+                        if (newCount !== currentMessagesCount) {
+                            currentMessagesCount = newCount;
+                            renderStatusRow(t);
+                            renderMessages(t);
+                            updateReplyBox(t);
+                        }
+                    } catch (e) {}
+                })();
+            } else {
+                loadTickets();
+            }
+        });
+                const AUTO_DELETE_DAYS = 2;
+        async function autoCleanupOldTickets() {
+            const TWO_DAYS = AUTO_DELETE_DAYS * 24 * 60 * 60 * 1000;
+            const now = Date.now();
+            const toDelete = tickets.filter(t => {
+                if ((t.status || 'open') !== 'closed') return false;
+                const closedTs = t.closedAt || t.updatedAt || t.createdAt;
+                return (now - new Date(closedTs).getTime()) > TWO_DAYS;
+            });
+            if (toDelete.length === 0) return;
+            let deleted = 0;
+            for (const t of toDelete) {
+                try {
+                    await aw.tablesDB.deleteRow({
+                        databaseId: aw.DB_ID, tableId: aw.COL_ID, rowId: t.rowId
+                    });
+                    tickets = tickets.filter(x => x.rowId !== t.rowId);
+                    deleted++;
+                } catch (e) { console.error('auto-cleanup:', e); }
+            }
+            if (deleted > 0) {
+                renderList();
+                console.log(`[auto-cleanup] ${deleted} تیکت بسته‌شده‌ی قدیمی حذف شد`);
+            }
+        }
+
+                function deleteTicket(rowId) {
+            const t = tickets.find(x => x.rowId === rowId);
+            if (!t) return;
+            window.showConfirm(
+                'حذف تیکت از لیست شما',
+                `تیکت «${t.subject}» فقط از لیست شما حذف می‌شود؛ برای سایرین (دانش‌آموز یا پشتیبان‌های دیگر) باقی می‌ماند. ادامه؟`,
+                async () => {
+                    try {
+                        const myUid = me.id || me.$id || me.user_id;
+                        if (!Array.isArray(t.deletedBy)) t.deletedBy = [];
+                        if (!t.deletedBy.includes(myUid)) t.deletedBy.push(myUid);
+                        const ok = await saveTicket(t);
+                        if (!ok) return;
+                        tickets = tickets.filter(x => x.rowId !== rowId);
+                        if (currentTicketRowId === rowId) closeTicketModal();
+                        renderList();
+                        showToast('از لیست شما حذف شد', 'success', { duration: 2000 });
+                    } catch (e) {
+                        console.error('deleteTicket:', e);
+                        showToast('خطا در حذف تیکت', 'error');
+                    }
+                }
+            );
+        }
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            localStorage.setItem('studybox_theme', isLight ? 'light' : 'dark');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function logout() {
+            showConfirm('خروج از حساب', 'آیا مطمئن هستید که می‌خواهید خارج شوید؟', async () => {
+                try {
+                    const a = window.appwrite;
+                    if (a && a.account) await a.account.deleteSession('current');
+                } catch (e) {}
+                localStorage.removeItem('studybox_current_user');
+                window.location.href = 'landing.html';
+            });
+        }
+    </script>
+</body>
+</html>
